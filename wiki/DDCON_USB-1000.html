@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>DDCON USB-1000</title>
+	<link rel="stylesheet" href="load.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">DDCON USB-1000</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/d/d9/DCON-01.jpg" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON-01_txKv.jpg" width="300" height="298" class="thumbimage"></a>  <div class="thumbcaption">Tarjeta DCON USB-1000 (<i>click para ampliar</i>)</div></div></div>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contenido</h2><span class="toctoggle">&nbsp;[<a href="#" id="togglelink">ocultar</a>]&nbsp;</span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Introducci.C3.B3n"><span class="tocnumber">1</span> <span class="toctext">Introducción</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Documentos_en_PDF_para_Descargar"><span class="tocnumber">2</span> <span class="toctext">Documentos en PDF para Descargar</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Caracter.C3.ADsticas_t.C3.A9cnicas"><span class="tocnumber">3</span> <span class="toctext">Características técnicas</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Diagrama_general"><span class="tocnumber">4</span> <span class="toctext">Diagrama general</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Conectores"><span class="tocnumber">5</span> <span class="toctext">Conectores</span></a>
+<ul>
+<li class="toclevel-2 tocsection-6"><a href="#Conectores_de_interfaz"><span class="tocnumber">5.1</span> <span class="toctext">Conectores de interfaz</span></a>
+<ul>
+<li class="toclevel-3 tocsection-7"><a href="#Conector_superior"><span class="tocnumber">5.1.1</span> <span class="toctext">Conector superior</span></a></li>
+<li class="toclevel-3 tocsection-8"><a href="#Conector_inferior"><span class="tocnumber">5.1.2</span> <span class="toctext">Conector inferior</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-9"><a href="#Conectores_Laterales"><span class="tocnumber">5.2</span> <span class="toctext">Conectores Laterales</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-10"><a href="#Registros"><span class="tocnumber">6</span> <span class="toctext">Registros</span></a></li>
+<li class="toclevel-1 tocsection-11"><a href="#Recursos_de_la_DCON"><span class="tocnumber">7</span> <span class="toctext">Recursos de la DCON</span></a>
+<ul>
+<li class="toclevel-2 tocsection-12"><a href="#Entradas_digitales"><span class="tocnumber">7.1</span> <span class="toctext">Entradas digitales</span></a></li>
+<li class="toclevel-2 tocsection-13"><a href="#Entradas_anal.C3.B3gicas"><span class="tocnumber">7.2</span> <span class="toctext">Entradas analógicas</span></a></li>
+<li class="toclevel-2 tocsection-14"><a href="#Salida_Anal.C3.B3gica"><span class="tocnumber">7.3</span> <span class="toctext">Salida Analógica</span></a></li>
+<li class="toclevel-2 tocsection-15"><a href="#Salidas_digitales"><span class="tocnumber">7.4</span> <span class="toctext">Salidas digitales</span></a></li>
+<li class="toclevel-2 tocsection-16"><a href="#Controlador_PID"><span class="tocnumber">7.5</span> <span class="toctext">Controlador PID</span></a></li>
+<li class="toclevel-2 tocsection-17"><a href="#Alarmas"><span class="tocnumber">7.6</span> <span class="toctext">Alarmas</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-18"><a href="#Comunicaciones"><span class="tocnumber">8</span> <span class="toctext">Comunicaciones</span></a>
+<ul>
+<li class="toclevel-2 tocsection-19"><a href="#Nivel_f.C3.ADsico"><span class="tocnumber">8.1</span> <span class="toctext">Nivel físico</span></a></li>
+<li class="toclevel-2 tocsection-20"><a href="#Formato_de_las_tramas"><span class="tocnumber">8.2</span> <span class="toctext">Formato de las tramas</span></a></li>
+<li class="toclevel-2 tocsection-21"><a href="#Tramas_de_ejemplo"><span class="tocnumber">8.3</span> <span class="toctext">Tramas de ejemplo</span></a></li>
+<li class="toclevel-2 tocsection-22"><a href="#Tramas_especiales"><span class="tocnumber">8.4</span> <span class="toctext">Tramas especiales</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-23"><a href="#Dimensiones"><span class="tocnumber">9</span> <span class="toctext">Dimensiones</span></a></li>
+<li class="toclevel-1 tocsection-24"><a href="#Repositorios"><span class="tocnumber">10</span> <span class="toctext">Repositorios</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Introducci.C3.B3n">Introducción</span></h2>
+<table style="width:100%">
+
+<tbody><tr>
+<th>  <img alt="DEUTECNO-TITULO.jpg" src="DDCON_USB-1000_files/DEUTECNO-TITULO_txKv.jpg" width="309" height="33">
+</th></tr></tbody></table>
+<hr>
+<p>Manual de referencia técnica de la tarjeta DCON, desarrollada por la empresa <a rel="nofollow" class="external text" href="http://www.deutecno.com/">Deutecno</a>.
+</p><p>La DCON es una <b>tarjeta Industrial de adquisición de datos</b> y <b>control</b>, que incluye <b>alarmas</b> y un <b>lazo PID</b>, necesarios para el control en tareas críticas. Dispone de entradas y salidas tanto analógicas como digitales. Las entradas analógicas se pueden configurar para conectar directamente <b>termopares</b>. La tarjeta se comunica con el PC por medio del <b>USB</b>. Desde el software que corre en el pc se tiene acceso a todos los recursos de la tarjeta DCON: lectura de las entradas, activación de las salidas, configuración de los modos de funcionamiento, PID, alarmas, etc.
+</p><p>El sistema es escalable a través del <b>bus DCON</b>, que permite conectar hasta 8 tarjetas. Esto permite una fácil y rápida ampliación de los sistemas, sin más que añadir nuevos módulos.
+</p><p><b>Aplicaciones típicas</b>:
+</p>
+<ul><li> Control de temperatura en hornos industriales</li>
+<li> Adquisición de datos y supervisión</li>
+<li> Control y supervisión de biorreactores</li></ul>
+<h2><span class="mw-headline" id="Documentos_en_PDF_para_Descargar">Documentos en PDF para Descargar</span></h2>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> []
+</td>
+<td> Hola de Datos de la tarjeta DCON, en PDF (pendiente)
+</td></tr>
+<tr>
+<td> <a rel="nofollow" class="external text" href="https://github.com/Obijuan/DCON/raw/master/doc/PDFs/DCON_general_diagram.pdf">DCON_general_diagram.pdf</a>
+</td>
+<td> Diagrama general de la DCON (Figura 1)
+</td></tr>
+<tr>
+<td> <a rel="nofollow" class="external text" href="https://github.com/Obijuan/DCON/raw/master/doc/PDFs/DCON_connectors.pdf">DCON_connectors.pdf</a>
+</td>
+<td> Conectores de la DCON (Figura 2)
+</td></tr>
+<tr>
+<td> <a rel="nofollow" class="external text" href="https://github.com/Obijuan/DCON/raw/master/doc/PDFs/DCON_top_bottom_connectors.pdf">DCON_top_bottom_connectors.pdf</a>
+</td>
+<td> Conectores de interfaz de la DCON: superior e inferior (Figura 3)
+</td></tr>
+<tr>
+<td> <a rel="nofollow" class="external text" href="https://github.com/Obijuan/DCON/raw/master/doc/PDFs/DCON_side_connectors_es.pdf">DCON_side_connectors_es.pdf</a>
+</td>
+<td> Conectores laterales de la DCON: Bus DCON
+</td></tr>
+<tr>
+<td> []
+</td>
+<td>
+</td></tr>
+<tr>
+<td> []
+</td>
+<td>
+</td></tr>
+<tr>
+<td> []
+</td>
+<td>
+</td></tr>
+<tr>
+<td> []
+</td>
+<td>
+</td></tr>
+<tr>
+<td> []
+</td>
+<td>
+</td></tr>
+<tr>
+<td> []
+</td>
+<td>
+</td></tr>
+<tr>
+<td> []
+</td>
+<td>
+</td></tr>
+</tbody></table>
+<h2><span class="mw-headline" id="Caracter.C3.ADsticas_t.C3.A9cnicas">Características técnicas</span></h2>
+<ul><li> <b>2 entradas digitales</b> para contactos libres de potencial (<font color="#0000FF">DI0</font>, <font color="#0000FF">DI1</font>)</li>
+<li> <b>2 entradas analógicas</b> de 10 bits (<font color="#0000FF">AI0</font>, <font color="#0000FF">AI1</font>), configurables para trabajar en los siguientes modos:
+<ul><li> 4 - 20ma</li>
+<li> 0 - 20ma</li>
+<li> 0 - 5v</li>
+<li> Conexión de termopar tipo K</li></ul></li>
+<li> <b>1 salida analógica</b> de 12 bits (<font color="#0000FF">AO</font>), configurable para trabajar en los siguientes modos:
+<ul><li> 4 - 20ma</li>
+<li> 0 - 20ma</li>
+<li> 0 - 5v</li></ul></li>
+<li> <b>4 salidas digitales</b>:
+<ul><li> 2 salidas a través de transistor (colector abierto) configurables para trabajar como:
+<ul><li> Salidas digitales normales (<font color="#0000FF">DO0</font>, <font color="#0000FF">DO1</font>)</li>
+<li> Salidas de PWM de 10 bits (<font color="#0000FF">PWM0</font>, <font color="#0000FF">PWM1</font>)</li></ul></li>
+<li> 2 salidas a través de Relé (<font color="#0000FF">R0</font>, <font color="#0000FF">R1</font>)</li></ul></li>
+<li> <b>1 controlador</b> PID, configurable para recibir entradas de cualquiera de las entradas analógicas y sacar por las salidas PWM ó la analógica.</li>
+<li> <b>4 Alarmas</b>, 2 asociadas a las entradas digitales, y 2 a las entradas analógicas. Al dispararse una alarma se desconectan las salidas digitales, según configuración.</li>
+<li> Conexión de hasta 8 tarjetas DCON a través del <b>Bus DCON</b> (norma RS485)</li>
+<li> <b>Conexión USB</b> con el PC (Puerto serie virtual, velocidad de 115200 baudios)</li>
+<li> Alimentación a través de USB</li></ul>
+<h2><span class="mw-headline" id="Diagrama_general">Diagrama general</span></h2>
+<p>El <b>diagrama de bloques</b> de la tarjeta DCON se muestra en la <b>figura 1</b>. En él se muestran todos los recursos de la tarjeta, los terminales de conexión y todos los registros internos usados para configuración, lectura de datos desde el PC y actuación.
+</p>
+<table>
+<tbody><tr>
+<td><div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/c/c1/DCON_general_diagram.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON_general_diagram_txKv.png" width="300" height="185" class="thumbimage"></a>  <div class="thumbcaption"><b>Fig.1</b>: Diagrama de referencia de la DCON (<a rel="nofollow" class="external text" href="https://github.com/Obijuan/DCON/raw/master/doc/PDFs/DCON_general_diagram.pdf">Descargar PDF</a>) (<i>Click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Conectores">Conectores</span></h2>
+<p>La tarjeta DCON tiene 5 conectores, divididos en tres tipos (<b>Figura 2</b>):
+</p>
+<ul><li> <b>Conectores de Interfaz</b>:  Son los conectores superior e inferior que permiten conectar los equipos a la DCON para controlarlos</li>
+<li> <b>Conectores del bus DCON</b>: Las tarjetas DCON se pueden conectar entre ellas mediante RS-485, a través de los conectores derecho e izquierdo</li>
+<li> <b>Conexión PC</b>: Conector USB hembra de tipo B para la conexión del PC a la DCON</li></ul>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/9/9e/DCON_connectors.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON_connectors_txKv.png" width="300" height="402" class="thumbimage"></a>  <div class="thumbcaption"><b>Fig. 2</b>: Conectores en la DCON (<a rel="nofollow" class="external text" href="https://github.com/Obijuan/DCON/raw/master/doc/PDFs/DCON_connectors.pdf">Descargar PDF</a>) (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<h3><span class="mw-headline" id="Conectores_de_interfaz">Conectores de interfaz</span></h3>
+<p>Mediante los conectores de interfaz se tiene acceso a las E/S digitales y analógicas. En total hay 20 terminales, 10 en cada conector (<b>Figura 3</b>).
+</p>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/e/e9/DCON_top_bottom_connectors.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON_top_bottom_connectors_txKv.png" width="300" height="563" class="thumbimage"></a>  <div class="thumbcaption"><b>Fig. 3</b>: Conectores de interfaz en la DCON (<a rel="nofollow" class="external text" href="https://github.com/Obijuan/DCON/raw/master/doc/PDFs/DCON_top_bottom_connectors.pdf">Descargar PDF</a>) (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<h4><span class="mw-headline" id="Conector_superior">Conector superior</span></h4>
+<p>Dispone de los siguientes terminales:
+</p>
+<ul><li> <font color="#0000FF">DI0</font>: Entrada digital 0</li>
+<li> <font color="#0000FF">DI1</font>: Entrada digital 1</li></ul>
+<dl><dd>Son entradas para <b>contactos libres de potencial</b>. Para ello incluyen una resistencia de <i>pull-up</i>. Cuando no hay nada conectado o los interruptores externos no están pulsados se lee un valor digital igual a <b>1</b>. Cuando se introduce masa (Terminal <font color="#0000FF">COM</font>) se lee un <b>0</b>.</dd></dl>
+<ul><li> <font color="#0000FF">COM</font>: Masa. Conectado a la señal de masa de la DCON, que proviene del USB</li>
+<li> <font color="#0000FF">Vext</font>: Tensión externa. Este terminal está conectado al <b>BUS DCON</b>, permitiendo que cualquiera de las DCON conectadas en red tenga acceso a esa tensión. Bien para inyectarla o bien para leerla.  Se ha incluido en los conectores de interfaz y en el bus DCON para <b>facilitar el cableado de los equipos</b> en los que se instalan.</li>
+<li> <font color="#0000FF">AI0-</font>, <font color="#0000FF">AI0+</font>: Entrada analógica 0, terminales positivo y negativo.</li>
+<li> <font color="#0000FF">AI1-</font>, <font color="#0000FF">AI1+</font>: Entrada analógica 1, terminales positivo y negativo.</li></ul>
+<dl><dd>Cuando las entradas se configuran para lectura de termopares, por los terminales positivo y negativo se introducen los dos cables del termo par. En el resto de modos los terminales negativos están conectados a masa.</dd></dl>
+<ul><li> <font color="#0000FF">AO-</font>, <font color="#0000FF">AO+</font>: Salida analógica. El negativo está conectado a masa.</li></ul>
+<h4><span class="mw-headline" id="Conector_inferior">Conector inferior</span></h4>
+<ul><li> <font color="#0000FF">DO0-</font>, <font color="#0000FF">DO0+</font>: Salida digital 0</li>
+<li> <font color="#0000FF">DO1-</font>, <font color="#0000FF">DO1+</font>: Salida digital 1</li></ul>
+<dl><dd>Salidas digitales por transistor. Son salidas de colector abierto, por lo que hay que colocar tensión externa para que funcionen</dd></dl>
+<ul><li> <font color="#0000FF">RCM0</font>, <font color="#0000FF">RNC0</font>, <font color="#0000FF">RNO0</font>: Salida por relé 0</li>
+<li> <font color="#0000FF">RCM1</font>, <font color="#0000FF">RNC1</font>, <font color="#0000FF">RNO1</font>: Salida por relé 1</li></ul>
+<dl><dd>Salidas digitales por relé, libres de potencial. <b>RCMx</b> es el <b>terminal común</b>, que por defecto está conectada a la pata <b>RNCx</b> (<b>Terminal normalmente conectado</b>). Cuando se activa la salida, la pata común se conecta con el terminal <b>RNOx</b> (<b>Terminal normalmente abierto</b>)</dd></dl>
+<h3><span class="mw-headline" id="Conectores_Laterales">Conectores Laterales</span></h3>
+<p>La tarjeta DCON tiene dos conectores laterales para poder conectar varias de ellas en cadena, compartiendo el mismo bus de comunicaciones (<b>BUS DCON</b>). Son 2 conectores de 10 vías. El derecho es macho y el izquierdo hembra (<b>Figura 4</b>).
+</p>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/b/b5/DCON_side_connectors_es.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON_side_connectors_es_txKv.png" width="300" height="196" class="thumbimage"></a>  <div class="thumbcaption"><b>Fig. 4</b>: Diagrama de los conectores Laterales (<a rel="nofollow" class="external text" href="https://github.com/Obijuan/DCON/raw/master/doc/PDFs/DCON_side_connectors_es.pdf">Descargar PDF</a>) (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Registros">Registros</span></h2>
+<p>La DCON se controla mediante el acceso a <b>registros internos de 16 bits</b>, que se pueden escribir y/o leer. Se resumen en la tabla inferior. Los registros se usan bien para almacenar valores, o bien se subdividen en campos independientes. Hay dos tipos de campos, de 4 bits (denominados dígitos) y de bits individuales. Para diferenciarlos se utilizan las palabras claves <b>BITS</b> y <b>DIGITOS</b>.
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<th> Número  </th>
+<th> Nombre </th>
+<th> Tipo </th>
+<th> Descripción </th>
+<th> Formato
+</th></tr>
+<tr>
+<td> 0x00  </td>
+<td>  DIRC  </td>
+<td>  Lectura/Escritura </td>
+<td> Dirección del DCON </td>
+<td>
+</td></tr>
+<tr>
+<td> 0x01  </td>
+<td>  DINS  </td>
+<td>  Lectura </td>
+<td> Entradas digitales (DI0 y DI1), 2 bits </td>
+<td> <b>BITS</b>: <i>xxxx - xxxx - xxxx - xx DI1 DI0</i>
+</td></tr>
+<tr>
+<td> 0x02  </td>
+<td>  AIN0  </td>
+<td>  Lectura </td>
+<td> Entrada analógica 0 (AI0), 16-bits </td>
+<td>
+</td></tr>
+<tr>
+<td> 0x03  </td>
+<td>  AIN1  </td>
+<td>  Lectura </td>
+<td> Entrada analógica 1 (AI1), 16-bits </td>
+<td>
+</td></tr>
+<tr>
+<td> 0x04  </td>
+<td> DOUS   </td>
+<td>  Lectura/Escritura  </td>
+<td> Salidas digitales R1, R0, DO1, DO0 (4 bits)</td>
+<td> <b>BITS</b>: <i>xxxx - xxxx - xxxx - R1 R0 DO1 DO0</i> <br> R1 y R0 controlan los relés
+</td></tr>
+<tr>
+<td> 0x05  </td>
+<td> AOUT   </td>
+<td>  Lectura/Escritura  </td>
+<td> Salida Analógica </td>
+<td> Valor de 10 bits: 0x000 - 0x3FF
+</td></tr>
+<tr>
+<td> 0x06  </td>
+<td> PWM0   </td>
+<td>  Lectura/Escritura  </td>
+<td> Salida PWM para DO0 </td>
+<td> Valor de 10 bits: 0x000 - 0x3FF
+</td></tr>
+<tr>
+<td> 0x07  </td>
+<td> PWM1   </td>
+<td>  Lectura/Escritura  </td>
+<td> Salida PWM para DO1 </td>
+<td> Valor de 10 bits: 0x000 - 0x3FF
+</td></tr>
+<tr>
+<td> 0x08  </td>
+<td> COND  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Configuración de las salidas digitales </td>
+<td> <b>BITS</b>: <i>xxxx - xxxx - xxxx - xx CDO1 CDO0</i>   <br>Modos: 0-&gt; Digital normal, 1 -&gt; PWM
+</td></tr>
+<tr>
+<td> 0x09  </td>
+<td> CONA  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Configuración de las E/S analógicas </td>
+<td> <b>DIGITOS</b> (de 4 bits): <i>X - CAO - CAIN1 - CAIN0</i>  <br>Modos: 0-&gt; 0-20ma, 1 -&gt; 4-20ma, 2-&gt; 0-5v <br> Adicional para las entradas: 3-&gt; Termopar
+</td></tr>
+<tr>
+<td> 0x0A  </td>
+<td> CPID  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Configuración del PID </td>
+<td> <b>DIGITOS</b> (de 4 bits) X - X - X - PCONF <br> PCONF: 0,1,2,3,4,5,6
+</td></tr>
+<tr>
+<td> 0x0B  </td>
+<td> PPID  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Constante proporcional P </td>
+<td> 10 bits
+</td></tr>
+<tr>
+<td> 0x0C  </td>
+<td> IPID  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Constante Integral I </td>
+<td> 10 bits
+</td></tr>
+<tr>
+<td> 0x0D  </td>
+<td> DPID  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Constante derivativa D </td>
+<td> 10 bits
+</td></tr>
+<tr>
+<td> 0x0E  </td>
+<td> SPLC  </td>
+<td>  Lectura/Escritura  </td>
+<td>  <i>Set point</i> del lazo de control </td>
+<td> 10 bits
+</td></tr>
+<tr>
+<td> 0x0F  </td>
+<td> UAA0  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Umbral para entrada analógica 0 </td>
+<td> 10 bits
+</td></tr>
+<tr>
+<td> 0x10  </td>
+<td> UAA1  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Umbral para entrada analógica 1 </td>
+<td> 10 bits
+</td></tr>
+<tr>
+<td> 0x11  </td>
+<td> CIAL  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Configuración de las alarmas de las entradas </td>
+<td> <b>DIGITOS</b> (de 4 bits): <i>AI1 AI0 DI1 DI0</i><br>
+<p>Modos: 0 --&gt; No usada,  1--&gt; Logica positivia,   2--&gt; Lógica negativa
+</p>
+</td></tr>
+<tr>
+<td> 0x12  </td>
+<td> COAL  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Configuración de la actuación de las alarmas </td>
+<td> <b>DIGITOS</b> (de 4 bits): <i>AI1 AI0 DI1 DI0</i><br>
+<p>Modo de actuación: <br>
+0 --&gt; Desactivar todas las salidas digitales<br>
+1 --&gt; Desactivar todas menos DO0     <br>
+2 --&gt; Desactivar todas menos DO1     <br>
+3 --&gt; Desactivar todas menos Relé 0  <br>
+4 --&gt; Desactivar todas menos Relé 1  <br>
+</p>
+</td></tr>
+<tr>
+<td> 0x13  </td>
+<td> VIDA  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Periodo de muestreo </td>
+<td> --
+</td></tr>
+<tr>
+<td> 0x14  </td>
+<td> ALMO  </td>
+<td>  Lectura/Escritura  </td>
+<td>  Alarma: modo y disparo  </td>
+<td> <b>DIGITOS</b> (de 4 bits): <i>X - X - ALM - MODO</i>
+<p><b>ALM</b>: Alarma disparada<br>
+0 --&gt; Ninguna <br>
+1 --&gt; DI0 <br>
+2 --&gt; DI1 <br>
+3 --&gt; AI0 <br>
+4 --&gt; AI1 <br>
+<b>MODO</b>: Modo<br>
+0 --&gt; STOP <br>
+1 --&gt; RUN <br>
+</p>
+</td></tr>
+<tr>
+<td> 0x1A  </td>
+<td> VERF  </td>
+<td>  Lectura </td>
+<td>  Versión del firmware </td>
+<td> Cadena ASCII con la versión del firmware (Ej. DEU_v2.00)
+</td></tr>
+</tbody></table>
+<h2><span class="mw-headline" id="Recursos_de_la_DCON">Recursos de la DCON</span></h2>
+<h3><span class="mw-headline" id="Entradas_digitales">Entradas digitales</span></h3>
+<p>La tarjeta DCON dispone de 2 entradas digitales para la conexión de contactos libres de potencial (Figura XX).  Cada entrada incorpora una resistencia de pull-up que hace que su estado sea '1' cuando el contacto no está pulsado. Cuando se introduce COM (masa) por las entradas digitales, la lectura será de un '0'.
+</p><p>La lectura de las entradas digitales se hace a través del <b>registro DINS</b>. Los dos bits menos significativos de este registro (0 y 1) se corresponden con las entradas DI0 y DI1 respectivamente.
+</p>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/f/fc/DCON_Input_signals_diagram.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON_Input_signals_diagram_txKv.png" width="300" height="202" class="thumbimage"></a>  <div class="thumbcaption">Diagrama de las entradas digitales (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<p>Las dos entradas se pueden configurar para usarlas como <b>alarmas</b>, de manera que se disparen bien cuando cada una de las entradas valga 0 ó bien 1. Cada detector de alarma tiene 3 modos de funcionamiento, según el valor almacenado en el <b>registro CIAL</b>. Los 4 bits menos significativos se corresponden con la entrada <b>DI0</b> y los 4 siguientes (del 7 al 4) con <b>DI1</b>.
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<th> Modo  </th>
+<th> Descripción
+</th></tr>
+<tr>
+<td> 0  </td>
+<td>  Alarma desconectada. La entrada no genera alarmas
+</td></tr>
+<tr>
+<td> 1  </td>
+<td>  La alarma se dispara cuando la entrada es 1
+</td></tr>
+<tr>
+<td> 2  </td>
+<td>  La alarma se dispara cuando la entrada es 0
+</td></tr>
+</tbody></table>
+<h3><span class="mw-headline" id="Entradas_anal.C3.B3gicas">Entradas analógicas</span></h3>
+<p>La DCON dispone de 2 entradas analógicas accesibles a través de los terminales AIO+, AIO-, AI1+, AI1- del conector de interfaz superior. El diagrama se muestra en la figura inferior. Ambas entradas tienen la misma funcionalidad por lo que sólo se describirá la entrada analógica AI0.
+</p>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/b/b8/DCON_Input_analog_signals_diagram.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON_Input_analog_signals_diagram_txKv.png" width="300" height="204" class="thumbimage"></a>  <div class="thumbcaption">Diagrama de las entradas analógicas (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<p>Las entradas tienen 4 modos de funcionamiento, configurables a través del <b>registro CONA</b>. Los 4 bits de menor peso (3-0) son para AI0 y los siguientes (7-4) para AI1. En la siguiente tabla se muestran los valores para cada configuración:
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<th> Modo entrada  </th>
+<th> Descripción
+</th></tr>
+<tr>
+<td> 0  </td>
+<td>  Entrada 0 - 20ma
+</td></tr>
+<tr>
+<td> 1  </td>
+<td>  Entrada 4 - 20ma
+</td></tr>
+<tr>
+<td> 2  </td>
+<td>  Entrada 0 - 5v
+</td></tr>
+<tr>
+<td> 3  </td>
+<td>  Entrada de termopar
+</td></tr>
+</tbody></table>
+<p>Si se ha seleccionado la configuración de termopar, las dos señales de entrada (+ y -) se introducen en un conversor A/D. Para el resto de configuraciones, AIO- se toma como la señal de referencia y la que se muestrea es la proveniente de AIO+.
+</p><p>A través de los <b>registros AIN0</b> y <b>AIN1</b> se puede leer el valor analógico (de 10 bits) desde el PC.
+</p><p>Ambas entradas analógicas se pueden usar como entradas del lazo de control PID, configurandolo mediante el <b>registro CPID</b> (ver sección sobre PID).
+</p><p>Las entradas analógicas también pueden disparar las alarmas si sus entradas traspasan el umbral establecido en los <b>registros UAA0</b> y <b>UAA1</b> respectivamente. La configuración de las alarmas se establece en el <b>registro CIAL</b>. Los bits 11-8 son para AI0, y 15-12 para AI1. Los modos de configuración se muestran en la siguiente tabla:
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<th> Modo  </th>
+<th> Descripción
+</th></tr>
+<tr>
+<td> 0  </td>
+<td>  Alarma desconectada. La entrada no genera alarmas
+</td></tr>
+<tr>
+<td> 1  </td>
+<td>  La alarma se dispara cuando la entrada es mayor que el umbral (UAAx)
+</td></tr>
+<tr>
+<td> 2  </td>
+<td>  La alarma se dispara cuando la entrada es menor que el umbral (UAAx)
+</td></tr>
+</tbody></table>
+<h3><span class="mw-headline" id="Salida_Anal.C3.B3gica">Salida Analógica</span></h3>
+<p>La salida analógica se puede configurar en tres modos de funcionamiento, configurados mediante los bits 11..8 del <b>registro CONA</b>:
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<th> Modo entrada  </th>
+<th> Descripción
+</th></tr>
+<tr>
+<td> 0  </td>
+<td>  Entrada 0 - 20ma
+</td></tr>
+<tr>
+<td> 1  </td>
+<td>  Entrada 4 - 20ma
+</td></tr>
+<tr>
+<td> 2  </td>
+<td>  Entrada 0 - 5v
+</td></tr>
+</tbody></table>
+<p>Los detalles se muestran en la figura XX. La salida se realiza por los <b>pines AO+</b> y <b>AO-</b> situados en el conector de interfaz superior (P3). El valor analógico proviene de una de las dos siguientes fuentes.  La primera es el <b>registro AOUT</b>, accesible desde el PC por medio del USB. Una escritura en este registro saca el correspondiente valor analógico por AO+. La otra fuente es el controlador PID. Cambiando los valores del <b>registro CPID</b> se configura para que la salida del PID se haga a través de AO+. (Ver sección sobre PID)
+</p>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/c/c9/DCON_Analog_output.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON_Analog_output_txKv.png" width="300" height="202" class="thumbimage"></a>  <div class="thumbcaption">Diagrama de la salida analógica (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<h3><span class="mw-headline" id="Salidas_digitales">Salidas digitales</span></h3>
+<p>La DCON tiene 4 salidas digitales: 2 de tipo transistor (colector abierto) y 2 de relé. Se accede a ellas escribiendo en los bits 3...0 del <b>registro DOUS</b>. Los dos bits menos significativos (0 y 1) se corresponden con los de los terminales DO0 y DO1. Los bits 2 y 3 controlan los relés.
+</p><p>El <b>registro COND</b> configura el tipo de salida de los terminales DO0 y DO1. La salida puede ser de tipo PWM o normal. Esto se configura mediante los 2 bits de menor peso de COND (1,0) (valor 0 = Salida digital normal, valor 1 = Salida PWM). 
+</p><p>Cuando están configuradas para PWM, se utilizan los registros PWM0 y PWM1 para establecer el valor del ancho del pulso.
+</p><p>Las 4 salidas tienen un dispositivo de <b>desconexión automática</b> activado por <b>las alarmas</b> (ver la sección de alarmas para su configuración)
+</p><p>Adicionalmente, el controlador PID se puede configurar (<b>registro CPID</b>) para que la salida sea PWM0, PWM1 ó la salida analógica.
+</p>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/2/2d/DCON_digital_output.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON_digital_output_txKv.png" width="300" height="421" class="thumbimage"></a>  <div class="thumbcaption">Diagrama de las salidas digitales (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<h3><span class="mw-headline" id="Controlador_PID">Controlador PID</span></h3>
+<p>La DCON incorpora un controlador PID digital de 10 bits. Las constantes del controlador (P, I y D) se configuran escribiendo sus valores en los registros <b>PPID</b>, <b>IPID</b> y <b>DPID</b> respectivamente. El <i>Setpoint</i> se establece a través del registro <b>SPLC</b>.
+</p>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/c/c0/PID_diagram.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-PID_diagram_txKv.png" width="300" height="125" class="thumbimage"></a>  <div class="thumbcaption">Diagrama del controlador PID (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<p>Tanto las señales de entrada como salida del PID se toman de diferentes fuentes según la configuración establecida en el registro <b>CPID</b>. Las entradas posibles son las 2 analógicas (AIN0, AIN1). Las salidas posibles son 3: la analógica (Aout), y las PWM (PWM0 y PWM1), que se obtienen por los terminales DO0 y DO1 de la DCON. La selección de las señales se hace escribiendo un valor entre 0 y 6 en el registro CPID. Se detalla en la siguiente tabla:
+</p><p><br>
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<th> CPID  </th>
+<th> Señal entrada </th>
+<th> Señal salida </th>
+<th> Descripción
+</th></tr>
+<tr>
+<td> <font color="#FF0000">0</font>  </td>
+<td>  <font color="#FF0000">Ninguna</font>  </td>
+<td>  <font color="#FF0000">Ninguna</font> </td>
+<td>  <font color="#FF0000">No hay lazo de control</font>
+</td></tr>
+<tr>
+<td> <font color="#00FF00">1</font>  </td>
+<td>  <font color="#00FF00">AIN0</font>  </td>
+<td>  <font color="#00FF00">AOUT</font> </td>
+<td>  ---
+</td></tr>
+<tr>
+<td> <font color="#00FF00">2</font>  </td>
+<td>  <font color="#00FF00">AIN1</font>  </td>
+<td>  <font color="#00FF00">AOUT</font> </td>
+<td>  ---
+</td></tr>
+<tr>
+<td> <font color="#0000FF">3</font>  </td>
+<td>  <font color="#0000FF">AIN0</font>  </td>
+<td>  <font color="#0000FF">PWM0</font> </td>
+<td>  ---
+</td></tr>
+<tr>
+<td> <font color="#0000FF">4</font>  </td>
+<td>  <font color="#0000FF">AIN1</font>  </td>
+<td>  <font color="#0000FF">PWM0</font> </td>
+<td>  ---
+</td></tr>
+<tr>
+<td> 5  </td>
+<td>  AIN0  </td>
+<td>  PWM1 </td>
+<td>  ---
+</td></tr>
+<tr>
+<td> 6  </td>
+<td>  AIN1  </td>
+<td>  PWM1 </td>
+<td>  ---
+</td></tr>
+</tbody></table>
+<p><br>
+En la configuración CPID=0, el PID está desactivado y tanto las entradas como salidas no están conectadas al PID, por lo que se pueden utilizar para otros usos.
+</p>
+<h3><span class="mw-headline" id="Alarmas">Alarmas</span></h3>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/f/fc/DCON_Alarms.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON_Alarms_txKv.png" width="300" height="209" class="thumbimage"></a>  <div class="thumbcaption">Diagrama de las alarmas (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<p>La tarjeta DCON incorpora 4 alarmas configurables que actúan sobre las salidas digitales. Cada una de las entradas digitales (DI0, DI1) tiene asociada una alarma que se dispara cuando se ponen a 1 ó 0, según cómo se configure en el <b>registro CIAL</b>. Los bits 3-0 y 7-4 de CIAL definen la configuración de las alarmas de las entradas DI0 y DI1 respectivamente, según la siguiente tabla:
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<th> Modo  </th>
+<th> Descripción
+</th></tr>
+<tr>
+<td> 0  </td>
+<td>  No hay alarma
+</td></tr>
+<tr>
+<td> 1  </td>
+<td>  La alarma se dispara cuando la entrada es 1
+</td></tr>
+<tr>
+<td> 2  </td>
+<td>  La alarma se dispara cuando la entrada es 0
+</td></tr>
+</tbody></table>
+<p>Cada entrada analógica (AIN0, AIN1) tiene una alarma que se dispara cuando su valor sobrepasa un umbral, o bien cae por debajo de ese umbral. Se configura mediante los bits 15-12 (para AIN1) y 11-8 (para AIN0) del <b>registro CIAL</b>, cuyos valores se muestran en la tabla:
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<th> Modo  </th>
+<th> Descripción
+</th></tr>
+<tr>
+<td> 0  </td>
+<td>  No hay alarma
+</td></tr>
+<tr>
+<td> 1  </td>
+<td>  La alarma se dispara cuando la entrada es mayor que el umbral
+</td></tr>
+<tr>
+<td> 2  </td>
+<td>  La alarma se dispara cuando la entrada es menor que el umbral
+</td></tr>
+</tbody></table>
+<p>Los umbrales se establecen en los registros <b>UAA0</b> (para la entrada AI0) y <b>UAA1</b> (para AI1). 
+</p><p>Cuando se dispara una alarma se actúa sobre el grupo de salidas digitales configurado mediante el <b>registro COAL</b>. A cada alarma de entrada se le asigna las acciones mostradas en la siguiente tabla:
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<th> Acción  </th>
+<th> Descripción
+</th></tr>
+<tr>
+<td> 0  </td>
+<td>  Desconectar TODAS las salidas digitales
+</td></tr>
+<tr>
+<td> 1  </td>
+<td>  Desconectar todas las salidas menos DO0
+</td></tr>
+<tr>
+<td> 2  </td>
+<td>  Desconectar todas las salidas menos DO1
+</td></tr>
+<tr>
+<td> 3  </td>
+<td>  Desconectar todas las salidas menos el relé 0
+</td></tr>
+<tr>
+<td> 4  </td>
+<td>  Desconectar todas las salidas menos el relé 1
+</td></tr>
+</tbody></table>
+<p>El sistema de alarmas se puede conectar/desconectar mediante los bits 3-0 del <b>registro ALMO</b>. Un valor de 0 hace que las alarmas estén paradas (modo STOP) y con 1 activadas (modo RUN). Cuando se dispara una alarma,  los bits 7-4 del registro ALMO indican cual de las 4 alarmas es la que se ha producido, según la siguiente tabla:
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<th> Valor  </th>
+<th> Descripción
+</th></tr>
+<tr>
+<td> 0  </td>
+<td>  Ninguna alarma disparada
+</td></tr>
+<tr>
+<td> 1  </td>
+<td>  Alarma DI0
+</td></tr>
+<tr>
+<td> 2  </td>
+<td>  Alarma DI1
+</td></tr>
+<tr>
+<td> 3  </td>
+<td>  Alarma AI0
+</td></tr>
+<tr>
+<td> 4  </td>
+<td>  Alarma AI1
+</td></tr>
+</tbody></table>
+<h2><span class="mw-headline" id="Comunicaciones">Comunicaciones</span></h2>
+<h3><span class="mw-headline" id="Nivel_f.C3.ADsico">Nivel físico</span></h3>
+<h3><span class="mw-headline" id="Formato_de_las_tramas">Formato de las tramas</span></h3>
+<p>La comunicación con la DCON se realiza mediante <b>tramas</b>. Todas ellas tienen el mismo formato, tanto las de envío (del PC a la DCON) como las de recepción (Del DCON al PC). Los detalles se dan a continuación:
+</p>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/1/1f/DCON_frames_es.png" class="image"><img alt="" src="DDCON_USB-1000_files/300px-DCON_frames_es_txKv.png" width="300" height="164" class="thumbimage"></a>  <div class="thumbcaption">Formato de las tramas (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<ul><li> <b>Longitud</b>: Tramas fijas de 10 caracteres (<b>10 bytes</b>)</li>
+<li> <b>Caracteres</b>: Todos los caracteres de la trama (exceptuando el de cabecera) son <b>dígitos ASCII hexadecimales</b>: '0','1','2'...'9','A','B','C',...,'F' (<b>¡¡SIEMPRE EN MAYÚSCULAS!!</b>)</li>
+<li> <b>Cabecera</b>: Todas las tramas comienza por le carácter&nbsp;:</li>
+<li> <b>Campos</b>: Todas las tramas se dividen en 4 campos, además de la cabecera
+<ul><li> <b>Dirección del DCON</b>: 8-bits que indican la dirección del DCON destino, con el que se quiere comunicar</li>
+<li> <b>Tipo de tramas</b>: Las tramas que se envían al DCON son de dos tipos: 
+<ul><li> SET. Tramas de escritura. Se escribe el dato enviado en el registro indicado. Identificador: '3'</li>
+<li> GET. Tramas de lectura. Se solicita la lectura del registro indicado. Identificador: '6'</li></ul></li>
+<li> <b>Número de registro</b>: Dato de 8-bits que indica el registro al que se quiere escribir, o del que se quiere leer</li>
+<li> <b>Valor</b>: Dato de 16-bits para escribir en el registro (o valor leído en caso de lectura).</li></ul></li></ul>
+<h3><span class="mw-headline" id="Tramas_de_ejemplo">Tramas de ejemplo</span></h3>
+<ul><li> <font color="#0000FF"><b>Lectura de la dirección del DCON</b></font>: Para conocer la dirección de una DCON hay que leer su registro <b>DIRC</b> (0x00). Utilizaremos como dirección la 00 (Broadcast) para generar la trama (porque no se conoce su dirección). 
+<ul><li> <b>Trama enviada:</b>   <i>:003000000</i></li>
+<li> <b>Trama recibida:</b>  <i>:003000001</i>  </li></ul></li></ul>
+<dl><dd>En este ejemplo la dirección de la DCON leída es la 0x01</dd></dl>
+<ul><li> <font color="#0000FF"><b>Configuración de la dirección del DCON</b></font>: El registro DIRC es de lectura/escritura por lo que podemos cambiar la dirección de un DCON escribiendo en este registro. Esto es muy útil para conectar varios DCON en red, configurando cada uno con una dirección diferente. La nueva dirección quedará almacenada en la memoria no volátil de la DCON. Cada vez que se alimente, se tomará ese valor como su dirección.
+<ul><li> <b>Trama enviada:</b>   <i>:006000002</i></li>
+<li> <b>Trama recibida:</b>  <i>:006000002</i></li></ul></li></ul>
+<dl><dd>Si ahora, con esta nueva configuración, enviamos la trama del ejemplo anterior para leer la dirección, el DCON responderá con la trama: <i>:003000002</i></dd></dl>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <a href="images/c/c0/Icono_aviso.png" class="image"><img alt="Icono aviso.png" src="DDCON_USB-1000_files/Icono_aviso_txKv.png" width="24" height="24"></a> En los siguientes ejemplos <b>se supondrá que el DCON tiene asignada la dirección 0x01</b>, por lo que todas las tramas comenzarán por <i>:01</i>
+</td></tr></tbody></table>
+<ul><li> <font color="#0000FF"><b>Lectura de las entradas digitales</b></font>. Se leen a través del registro DINS (0x01). Los 4 caracteres correspondientes al campo valor no se usan en la trama enviada, y se han puesto a '0'
+<ul><li> <b>Trama enviada:</b>  <i>:013010000</i></li>
+<li> <b>Trama recibida:</b> <i>:013010003</i></li></ul></li></ul>
+<dl><dd> Si no hay nada conectado a las entradas digitales, o bien hay pulsadores conectados pero sin apretar, los bits correspondientes a las entradas estarán a 1  DI0 = 1, DI1 = 1, por lo que el último carácter del campo valor es '3'.</dd>
+<dd>Si por ejemplo el pulsador conectado a DI1 se aprieta, la lectura será:
+<ul><li> <b>Trama enviada:</b>  <i>:013010000</i></li>
+<li> <b>Trama recibida:</b> <i>:013010001</i></li></ul></dd>
+<dd>En este caso DI1=0, DI0=1, por lo que el último dígito del campo valor es '1'</dd></dl>
+<ul><li> <font color="#0000FF"><b>Lectura de las entradas Analógicas</b></font>. Se leen a través de los registros AIN0 (0x02) y AIN1 (0x03), que se corresponden con las entradas AI0 y AI1 del conector superior. En este ejemplo ambas entradas están configuradas (registro CONFA) como entradas de 0 - 5v. Se ha conectado un potenciómetro de 100ohm para las pruebas
+<ul><li> <b>Trama enviada:</b>  <i>:013020000</i></li>
+<li> <b>Trama recibida:</b> <i>:013020000</i></li></ul></li></ul>
+<dl><dd> Lectura de la entrada AIN0. Si no hay nada conectado (y está en la configuración 0-5v) se leerá el valor 0x000)
+<ul><li> <b>Trama enviada:</b>  <i>:013020000</i></li>
+<li> <b>Trama recibida:</b> <i>:0130201E4</i></li></ul></dd>
+<dd>Cuando el potenciómetro está en la posición central, el valor leído es 0x1E4 (aprox.). Repitiendo la misma lectura pero con el potenciómetro en ambos extremos se leen los valores 0x002 y 0x3FE
+<ul><li> <b>Trama enviada:</b>  <i>:013030000</i></li>
+<li> <b>Trama recibida:</b> <i>:013030000</i></li></ul></dd>
+<dd>Lectura de AIN1 (cuando no hay nada conectado y está configurado en el modo 0-5v)</dd></dl>
+<ul><li> <font color="#0000FF"><b>Escritura en salidas digitales</b></font>. Se controlan con el registro DOUS (0x04). Los 4 bits menos significativos se corresponden con R1 R2 DO1 DO0, siendo DO0 el de menor peso.</li></ul>
+<dl><dd><ul><li> <b>Trama enviada:</b>  <i>:016040001</i></li>
+<li> <b>Trama recibida:</b> <i>:016040001</i></li></ul></dd>
+<dd>Con esto se activa la salida DO0, y el resto permanecen a 0
+<ul><li> <b>Trama enviada:</b>  <i>:016040002</i></li>
+<li> <b>Trama recibida:</b> <i>:016040002</i></li></ul></dd>
+<dd>Activación del Relé 0, dejando el resto de salidas desactivadas (a 0)
+<ul><li> <b>Trama enviada:</b>  <i>:016040004</i></li>
+<li> <b>Trama recibida:</b> <i>:016040004</i></li></ul></dd></dl>
+<ul><li> <font color="#0000FF"><b>Escritura en la salida analógica</b></font>. Se controla con el registro AOUT (0x05) De 10-bits
+<ul><li> <b>Trama enviada:</b>  <i>:0160503FF</i></li>
+<li> <b>Trama recibida:</b> <i>:0160503FF</i></li></ul></li></ul>
+<dl><dd> Si la salida analógica está configurada en el modo 0-5v, con esta trama se obtendrán por la salida AO+ una tensión de 5v
+<ul><li> <b>Trama enviada:</b>  <i>:0160501FF</i></li>
+<li> <b>Trama recibida:</b> <i>:0160501FF</i></li></ul></dd>
+<dd> Con esta trama la tensión sacada es la mitad: 2.5v</dd></dl>
+<ul><li> <font color="#0000FF"><b>Salidas de PWM</b></font>. Se controlan con los registros PWM0 y PWM1, de 10 bits
+<ul><li> <b>Trama enviada:</b>  <i>:0160603FF</i></li>
+<li> <b>Trama recibida:</b> <i>:0160603FF</i></li></ul></li></ul>
+<dl><dd>Se envía por <b>DO0</b> una señal PWM con ciclo de trabajo del 100% (<b>NOTA</b>: previamente se ha tenido que configurar la salida DO0 en modo PWM)
+<ul><li> <b>Trama enviada:</b>  <i>:0160701FF</i></li>
+<li> <b>Trama recibida:</b> <i>:0160701FF</i></li></ul></dd>
+<dd>Se envía por <b>DO1</b> una señal PWM con ciclo de trabajo del 50%</dd></dl>
+<ul><li> <font color="#0000FF"><b>Configuración salidas digitales</b></font>. Se cambia mediante el registro COND (0x08). Cada salida puede estar en modo normal o pwm</li></ul>
+<dl><dd><ul><li> <b>Trama enviada:</b>  <i>:016080000</i></li>
+<li> <b>Trama recibida:</b> <i>:016080000</i></li></ul></dd>
+<dd>Con esta trama se configuran las dos salidas (DO0 y DO1) en modo digital normal
+<ul><li> <b>Trama enviada:</b>  <i>:016080003</i></li>
+<li> <b>Trama recibida:</b> <i>:016080003</i></li></ul></dd>
+<dd>Con esta trama se configuran las dos salidas (DO0 y DO1) en modo PWM</dd></dl>
+<ul><li> <font color="#0000FF"><b>Configuración E/S analógicas</b></font>. Se cambia con el registro CONA (0x09). Los dos salidas analógicas y la entrada pueden estar configuradas para:  0-20ma,  4-20ma  ó  0-5v. Las entradas además tienen el modo termopar</li></ul>
+<dl><dd><ul><li> <b>Trama enviada:</b>  <i>:016090000</i></li>
+<li> <b>Trama recibida:</b> <i>:016090000</i></li></ul></dd>
+<dd>Configurar tanto las entradas como las salidas analógicas en modo 0-20ma
+<ul><li> <b>Trama enviada:</b>  <i>:016090213</i></li>
+<li> <b>Trama recibida:</b> <i>:016090213</i></li></ul></dd>
+<dd>Establecer la siguiente configuración: Salida analógica: 0-5v, Entrada analógica 1: 4-20ma, Entrada analógica 2: Termopar</dd></dl>
+<ul><li> <font color="#0000FF"><b>Configuración del PID</b></font>. Registro CPID</li></ul>
+<dl><dd><ul><li> <b>Trama enviada:</b>  <i>:0160A0002</i></li>
+<li> <b>Trama recibida:</b> <i>:0160A0002</i></li></ul></dd>
+<dd> Configurar el PID para que la entrada sea por AI1 y la salida por AOUT (CPID=2)</dd>
+<dd> Para establecer las constantes del PID enviar estas tramas (se omiten las tramas recibidas, que son iguales a las enviadas)
+<ul><li>&nbsp;:0160B000C  (P=12)</li>
+<li>&nbsp;:0160C0000  (I=0)</li>
+<li>&nbsp;:0160D0000  (D=0)</li></ul></dd></dl>
+<h3><span class="mw-headline" id="Tramas_especiales">Tramas especiales</span></h3>
+<ul><li> <font color="#0000FF"><b>Lectura de la version del firmware</b></font>. Es una trama de pruebas. La trama de respuesta NO sigue el formato habitual. Contiene la version del firmware
+<ul><li> <b>Trama enviada:</b>  <i>:0131A0000</i></li>
+<li> <b>Trama recibida:</b> <i>:DEU_v2.00</i></li></ul></li></ul>
+<h2><span class="mw-headline" id="Dimensiones">Dimensiones</span></h2>
+<h2><span class="mw-headline" id="Repositorios">Repositorios</span></h2>
+<ul><li> Público: Github: <a rel="nofollow" class="external free" href="https://github.com/Obijuan/DCON">https://github.com/Obijuan/DCON</a>&nbsp;: Figuras y software</li>
+<li> Privado: SVN: <a rel="nofollow" class="external free" href="http://svn.iearobotics.com/DCON_private">http://svn.iearobotics.com/DCON_private</a></li>
+<li> Privado Nanoinnova: <a rel="nofollow" class="external free" href="http://svn.iearobotics.com/nanoinnova_cvd/">http://svn.iearobotics.com/nanoinnova_cvd/</a></li></ul>
+<p><br>
+</p>
+<hr>
+<table style="width:100%">
+
+<tbody><tr>
+<th>  <img alt="DEUTECNO-TITULO.jpg" src="DDCON_USB-1000_files/DEUTECNO-TITULO_txKv.jpg" width="309" height="33">
+</th></tr></tbody></table>
+
+</div>
+</body>
+</html>
