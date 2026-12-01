@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Obijuan:Notas sobre FPGAs libres</title>
+	<link rel="stylesheet" href="load.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">Obijuan:Notas sobre FPGAs libres</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contenido</h2><span class="toctoggle">&nbsp;[<a href="#" id="togglelink">ocultar</a>]&nbsp;</span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Recopilaci.C3.B3n_de_links"><span class="tocnumber">1</span> <span class="toctext">Recopilación de links</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Verilog"><span class="tocnumber">2</span> <span class="toctext">Verilog</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#CPUs"><span class="tocnumber">3</span> <span class="toctext">CPUs</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Otros_proyectos"><span class="tocnumber">4</span> <span class="toctext">Otros proyectos</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Perifericos"><span class="tocnumber">5</span> <span class="toctext">Perifericos</span></a>
+<ul>
+<li class="toclevel-2 tocsection-6"><a href="#I2C"><span class="tocnumber">5.1</span> <span class="toctext">I2C</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-7"><a href="#Otros"><span class="tocnumber">6</span> <span class="toctext">Otros</span></a></li>
+<li class="toclevel-1 tocsection-8"><a href="#Log"><span class="tocnumber">7</span> <span class="toctext">Log</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Recopilaci.C3.B3n_de_links">Recopilación de links</span></h2>
+<ul><li> Post en hackaday: <a rel="nofollow" class="external free" href="http://hackaday.com/2015/07/03/hackaday-prize-entry-they-make-fpgas-that-small/">http://hackaday.com/2015/07/03/hackaday-prize-entry-they-make-fpgas-that-small/</a></li>
+<li> DIPSY: Fpga en un dip8: <a rel="nofollow" class="external free" href="https://hackaday.io/project/6592-dipsy">https://hackaday.io/project/6592-dipsy</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.latticesemi.com/About/Newsroom/PressReleases/2015/201502UltraLite.aspx">iCE40</a>: FPGA muy pequeña, de Lattice</li>
+<li> Hackaday post: <a rel="nofollow" class="external text" href="http://hackaday.com/2015/05/29/an-open-source-toolchain-for-ice40-fpgas/">Opensource toolchaing para FPGAs</a>
+<ul><li> <a rel="nofollow" class="external free" href="https://github.com/cseed/arachne-pnr">https://github.com/cseed/arachne-pnr</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.clifford.at/icestorm/">icestorm</a></li>
+<li> <a rel="nofollow" class="external free" href="http://www.latticesemi.com/icestick">http://www.latticesemi.com/icestick</a></li>
+<li> <a rel="nofollow" class="external free" href="http://www.clifford.at/yosys/">http://www.clifford.at/yosys/</a>: Sintetizador para FPGA libre!!!!! al fin!!!!!  Para Verilog</li>
+<li> Para conseguirlo, no tuvieron más remedio que hacer ingeniería inversa del bitstream: <a rel="nofollow" class="external free" href="http://hackaday.com/2015/03/29/reverse-engineering-lattices-ice40-fpga-bitstream/">http://hackaday.com/2015/03/29/reverse-engineering-lattices-ice40-fpga-bitstream/</a></li></ul></li>
+<li> Vídeos:
+<ul><li> <a rel="nofollow" class="external free" href="https://www.youtube.com/watch?v=u1ZHcSNDQMM">https://www.youtube.com/watch?v=u1ZHcSNDQMM</a></li>
+<li> <a rel="nofollow" class="external free" href="https://www.youtube.com/watch?v=yUiNlmvVOq8">https://www.youtube.com/watch?v=yUiNlmvVOq8</a></li></ul></li>
+<li> Documentación:
+<ul><li> <a rel="nofollow" class="external text" href="http://www.ece.umd.edu/courses/enee359a/verilog_tutorial.pdf">tutorial de Verilog</a> (PDF)</li></ul></li>
+<li> Ejemplo completo de iverilog en linux:
+<ul><li> <a rel="nofollow" class="external free" href="http://iverilog.wikia.com/wiki/GTKWAVE">http://iverilog.wikia.com/wiki/GTKWAVE</a>  (Instalar iverilog y gtkwave)</li></ul></li></ul>
+<ul><li> Otro post en hackaday: <a rel="nofollow" class="external text" href="http://hackaday.com/2015/07/28/open-source-fpga-toolchain-builds-cpu/">CPU libre sobre lattice FPGA</a></li></ul>
+<ul><li> <a rel="nofollow" class="external text" href="https://hackaday.io/project/6636-iced-an-arduino-style-board-with-ice-fpga">Tarjeta entrenadora estilo arduino</a>. Licencia libre. ¡SEGUIR!!!!!</li></ul>
+<ul><li> <a rel="nofollow" class="external text" href="http://www.fleasystems.com/fleaFPGA.html">FleaFPGA</a> Placa para FPGA de lattice. El modelo NO está soportado por las icestorm (todavía), pero es una buena placa objetivo. Tiene potencial</li></ul>
+<p><br>
+</p>
+<h2><span class="mw-headline" id="Verilog">Verilog</span></h2>
+<ul><li> <a rel="nofollow" class="external free" href="http://hackaday.com/2015/07/21/learn-fpgas-in-your-browser/">http://hackaday.com/2015/07/21/learn-fpgas-in-your-browser/</a>. Hackaday: simulando verilog en el navegador</li>
+<li> <a rel="nofollow" class="external free" href="http://www.edaplayground.com/">http://www.edaplayground.com/</a>. Simulador web de verilog</li>
+<li> <a rel="nofollow" class="external free" href="http://verilog.comuf.com/docs.html">http://verilog.comuf.com/docs.html</a>: Listado de tutoriales de Verilog</li>
+<li> <a rel="nofollow" class="external text" href="http://hackaday.com/2015/08/20/learning-verilog-for-fpgas-flip-flops/">tutorial verilog Hackaday: flip-flips</a></li></ul>
+<h2><span class="mw-headline" id="CPUs">CPUs</span></h2>
+<ul><li> <a rel="nofollow" class="external text" href="https://github.com/zylin/zpu">ZPU: cpu libre programable con GCC</a></li></ul>
+<h2><span class="mw-headline" id="Otros_proyectos">Otros proyectos</span></h2>
+<ul><li> <a rel="nofollow" class="external text" href="http://www.element14.com/community/groups/fpga-group/blog/2014/07/21/flavia-the-free-logic-array">Flavia</a>. Es una idea similar a lo que yo tenía pensado: hacer una fpga virtual sobre una real para usar sólo herramientas libres. Flavia es similar, pero implementan un CPLD y las herramientas libres para su programación</li>
+<li> <a rel="nofollow" class="external text" href="https://code.google.com/p/xxicc/">xxicc</a>. Relacionado con flavia. Ya tienen una iCEstick y han probado icestorm.</li>
+<li> <a rel="nofollow" class="external text" href="http://www.fpga4fun.com/CNC.html">CNC con FPGA</a></li></ul>
+<h2><span class="mw-headline" id="Perifericos">Perifericos</span></h2>
+<h3><span class="mw-headline" id="I2C">I2C</span></h3>
+<ul><li> Tutorial i2c:  <a rel="nofollow" class="external text" href="http://howtomechatronics.com/tutorials/arduino/how-i2c-communication-works-and-how-to-use-it-with-arduino">link</a></li></ul>
+<h2><span class="mw-headline" id="Otros">Otros</span></h2>
+<ul><li> <a rel="nofollow" class="external text" href="https://media.ccc.de/browse/conferences/camp2015/camp2015-6730-fpgas_for_everyone.html#video">Charla de FPGAs en chaos 2015</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.academia.edu/5015377/Pr%C3%A1ctica_3_Dise%C3%B1o_de_un_controlador_VGA_en_VHDL">Controlador en VHDL</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.dsquaredrobotics.com/wiki/doku.php?id=en:spaceinvaders">Space invaders en VHDL</a></li>
+<li> <a rel="nofollow" class="external text" href="http://hackaday.com/2015/10/10/open-source-fpga-pi-hat/">Shield para Rasberry pi con FPGA de lattice</a></li>
+<li> <a rel="nofollow" class="external text" href="http://hackaday.com/2012/06/13/myhdl-python-programming-option-for-fpga/">python como HDL</a> <a rel="nofollow" class="external text" href="https://github.com/xesscorp/CAT-Board">Placa en github</a></li></ul>
+<h2><span class="mw-headline" id="Log">Log</span></h2>
+<ul><li> <b>10/Agosto/2015</b>: He descargado mi primer diseño verilog en la fpga, usando herramientas libres!!! Un programa "hola mundo" que enciende un led!!!!!</li>
+<li> <b>05/Agosto/2015</b>: Recibidas las dos <a rel="nofollow" class="external text" href="http://www.latticesemi.com/icestick">icesticks</a> compradas</li>
+<li> <b>31/Julio/2015</b>:  He instalado todo el tool-chain de la web de icestorm en un ubuntu 15.04. ¡Funciona!. Todos los ejemplos están en <a rel="nofollow" class="external text" href="https://github.com/Obijuan/mytests/tree/master/verilog">este github</a></li></ul>
+
+</div>
+</body>
+</html>
