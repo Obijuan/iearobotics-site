@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Obijuan:Notas sobre screencasts</title>
+	<link rel="stylesheet" href="load.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">Obijuan:Notas sobre screencasts</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><ul><li> Screencast que muestra algunas herramientas en Linux: <a rel="nofollow" class="external free" href="https://www.youtube.com/watch?v=kY-BLl7Ts3Y">https://www.youtube.com/watch?v=kY-BLl7Ts3Y</a></li>
+<li> Para visualizar las pulsaciones del ratón, y EL CIRCULO QUE APARECE EN EL RATON, existe la aplicación: keymon</li>
+<li> Para visualizar la webcam en una ventanita pequeña:
+<ul><li> mplayer</li></ul></li></ul>
+<pre>mplayer -cache 128 -tv driver=v4l2:width=176:height=177 -vo xv tv:// -noborder -geometry "95%:93%" -ontop
+</pre>
+<ul><li><ul><li> Se puede lanzar también con borde y sin tamaño, de manera que se ajuste</li></ul></li></ul>
+<pre>mplayer -cache 128 -tv driver=v4l2 -vo xv tv://
+</pre>
+<ul><li> El screencast lo capturo con kazam. Anteriormente usaba gtkrecordmydesktop</li></ul>
+
+</div>
+</body>
+</html>
