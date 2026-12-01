@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+	<meta charset="UTF-8"> 
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Curva serpentinoide</title>
+  	<link rel="stylesheet" href="load.css">
+</head>
+
+<body style="margin: 10px; font-size: 12px;">
+<h1 id="firstHeading" class="firstHeading" lang="es">Curva serpentinoide</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><div class="thumb tright"><div class="thumbinner" style="width:302px;">
+						<a href="images/6/6a/Serpentinoide-portada.png" class="image"><img alt="" src="Curva_serpentinoide_files/300px-Serpentinoide-portada_kNd-.png" width="300" height="130" class="thumbimage"></a>  <div class="thumbcaption">Gráfica de una curva serpentinoide (<i>Click para ampliar</i>)</div></div></div>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contenido</h2><span class="toctoggle">&nbsp;[<a href="#" id="togglelink">ocultar</a>]&nbsp;</span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Introducci.C3.B3n"><span class="tocnumber">1</span> <span class="toctext">Introducción</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Curva_Serpentinoide_Continua"><span class="tocnumber">2</span> <span class="toctext">Curva Serpentinoide Continua</span></a>
+<ul>
+<li class="toclevel-2 tocsection-3"><a href="#Definici.C3.B3n"><span class="tocnumber">2.1</span> <span class="toctext">Definición</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#.C3.81ngulo_de_serpenteo_.3Cmath.3E.5Calpha.3C.2Fmath.3E"><span class="tocnumber">2.2</span> <span class="toctext">Ángulo de serpenteo &lt;math&gt;\alpha&lt;/math&gt;</span></a>
+<ul>
+<li class="toclevel-3 tocsection-5"><a href="#Variaci.C3.B3n_de_la_forma_con_.3Cmath.3E.5Calpha.3C.2Fmath.3E"><span class="tocnumber">2.2.1</span> <span class="toctext">Variación de la forma con &lt;math&gt;\alpha&lt;/math&gt;</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-6"><a href="#N.C3.BAmero_de_ondulaciones_.28k.29"><span class="tocnumber">2.3</span> <span class="toctext">Número de ondulaciones (k)</span></a>
+<ul>
+<li class="toclevel-3 tocsection-7"><a href="#Variaci.C3.B3n_de_la_forma_con_k"><span class="tocnumber">2.3.1</span> <span class="toctext">Variación de la forma con k</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-8"><a href="#Longitud_.28l.29"><span class="tocnumber">2.4</span> <span class="toctext">Longitud (l)</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#Puntos_de_Inter.C3.A9s"><span class="tocnumber">2.5</span> <span class="toctext">Puntos de Interés</span></a>
+<ul>
+<li class="toclevel-3 tocsection-10"><a href="#Puntos_de_curvatura_0"><span class="tocnumber">2.5.1</span> <span class="toctext">Puntos de curvatura 0</span></a></li>
+<li class="toclevel-3 tocsection-11"><a href="#Puntos_de_M.C3.A1xima_curvatura"><span class="tocnumber">2.5.2</span> <span class="toctext">Puntos de Máxima curvatura</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-12"><a href="#Pendiente_de_la_curva_.3Cmath.3E.5Calpha_s.3C.2Fmath.3E"><span class="tocnumber">2.6</span> <span class="toctext">Pendiente de la curva &lt;math&gt;\alpha_s&lt;/math&gt;</span></a></li>
+<li class="toclevel-2 tocsection-13"><a href="#Formulaci.C3.B3n_en_coordenadas_cartesianas"><span class="tocnumber">2.7</span> <span class="toctext">Formulación en coordenadas cartesianas</span></a></li>
+<li class="toclevel-2 tocsection-14"><a href="#Altura_y_anchura_de_la_curva_serpentinoide"><span class="tocnumber">2.8</span> <span class="toctext">Altura y anchura de la curva serpentinoide</span></a></li>
+<li class="toclevel-2 tocsection-15"><a href="#Scripts_en_octave.2FMatlab"><span class="tocnumber">2.9</span> <span class="toctext">Scripts en octave/Matlab</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-16"><a href="#Curva_Serpentinoide_Discreta"><span class="tocnumber">3</span> <span class="toctext">Curva Serpentinoide Discreta</span></a>
+<ul>
+<li class="toclevel-2 tocsection-17"><a href="#.C3.81ngulo_de_doblaje"><span class="tocnumber">3.1</span> <span class="toctext">Ángulo de doblaje</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-18"><a href="#Autor"><span class="tocnumber">4</span> <span class="toctext">Autor</span></a></li>
+<li class="toclevel-1 tocsection-19"><a href="#Licencia"><span class="tocnumber">5</span> <span class="toctext">Licencia</span></a></li>
+<li class="toclevel-1 tocsection-20"><a href="#Repositorio"><span class="tocnumber">6</span> <span class="toctext">Repositorio</span></a></li>
+<li class="toclevel-1 tocsection-21"><a href="#Bibliograf.C3.ADa"><span class="tocnumber">7</span> <span class="toctext">Bibliografía</span></a></li>
+<li class="toclevel-1 tocsection-22"><a href="#Noticias"><span class="tocnumber">8</span> <span class="toctext">Noticias</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Introducci.C3.B3n">Introducción</span></h2>
+<p>La <b>curva serpentinoide</b> (o curva serpenoide, serpenoid curve en inglés) la descubrió el <b>profesor Hirose</b> en 1976 cuando realizaba su tesis doctoral en el Instituto de tecnología de Tokyo. Investigaba la biomecánica de las serpientes para su aplicación a la construcción de robots.
+</p><p>La curva serpentinoide es indispensable para el estudio y construcción de <b>robots ápodos</b> (gusanos y serpientes). El autor de este artículo la ha estudiado en su 
+	<a href="Juan_Gonzalez_Tesis.html" title="Juan Gonzalez:Tesis">tesis doctoral</a> para aplicarla a la locomoción de estos robots.
+</p><p>En este documento se describe la <b>curva/onda serpentinoide</b>, sus parámetros, sus propiedas y se presentan los <b>scripts de Octave/Matlab</b> que las implementan.
+</p>
+<h2><span class="mw-headline" id="Curva_Serpentinoide_Continua">Curva Serpentinoide Continua</span></h2>
+<h3><span class="mw-headline" id="Definici.C3.B3n">Definición</span></h3>
+<p>La curva serpentinoide es aquella cuya <a rel="nofollow" class="external text" href="https://es.wikipedia.org/wiki/Geometr%C3%ADa_diferencial_de_curvas#Curvatura_y_torsi.C3.B3n">curvatura</a> <i>varía sinusoidalmente con la distancia</i> a lo largo de la curva. Su <b>curvatura</b> está dada por la ecuación:
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td>&lt;math&gt;K(s) =  -\frac{2\pi k}{l}\alpha\sin\left(\frac{2\pi k}{l}s\right)&lt;/math&gt;
+</td>
+<td> (<b>ec. 1</b>)
+</td></tr></tbody></table>
+<p>donde:
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <b>l</b></td>
+<td> Longitud de la curva. l&gt;0
+</td></tr>
+<tr>
+<td> <b>s</b> </td>
+<td> Distancia a lo largo de la curva.  &lt;math&gt;s\in\left[0,l\right]&lt;/math&gt;
+</td></tr>
+<tr>
+<td> <b>k</b></td>
+<td> Número de ondulaciones. k&gt;0
+</td></tr>
+<tr>
+<td> <b>&lt;math&gt;\alpha&lt;/math&gt;</b> </td>
+<td> Ángulo de serpenteo. &lt;math&gt;\alpha\in\left[0,121\right]&lt;/math&gt;
+</td></tr></tbody></table>
+<h3><span class="mw-headline" id=".C3.81ngulo_de_serpenteo_.3Cmath.3E.5Calpha.3C.2Fmath.3E">Ángulo de serpenteo &lt;math&gt;\alpha&lt;/math&gt;</span></h3>
+<p>El ángulo de serpenteo &lt;math&gt;\alpha&lt;/math&gt; es la pendiente de la curva en el punto s=0 y determina la forma que tendrá la curva.
+</p><p>En la <b>figura 1</b> se muestra la forma para ángulos de serpenteo de 0, 30, 60 y 90. Para &lt;math&gt;\alpha=0&lt;/math&gt; es una recta situada sobre el eje x de longitud <i>l</i>. Al aumentar &lt;math&gt;\alpha&lt;/math&gt; la curva se eleva, ganando en altura pero reduciéndose en anchura. 
+</p><p>En la <b>figura 2</b> se muestra la curva serpentinoide para &lt;math&gt;\alpha=121&lt;/math&gt; grados, que es su valor máximo. A partir de ahí se producen colisiones entre los puntos de la curva.
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/9/9f/Serpenoid-continuous-alpha-range.png" class="image"><img alt="" src="Curva_serpentinoide_files/300px-Serpenoid-continuous-alpha-range_kNd-.png" width="300" height="159" class="thumbimage"></a>  <div class="thumbcaption"><b>Figura 1</b>: Forma de la curva serpentinoide para diferentes valores del <b>ángulo de serpenteo</b> (&lt;math&gt;\alpha&lt;/math&gt;) (click para ampliar)</div></div></div>
+</td>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/5/5c/Serpenoid-continuous-alpha-max.png" class="image"><img alt="" src="Curva_serpentinoide_files/300px-Serpenoid-continuous-alpha-max_kNd-.png" width="300" height="261" class="thumbimage"></a>  <div class="thumbcaption"><b>Figura 2</b>: Curva serpentinoide de <b>ángulo de serpenteo</b> (&lt;math&gt;\alpha&lt;/math&gt;) máximo. Se muestran dos ondulaciones (k=2) (click para ampliar)</div></div></div>
+</td></tr></tbody></table>
+<h4><span class="mw-headline" id="Variaci.C3.B3n_de_la_forma_con_.3Cmath.3E.5Calpha.3C.2Fmath.3E">Variación de la forma con &lt;math&gt;\alpha&lt;/math&gt;</span></h4>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <a href="images/3/3c/Serp_continuous_alpha_anim.gif" class="image"><img alt="Serp continuous alpha anim.gif" src="Curva_serpentinoide_files/Serp_continuous_alpha_anim_kNd-.gif" width="568" height="149"></a>
+</td></tr></tbody></table>
+<h3><span class="mw-headline" id="N.C3.BAmero_de_ondulaciones_.28k.29">Número de ondulaciones (k)</span></h3>
+<p>El <b>parámetro k</b> determina el número de ondulaciones de la curva serpentinoide.
+</p><p>En la <b>figura 3</b> se han representado tres curvas con el mismo valor del ángulo de serpenteo (&lt;math&gt;\alpha=70&lt;/math&gt;) y misma longitud pero con diferentes valores de k. Al aumentar k, aumenta el número de ondulaciones, disminuye la altura pero la anchura permanece constante
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/3/33/Serpenoid-continuous-k-range.png" class="image"><img alt="" src="Curva_serpentinoide_files/300px-Serpenoid-continuous-k-range_kNd-.png" width="300" height="188" class="thumbimage"></a>  <div class="thumbcaption"><b>Figura 3</b>: Forma una curva serpentinoide de longitud l para diferentes valores del <b>parámetro k</b>, manteniendo fijo el valor de &lt;math&gt;\alpha&lt;/math&gt; a 70 (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<h4><span class="mw-headline" id="Variaci.C3.B3n_de_la_forma_con_k">Variación de la forma con k</span></h4>
+<p>En la siguiente animación se muestra cómo varía la forma de una curva serpentinoide continua de longitud fija l=1 y ángulo de serpenteo &lt;math&gt;\alpha&lt;/math&gt;=70 con el parámetro k.
+Se puede apreciar una propiedad muy importante: <b>La anchura en el eje x NO varía con k</b>
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <a href="images/c/c5/Serp_continuous_k_anim.gif" class="image"><img alt="Serp continuous k anim.gif" src="Curva_serpentinoide_files/Serp_continuous_k_anim_kNd-.gif" width="428" height="317"></a>
+</td></tr></tbody></table>
+<h3><span class="mw-headline" id="Longitud_.28l.29">Longitud (l)</span></h3>
+<p>La longitud l de la curva determina su escala. En la <b>figura 4</b> se muestra una curva serpentinoide con valores fijos del ángulo de serpenteo (&lt;math&gt;\alpha&lt;/math&gt;) y de las ondulaciones (k) pero con distintas longitudes. La forma es la misma, pero escalada.
+</p>
+<table>
+
+<tbody><tr>
+<td><div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/0/03/Serpenoid-continuous-l-range.png" class="image"><img alt="" src="Curva_serpentinoide_files/300px-Serpenoid-continuous-l-range_kNd-.png" width="300" height="202" class="thumbimage"></a>  <div class="thumbcaption"><b>Figura 4</b>: Forma de la curva serpentinoide con valores fijos del ángulo de serpenteo  &lt;math&gt;\alpha=70&lt;/math&gt; y k=1 para diferentes valores de la <b>longitud l</b>. La longitud determina la escala (<i>click para ampliar</i>)</div></div></div>
+</td></tr></tbody></table>
+<h3><span class="mw-headline" id="Puntos_de_Inter.C3.A9s">Puntos de Interés</span></h3>
+<div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/4/4b/Serpenoid-continuous-important-points.png" class="image"><img alt="" src="Curva_serpentinoide_files/300px-Serpenoid-continuous-important-points_kNd-.png" width="300" height="159" class="thumbimage"></a>  <div class="thumbcaption"><b>Figura 5</b>: Situación de los puntos de máxima y nula curvatura en una serpentinoide de k=2 y &lt;math&gt;\alpha&lt;/math&gt;=70 (<i>click para ampliar</i>)</div></div></div>
+<h4><span class="mw-headline" id="Puntos_de_curvatura_0">Puntos de curvatura 0</span></h4>
+<p>Los puntos de la curva serpentinoide en los cuales la curvatura es 0 se calculan igualando la ecuación 1 a cero:
+</p><p>&lt;math&gt;K\left(s\right)=0\,\Longrightarrow\, s=0,\,\frac{1}{2}\frac{l}{k},\,\frac{l}{k},\,\frac{3}{2}\frac{l}{k},\,2\frac{l}{k},\,\ldots\frac{1}{2}\frac{l}{k}n&lt;/math&gt; con n = 0, 1, 2 ...
+</p>
+<h4><span class="mw-headline" id="Puntos_de_M.C3.A1xima_curvatura">Puntos de Máxima curvatura</span></h4>
+<p>Los puntos donde la curvatura es máxima se calculan igualando la derivada del valor absoluto de la curvatura a cero:
+</p><p>&lt;math&gt;\frac{d\left|K\left(s\right)\right|}{ds}=0\,\Longrightarrow\, s=\frac{1}{4}\frac{l}{k},\,\frac{3}{4}\frac{l}{k},\,\frac{5}{4}\frac{l}{k},\ldots\frac{1}{4}\frac{l}{k}\left(2n+1\right)&lt;/math&gt;
+</p><p>En la figura 5 se muestra la situación de estos puntos en una curva serpentinoide de dos ondulaciones y ángulo de serpenteo de 70 grados. Los puntos de mínima curvatura coinciden con los cortes con el eje x. Lo puntos de máxima curvatura coinciden con los puntos con valor absoluto de sus ordenadas mayores
+</p>
+<h3><span class="mw-headline" id="Pendiente_de_la_curva_.3Cmath.3E.5Calpha_s.3C.2Fmath.3E">Pendiente de la curva &lt;math&gt;\alpha_s&lt;/math&gt;</span></h3>
+<div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/a/a0/Serpenoid-continuous-alpha_s.png" class="image"><img alt="" src="Curva_serpentinoide_files/300px-Serpenoid-continuous-alpha_s_kNd-.png" width="300" height="199" class="thumbimage"></a>  <div class="thumbcaption"><b>Figura 6</b>: &lt;math&gt;\alpha_s&lt;/math&gt; en diferentes puntos de la curva serpentinoide</div></div></div>
+<p>Denotamos <b>la pendiente del vector tangente</b> a la curva por el punto <b>s</b> como <b>&lt;math&gt;\alpha_s&lt;/math&gt;</b>
+</p><p>Por definición, la curvatura se define como el ritmo de cambio del vector unidad tangente a la curva, es decir:
+</p><p>&lt;math&gt;K(s)=\frac{d\alpha_{s}}{ds}&lt;/math&gt;
+</p><p>A partir de esa ecuación calculamos la pendiente de la curva mediante integración:
+</p><p>&lt;math&gt;\alpha_{s}=\alpha+\int_{0}^{s}K(s)ds&lt;/math&gt;
+</p><p>llegando a la expresión:
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td>&lt;math&gt;\alpha_{s}=\alpha\cos\left(\frac{2\pi k}{l}s\right)&lt;/math&gt;
+</td>
+<td> (<b>ec. 2</b>)
+</td></tr></tbody></table>
+<p>En la figura 6 se muestra el valor de &lt;math&gt;\alpha_s&lt;/math&gt; sobre una curva serpentinoide. En los puntos de máxima curvatura &lt;math&gt;\alpha_s=0&lt;/math&gt; y en los de curvatura nula |&lt;math&gt;\alpha_s&lt;/math&gt;|=&lt;math&gt;\alpha&lt;/math&gt;
+</p>
+<h3><span class="mw-headline" id="Formulaci.C3.B3n_en_coordenadas_cartesianas">Formulación en coordenadas cartesianas</span></h3>
+<div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/a/af/Serpenoid-continuous-cartesian-coordinates.png" class="image"><img alt="" src="Curva_serpentinoide_files/300px-Serpenoid-continuous-cartesian-coordinates_kNd-.png" width="300" height="251" class="thumbimage"></a>  <div class="thumbcaption"><b>Figura 7</b>: Cálculo de las coordenadas cartesianas de un punto s de la curva serpentinoide</div></div></div>
+<p>Las coordenadas cartesianas <i>(x,y)</i> de un punto <i>s</i> situado en la curva serpentinoide están dadas por las ecuaciones 3 y 4
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> &lt;math&gt;x\left(s\right)=\int_{0}^{s}\cos\left(\alpha\cos\left(\frac{2\pi k}{l}s\right)\right)ds&lt;/math&gt;
+</td>
+<td><b>ec. 3</b>
+</td></tr>
+<tr>
+<td> &lt;math&gt;y\left(s\right)=\int_{0}^{s}\sin\left(\alpha\cos\left(\frac{2\pi k}{l}s\right)\right)ds&lt;/math&gt;
+</td>
+<td> <b>ec. 4</b>
+</td></tr></tbody></table>
+<p>Estas integrales no tienen solución analítica, pero pueden ser resueltas numéricamente.<br>
+</p><p>Para su <b>deducción</b> hay que fijarse en el dibujo de la figura 7. En ella aparece una curva serpeninoide y un punto genérico situado a una distancia s. Sus coordenadas son <i>x(s)</i>, <i>y(s)</i>. La pendiente a la curva por el punto <i>s</i> es &lt;math&gt;\alpha_s&lt;/math&gt;. "Ampliando" el punto <i>s</i>, vemos que está aproximado por un segmento de longitud <i>ds</i>, que forma un ángulo &lt;math&gt;\alpha_s&lt;/math&gt; con el eje <i>x</i>. Las proyecciones de este segmento son: 
+</p>
+<ul><li> &lt;math&gt;dx=ds\ \cos\alpha_{s}&lt;/math&gt;</li>
+<li> &lt;math&gt;dy=ds\ \sin\alpha_{s}&lt;/math&gt;</li></ul>
+<p>La abscisa del punto <i>s</i> se obtiene por tanto mediante la integración de los <i>dx</i>. Luego se aplica la ecuación anterior para sustituir <i>dx</i> por <i>ds</i> y finalmente se aplica la ecuación 2:
+</p><p>&lt;math&gt;x\left(s\right)=\int_{0}^{s}dx=\int_{0}^{s}\cos\alpha_{s}ds=\int_{0}^{s}\cos\left(\alpha\cos\left(\frac{2\pi k}{l}s\right)\right)ds&lt;/math&gt;
+</p><p>El razonamiento para obtener <i>y(s)</i> es similar.
+</p>
+<h3><span class="mw-headline" id="Altura_y_anchura_de_la_curva_serpentinoide">Altura y anchura de la curva serpentinoide</span></h3>
+<p>TODO: formulas para h(alfa,k), w(alfa,k) y lambda(alfa,k)
+</p><p><br>
+</p>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <a href="images/c/c0/Icono_aviso.png" class="image"><img alt="Icono aviso.png" src="Curva_serpentinoide_files/Icono_aviso_kNd-.png" width="24" height="24"></a> En construcción].
+</td></tr></tbody></table>
+<h3><span class="mw-headline" id="Scripts_en_octave.2FMatlab">Scripts en octave/Matlab</span></h3>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <a href="images/c/c0/Icono_aviso.png" class="image"><img alt="Icono aviso.png" src="Curva_serpentinoide_files/Icono_aviso_kNd-.png" width="24" height="24"></a> En construcción].
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Curva_Serpentinoide_Discreta">Curva Serpentinoide Discreta</span></h2>
+<p>El <b>ángulo de doblaje varía de forma sinusoidal</b> a lo largo del eje corporal:
+</p>
+<h3><span class="mw-headline" id=".C3.81ngulo_de_doblaje">Ángulo de doblaje</span></h3>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <a href="images/c/c0/Icono_aviso.png" class="image"><img alt="Icono aviso.png" src="Curva_serpentinoide_files/Icono_aviso_kNd-.png" width="24" height="24"></a> En construcción].
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Autor">Autor</span></h2>
+<ul><li> <a href="Juan_Gonzalez_Main.html" title="Juan Gonzalez:Main"> Juan González-Gómez</a></li></ul>
+<h2><span class="mw-headline" id="Licencia">Licencia</span></h2>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <a href="images/c/c1/Cc_logo.png" class="image"><img alt="Cc logo.png" src="Curva_serpentinoide_files/Cc_logo_kNd-.png" width="88" height="31"></a> This work is licensed under a <a rel="nofollow" class="external text" href="http://creativecommons.org/licenses/by-sa/2.5/es/">Creative Commons Attribution-ShareAlike 2.5 Spain License</a>.
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Repositorio">Repositorio</span></h2>
+<ul><li> SVN del proyecto <a rel="nofollow" class="external free" href="http://svn.iearobotics.com/serpenoid/">http://svn.iearobotics.com/serpenoid/</a></li></ul>
+<p>Para obtener la versión actual del SVN:
+</p>
+<pre>svn co <a rel="nofollow" class="external free" href="http://svn.iearobotics.com/serpenoid/trunk">http://svn.iearobotics.com/serpenoid/trunk</a>
+</pre>
+<h2><span class="mw-headline" id="Bibliograf.C3.ADa">Bibliografía</span></h2>
+<ul><li> S. Hirose. <b>Biologically Inspired Robots (Snake-like Locomotor and Manipulator)</b>. Oxford Science Press, 1993.</li>
+<li> Juan Gonzalez-Gomez, "<b>Robótica Modular y Locomoción: Aplicación a Robots Ápodos</b>". Tesis doctoral. Universidad Autónoma de Madrid. Noviembre-2008 
+	(<a href="Juan_Gonzalez_Tesis.html" title="Juan Gonzalez:Tesis">Más información</a>)</li></ul>
+<h2><span class="mw-headline" id="Noticias">Noticias</span></h2>
+<ul><li> <b>18/Enero/2015</b>: Página migrada a <a rel="nofollow" class="external text" href="https://github.com/Obijuan/My-Ipython-notebooks/tree/master/serpenoid-curve">este python notebook</a> en github. Se puede visualizar <a rel="nofollow" class="external text" href="http://nbviewer.ipython.org/github/Obijuan/My-Ipython-notebooks/blob/master/serpenoid-curve/Serpenoid-Curve-es.ipynb">desde este enlace</a></li>
+<li> <b>28/Jun/2010</b>: Animación de la forma de la curva continua con el parámetro k</li>
+<li> <b>22/Jun/2010</b>: Animación de la forma de la curva continua con el parámetro alfa</li>
+<li> <b>15/Jun/2010</b>: 
+<ul><li> Script Octave de la curva serpentinoide migrado a Matlab</li>
+<li> Documentación sobre los parámetros l, k y &lt;math&gt;\alpha&lt;/math&gt;</li></ul></li>
+<li> <b>16/Enero/2009</b>: Creado repositorio y comenzada esta página</li></ul>
+
+
+</div>
+
+
+
+
+</div>
+</body>
+</html>
