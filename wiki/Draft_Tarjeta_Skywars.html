@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Draft:Tarjeta Skywars</title>
+	<link rel="stylesheet" href="load.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">Draft:Tarjeta Skywars</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><h2><span class="mw-headline" id="Roadmap">Roadmap</span></h2>
+<ul><li> <a href="Arduino_Nano.html" title="Arduino Nano">Arduino Nano</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.avrfreaks.net/">AVRfreaks</a></li>
+<li> Pasos:</li></ul>
+<ol><li> <strike>Ejemplo hola mundo "ledp" para Arduino nano. Comprobar que todo OK.</strike></li>
+<li> <strike>Ledon.c para AVR (sin entorno arduino). Cómo compilar. Cómo descargarlo.</strike></li>
+<li> <strike>Ejemplos de comunicaciones serie</strike></li>
+<li> <strike>Temporizadores y Delays</strike></li>
+<li> <strike>Mover un servo</strike></li>
+<li> Libreria para servos (fichero a parte)</li>
+<li> <strike>Ejemplo de oscilaciones sinusoidales</strike></li>
+<li> Servidor Servos8</li>
+<li> Servidor genérico</li>
+<li> Skywars-test--&gt; Acceso a los pines de la Skywars para pruebas</li>
+<li> <strike>Localizar Bootloader y grabarlo en AVR</strike></li>
+<li> <strike>Poner AVR destino y grabar un ledp. ¿Qué software del pc se usa?</strike></li>
+<li> Prototipo Casero de la Skywars</li>
+<li> Grabar AVR con Bootloader y comprobar que todo ok</li>
+<li> Probar prog. de ejemplo ledp, servos, serie, etc...</li>
+<li> Usar Skywars como grabador</li>
+<li> Esquemático con Kicad</li>
+<li> PCB con Kicad</li>
+<li> Gerbers, verificacion</li>
+<li> Prototipo catacumbero</li>
+<li> Verificación y Corrección</li>
+<li> Primera tirada verde</li></ol>
+<h2><span class="mw-headline" id="Micros_ATmel_AVR">Micros ATmel AVR</span></h2>
+<ul><li> Microcontrolador ATMEL AVR
+<ul><li> <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Atmel_AVR">ATmel AVR en Wikipedia</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.atmel.com/dyn/resources/prod_documents/doc2486.pdf">Hoja de datos (Atmega8)</a> (Programacion serie, pag. 238)</li>
+<li> Inconveniente del Atmega8: Los puertos son de 6 bits, salvo uno de 8, pero es el que tiene las comunicaciones serie</li></ul></li></ul>
+<ul><li> Arduino
+<ul><li> <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Arduino">Arduino en Wikipedia</a></li>
+<li> El Arduino NG permite reset software. La idea es muy buena, usan DTR y RTS a la vez. Sólo cuando ambos están activados se hace el reset. Me parece simplemente genial.</li></ul></li></ul>
+<ul><li> Programacion in-circuit del ATmega8
+<ul><li> Se usan 4 pines: Reset, MISO, MOSI y SCLK</li>
+<li> No hay que aplicar ninguna tensión superior a 5v (a diferencia de los 12v del pic)</li>
+<li> El protocolo es serie síncrono de 8 bits</li>
+<li> <a rel="nofollow" class="external text" href="http://www.serasidis.gr/circuits/avr_isp/avr_isp.htm">Programador ISP</a> (In-system programmer). En este enlace hay un PDF en el que se indica cómo hacerse tu propio programador con tu Atmel, que es lo que quiero hacer yo&nbsp;:-) Vienen las fuentes. Pero lo mejor es que han creado un protocolo estándar por el puerto serie. Ese programador se llama Atmel Low Cost Serial Programmer y está soportado por la herramienta libre <a rel="nofollow" class="external text" href="http://www.nongnu.org/avrdude/">avrdude</a></li></ul></li></ul>
+
+</div>
+</body>
+</html>
+
