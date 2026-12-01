@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Obijuan:Notas sobre open dynamics engine en python</title>
+	<link rel="stylesheet" href="load.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">Obijuan:Notas sobre open dynamics engine en python</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><h2><span class="mw-headline" id="Introducci.C3.B3n">Introducción</span></h2>
+<p>Quiero aprender a manejar el <a rel="nofollow" class="external text" href="http://ode-wiki.org/wiki/index.php?title=Main_Page">Open Dynamics Engine</a> (ODE) en python. Está escrito en C/C++ pero tiene bindings para python.
+Usarlo en python nos permite poder simular física en Freecad
+</p>
+<h2><span class="mw-headline" id="Instalaci.C3.B3n">Instalación</span></h2>
+<p>A partir de la versión 0.12 del ODE, se han incluido los bindings de python en las propias fuentes. Anteriormente estaban en un proyecto separado, pyode, pero ya está obsoleto y NO se mantiene.
+</p><p>Para poder utilizar los bindings de python es necesario compilar las fuentes del ODE
+<b>NOTA:</b> El ode de ubuntu 14.10 está obsoleto (0.11) y no incluye los bindings. Hay que compilar a pelo
+</p><p>Las <a rel="nofollow" class="external text" href="http://ode-wiki.org/wiki/index.php?title=Manual:_Install_and_Use">instrucciones de instalación están en este link</a>
+</p><p>Una vez compilado e instalado el ODE, hay que exportar el path donde están las bibliotecas con:
+</p>
+<pre>export LD_LIBRARY_PATH=/lib:/usr/lib:/usr/local/lib
+</pre>
+<p>Ahora ya se puede usar import ode  desde nuestros programas en python&nbsp;:-)
+</p>
+<h2><span class="mw-headline" id="Ejemplos_de_utilizacion">Ejemplos de utilizacion</span></h2>
+<ul><li> Ejemplo 1: Caja sometida a gravedad</li></ul>
+
+</div>
+</body>
+</html>
