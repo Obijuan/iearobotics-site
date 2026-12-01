@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Taller UAM 2007</title>
+	<link rel="stylesheet" href="load.css">
+	<link rel="stylesheet" href="Todas_las_páginas_files/load_90O-.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">Taller UAM 2007</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contenido</h2><span class="toctoggle">&nbsp;[<a href="#" id="togglelink">ocultar</a>]&nbsp;</span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Software"><span class="tocnumber">1</span> <span class="toctext">Software</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#Linux"><span class="tocnumber">1.1</span> <span class="toctext">Linux</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Multiplataforma_.28Python.29"><span class="tocnumber">1.2</span> <span class="toctext">Multiplataforma (Python)</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-4"><a href="#BUGs"><span class="tocnumber">2</span> <span class="toctext">BUGs</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Enlaces"><span class="tocnumber">3</span> <span class="toctext">Enlaces</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Software">Software</span></h2>
+<ul><li> <a rel="nofollow" class="external text" href="../downloads/SDCC_config.pdf">Documentación para configurar el SDCC</a></li></ul>
+<ul><li> <a rel="nofollow" class="external text" href="./downloads/libreria_facil.zip">Ejemplos con la librería fácil</a></li></ul>
+<ul><li> <a rel="nofollow" class="external text" href="../downloads/programas_v14.rar">Ejemplos avanzados</a></li></ul>
+<p><br>
+</p>
+<h3><span class="mw-headline" id="Linux">Linux</span></h3>
+<ul><li> Ultima version programa de descargas: 
+	<a rel="nofollow" class="external text" href="../tmp/skybot-down.tgz">skybot-down.tgz</a></li></ul>
+<p>Por una errata, el ejecutable que está dentro del .tgz lo he llamado skypic_down. En la web se llama skybot-down así que hay que renombrarlo. Esta es la version 1.2 y en principio funciona bien con cualquier conversor USB-serie.
+</p>
+<h3><span class="mw-headline" id="Multiplataforma_.28Python.29">Multiplataforma (Python)</span></h3>
+<p>El software necesario es:
+</p>
+<ul><li> <a href="LibIris.html" title="LibIris">LibIris</a>. Cliente para el bootloader. Incluye un ejemplo para consola de manejo de la libreria. </li>
+<li> <a href="Iris.html" title="Iris">Iris</a>. Programa de descargas con interfaz gráfico basado en QT</li></ul>
+<p>De momento vamos a usar el ejemplo que hay en <a href="LibIris.html" title="LibIris">LibIris</a>
+</p>
+<h2><span class="mw-headline" id="BUGs">BUGs</span></h2>
+<ul><li> Uso el instalador y me falla al compilar.</li></ul>
+<p><br>Problema:
+</p>
+<pre>C:\robotica\programas\libreria_facil&gt;sdcc -mpic14 -p16f876a -c mogollon.c 
+Processor: 16f876a
+'16f876a' was not found.
+Valid devices are:
+p16f627  p16f628  p16f84   p16f873 
+p16f877  p16f819  
+</pre>
+<p>Solución:<br>
+</p><p>Primero hay que asegurarse de usar la versión del SDCC 2.6.0 o superior.<br>
+</p><p>Uno de los problemas más generales es que en algunas instalaciones los PATH de las aplicaciones no se configuran correctamente.
+Lo que hay que hacer es ir a Mi PC-&gt; propiedades-&gt; propiedades avanzadas y dentro de esa ventana configurar las variables de entorno.
+</p><p>Cada uno las tendrá que poner de acuerdo con su instalación:
+</p><p>Variable: PATH<br>
+Valor: "añadir al final lo siguiente" C:\proyectos\robotica\gputils\bin;C:\Archivos de programa\SDCC\bin<br><br>
+</p><p>Variable: GPUTILS_LKR_PATH<br>
+Valor: C:\proyectos\robotica\gputils\lkr<br><br>
+</p><p>Variable: GPUTILS_HEADER_PATH<br>
+Valor: C:\proyectos\robotica\gputils\header<br><br>
+</p>
+<h2><span class="mw-headline" id="Enlaces">Enlaces</span></h2>
+<ul><li> <a rel="nofollow" class="external text" href="../proyectos/cuadernos/ct11/ct11.html">Puerto serie y python</a>. Ejemplos de prueba del puerto serie en python para Linux/Windows. Incluye guía de instalación.</li></ul>
+
+</div>
+</body>
+</html>
