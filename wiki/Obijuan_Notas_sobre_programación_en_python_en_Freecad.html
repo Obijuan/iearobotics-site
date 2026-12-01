@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Obijuan:Notas sobre programación en python en Freecad</title>
+	<link rel="stylesheet" href="load.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">Obijuan:Notas sobre programación en python en Freecad</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contenido</h2><span class="toctoggle">&nbsp;[<a href="#" id="togglelink">ocultar</a>]&nbsp;</span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Introducci.C3.B3n"><span class="tocnumber">1</span> <span class="toctext">Introducción</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Roadmap"><span class="tocnumber">2</span> <span class="toctext">Roadmap</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Hito_0:_Leer"><span class="tocnumber">3</span> <span class="toctext">Hito 0: Leer</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Hito_1:_programa_.22hola_mundo.22"><span class="tocnumber">4</span> <span class="toctext">Hito 1: programa "hola mundo"</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Hito_2:_Scripts_con_GUI_en_FREECAD"><span class="tocnumber">5</span> <span class="toctext">Hito 2: Scripts con GUI en FREECAD</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="#Hito_3:_Script_con_gui_empotrada_en_Freecad"><span class="tocnumber">6</span> <span class="toctext">Hito 3: Script con gui empotrada en Freecad</span></a></li>
+<li class="toclevel-1 tocsection-7"><a href="#Hito_4:_Script_con_GUI_dise.C3.B1ada_con_QTdesigner"><span class="tocnumber">7</span> <span class="toctext">Hito 4: Script con GUI diseñada con QTdesigner</span></a></li>
+<li class="toclevel-1 tocsection-8"><a href="#Hito_5:_Script_con_la_gui_empotrada_en_la_pesta.C3.B1a_task"><span class="tocnumber">8</span> <span class="toctext">Hito 5: Script con la gui empotrada en la pestaña task</span></a></li>
+<li class="toclevel-1 tocsection-9"><a href="#Hito_6:_Establecer_los_parametros_h_y_d_del_cuerpo_de_la_rueda_del_miniskybot"><span class="tocnumber">9</span> <span class="toctext">Hito 6: Establecer los parametros h y d del cuerpo de la rueda del miniskybot</span></a></li>
+<li class="toclevel-1 tocsection-10"><a href="#Informaci.C3.B3n_de_inter.C3.A9s"><span class="tocnumber">10</span> <span class="toctext">Información de interés</span></a></li>
+<li class="toclevel-1 tocsection-11"><a href="#Log"><span class="tocnumber">11</span> <span class="toctext">Log</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Introducci.C3.B3n">Introducción</span></h2>
+<p>Quiero aprender a programar piezas en Freecad, al estilo openscad, para poder hacer piezas paramétricas.
+</p><p>Empezaremos con ruedas paramétricas para printbots
+</p>
+<h2><span class="mw-headline" id="Roadmap">Roadmap</span></h2>
+<ol><li> Hello world: programar un cilindro simple, con los parámetros h (grosor) y diámetro (d)</li>
+<li> scripts con GUI</li>
+<li> script con gui empotrada en Freecad</li>
+<li> Script con una GUI diseñada con QTcreator</li>
+<li> Script con la gui empotrada en la pestaña task</li>
+<li> Script con gui en pestaña task. Que se dibuje el cuerpo de la rueda y se puedan establecer los parametros h y d</li>
+<li> Programar la rueda del miniskybot, pero con esos mismos parametros variables</li>
+<li> Incluir 2 coronas: pequeña y grande y permitir que se puedan seleccionar una u otra para la rueda</li>
+<li> ¿Como crear un boton que al pulsarlo se abra el menú y permita meter una rueda definiendo sus parametros?</li>
+<li> ¿Cómo programar  un workbench de printbots? que incluya botones con piezas: ruedas, portapilas, chásis...</li></ol>
+<h2><span class="mw-headline" id="Hito_0:_Leer">Hito 0: Leer</span></h2>
+<ul><li> <a rel="nofollow" class="external text" href="http://www.freecadweb.org/wiki/index.php?title=Python_scripting_tutorial">python scripting tutorial</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.freecadweb.org/wiki/index.php?title=Power_users_hub">Power Users hub</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.freecadweb.org/wiki/index.php?title=Macros_recipes">Ejemplos de macros</a></li></ul>
+<h2><span class="mw-headline" id="Hito_1:_programa_.22hola_mundo.22">Hito 1: programa "hola mundo"</span></h2>
+<p>Visualizar un cilindro genérico (el mismo que cuando se le da al botón de cilindro en el workbench part)
+</p>
+<pre>import FreeCAD
+import Part
+
+doc = App.ActiveDocument
+cyl = doc.addObject("Part::Cylinder","Cylinder")
+cyl.Label = "Cylinder"
+doc.recompute()
+</pre>
+<p>Otro ejemplo, con la función cilindro definida, donde se le pasan los parámetros de altura y diámetro
+</p>
+<pre>import FreeCAD
+import Part
+
+def cylinder(h = 8, d = 56):
+    doc = App.ActiveDocument
+    cyl = doc.addObject("Part::Cylinder","Cylinder")
+    cyl.Label = "Cylinder"
+    cyl.Height = h
+    cyl.Radius = d / 2.0 <br>
+cylinder()
+cylinder(h = 20, d =10)
+App.ActiveDocument.recompute()
+</pre>
+<p>He encontrado <b>una forma más sencilla</b> de hacer el cilindro:
+</p>
+<pre>import FreeCAD
+import Part
+
+#-- radius = 56, height = 8
+cyl = Part.makeCylinder(56, 8)
+Part.show(cyl)
+</pre>
+<p>sin embargo el objeto que se crea es un "shape". Las propiedades de altura y radio se pierden. Nos servirá por tanto para construir otros objetos, pero no para hacer algo paramétrico que cambie dinámicamente
+</p>
+<h2><span class="mw-headline" id="Hito_2:_Scripts_con_GUI_en_FREECAD">Hito 2: Scripts con GUI en FREECAD</span></h2>
+<p>Ejemplo hola mundo para sacar una ventana emergente
+</p>
+<pre>from PyQt4 import QtGui
+QtGui.QMessageBox.information(None,"Titulo","Hola Mundo!")
+</pre>
+<p>Ventana desde la que especifiar el lado para hacer un cubo
+</p>
+<pre>from PyQt4 import QtGui, QtCore
+import Part, FreeCAD
+from FreeCAD import Base, Vector
+
+class BoxExample(QtGui.QWidget):
+	def __init__(self): 
+		super(BoxExample, self).__init__()
+		self.initUI()
+
+	def initUI(self):
+		self.setGeometry(100, 100, 260, 100)
+		self.setWindowTitle('Mi cubo')
+		self.lengthLabel = QtGui.QLabel("Lado: ",self)
+		self.lengthLabel.move(20, 20)
+		self.length = QtGui.QLineEdit(self)
+		self.length.move(100, 15)
+ 		
+		self.okButton = QtGui.QPushButton("Crear cubo",self)
+		self.okButton.move(20, 60)
+		self.show()
+		
+		QtCore.QObject.connect (self.okButton, QtCore.SIGNAL("pressed()"),self.box)
+		
+	def box(self):
+		l = float(self.length.text())
+		box = Part.makeBox(l, l, l)
+		Part.show(box)
+
+
+d = BoxExample()
+</pre>
+<h2><span class="mw-headline" id="Hito_3:_Script_con_gui_empotrada_en_Freecad">Hito 3: Script con gui empotrada en Freecad</span></h2>
+<p>Widget "hola mundo" empotrado en la gui de Freecad, en la parte de la derecha:
+</p>
+<pre>import sys
+from PyQt4 import QtGui, QtCore
+app = QtGui.qApp
+mw = app.activeWindow()
+
+myWidget = QtGui.QDockWidget()
+mw.addDockWidget(QtCore.Qt.RightDockWidgetArea,myWidget)
+
+myWidget.setObjectName("my Nice New Widget")
+myWidget.resize(QtCore.QSize(300,100)) # sets size of the widget
+label = QtGui.QLabel("Hello World", myWidget) # creates a label
+label.setGeometry(QtCore.QRect(50,50,200,24)) # sets its size
+label.setObjectName("myLabel") # sets its name, so it can be found by name
+</pre>
+<h2><span class="mw-headline" id="Hito_4:_Script_con_GUI_dise.C3.B1ada_con_QTdesigner">Hito 4: Script con GUI diseñada con QTdesigner</span></h2>
+<p>Hay que instalar el paquete:
+</p>
+<ul><li> qt4-designer</li></ul>
+<p>El qt designer se ejecuta así:
+</p>
+<pre>$ designer-qt4
+</pre>
+<p>Con el qt designer se gener un fichero con extensión ui que es el que contiene la interfaz.
+Esta interfaz se puede pasar a código python mediante el comando:
+</p>
+<pre>$ pyuic4 testgui.ui -o python.py
+</pre>
+<p>que se instala con:
+</p>
+<pre>sudo apt-get install pyqt4-dev-tools
+</pre>
+<p>Aquí está integrado en un lateral (aunque por temas de tamaño sale un poco feo, pero funciona)
+</p>
+<pre>import sys
+from PyQt4 import QtGui, QtCore
+
+app = QtGui.qApp
+mw = app.activeWindow()
+
+try:
+   _fromUtf8 = QtCore.QString.fromUtf8
+except AttributeError:
+   def _fromUtf8(s):
+       return s
+
+try:
+   _encoding = QtGui.QApplication.UnicodeUTF8
+   def _translate(context, text, disambig):
+       return QtGui.QApplication.translate(context, text, disambig, _encoding)
+except AttributeError:
+   def _translate(context, text, disambig):
+       return QtGui.QApplication.translate(context, text, disambig)
+
+class Ui_Dialog(object):
+   def setupUi(self, Dialog):
+       Dialog.setObjectName(_fromUtf8("Dialog"))
+       Dialog.resize(400, 300)
+       self.buttonBox = QtGui.QDialogButtonBox(Dialog)
+       self.buttonBox.setGeometry(QtCore.QRect(30, 240, 341, 32))
+       self.buttonBox.setOrientation(QtCore.Qt.Horizontal)
+       self.buttonBox.setStandardButtons(QtGui.QDialogButtonBox.Cancel|QtGui.QDialogButtonBox.Ok)
+       self.buttonBox.setObjectName(_fromUtf8("buttonBox"))
+
+       self.retranslateUi(Dialog)
+       QtCore.QMetaObject.connectSlotsByName(Dialog)
+
+   def retranslateUi(self, Dialog):
+       Dialog.setWindowTitle(_translate("Dialog", "Dialog", None))
+
+myNewFreeCADWidget = QtGui.QDockWidget()
+myNewFreeCADWidget.ui = Ui_Dialog() # load the Ui script
+myNewFreeCADWidget.ui.setupUi(myNewFreeCADWidget) # setup the ui
+mw.addDockWidget(QtCore.Qt.RightDockWidgetArea,myNewFreeCADWidget) # add the widget to the main window
+</pre>
+<p><b>Pregunta</b>: ¿Se puede cargar directamente el fichero ui? --&gt; Buscar!!!!
+</p>
+<h2><span class="mw-headline" id="Hito_5:_Script_con_la_gui_empotrada_en_la_pesta.C3.B1a_task">Hito 5: Script con la gui empotrada en la pestaña task</span></h2>
+<p>Este ejemplo esta tomado el banco de trabajo Ship. La GUI está en el fichero TaskPanel.ui. Se carga dinamicamente
+</p>
+<pre>import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtGui, QtCore
+
+class TaskPanel:
+   def __init__(self):
+       """Constructor."""
+       self.ui =  "/home/obijuan/.FreeCAD/TaskPanel.ui"
+       return
+
+   def reject(self):
+       """Cancel the job"""
+       return True
+
+   def clicked(self, index):
+       pass
+
+   def open(self):
+       pass
+
+   def needsFullSpace(self):
+       return True
+
+   def isAllowedAlterSelection(self):
+       return False
+
+   def isAllowedAlterView(self):
+       return True
+
+   def isAllowedAlterDocument(self):
+       return False
+
+   def helpRequested(self):
+       pass
+
+   def setupUi(self):
+       """Setup the task panel user interface."""
+       mw = self.getMainWindow()
+       form = mw.findChild(QtGui.QWidget, "TaskPanel")
+       self.form = form
+
+   def getMainWindow(self):
+       return QtGui.qApp.activeWindow()
+
+   def widget(self, class_id, name):
+       """Return the selected widget.
+
+       Keyword arguments:
+       class_id -- Class identifier
+       name -- Name of the widget
+       """
+       mw = self.getMainWindow()
+       form = mw.findChild(QtGui.QWidget, "TaskPanel")
+       return form.findChild(class_id, name)
+
+   def retranslateUi(self):
+       """Set the user interface locale strings."""
+       pass
+       
+panel = TaskPanel()
+Gui.Control.showDialog(panel)
+panel.setupUi()
+</pre>
+<h2><span class="mw-headline" id="Hito_6:_Establecer_los_parametros_h_y_d_del_cuerpo_de_la_rueda_del_miniskybot">Hito 6: Establecer los parametros h y d del cuerpo de la rueda del miniskybot</span></h2>
+<h2><span class="mw-headline" id="Informaci.C3.B3n_de_inter.C3.A9s">Información de interés</span></h2>
+<ul><li> <a rel="nofollow" class="external free" href="http://freecadbuch.de/doku.php?id=blog:ein_eigenes_fenster_in_der_freecad_oberflaeche">http://freecadbuch.de/doku.php?id=blog:ein_eigenes_fenster_in_der_freecad_oberflaeche</a>: En este enlace hay información interesante. Analizar!</li></ul>
+<h2><span class="mw-headline" id="Log">Log</span></h2>
+<ul><li> 28/Agosto/2014: Comenzada esta página</li></ul>
+
+</div>
+</body>
+</html>
