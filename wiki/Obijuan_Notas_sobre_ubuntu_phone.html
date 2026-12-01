@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Obijuan:Notas sobre ubuntu phone</title>
+	<link rel="stylesheet" href="load.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">Obijuan:Notas sobre ubuntu phone</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><ul><li> El 26/Marzo/2015 recibí mi <a rel="nofollow" class="external text" href="http://www.bq.com/es/ubuntu.html">ubuntu phone</a>!!!! &nbsp;:-)</li>
+<li> Es un Aquaris E4.5 con Ubuntu</li>
+<li> Las fuentes del kernel están en el <a rel="nofollow" class="external text" href="https://github.com/bq/aquaris-E4.5/tree/aquaris-E4.5-ubuntu-rtm">github de bq</a></li>
+<li> Aquí están las <a rel="nofollow" class="external text" href="https://developer.ubuntu.com/en/start/ubuntu-for-devices/installing-ubuntu-for-devices/">instrucciones para instalar ubuntu</a></li></ul>
+<h2><span class="mw-headline" id="Pruebas">Pruebas</span></h2>
+<h3><span class="mw-headline" id="02.2FAbril.2F2015">02/Abril/2015</span></h3>
+<p>Para flashear una imagen de ubuntu hacer lo siguiente:
+</p><p>Desde el PC ejecutar:
+</p>
+<ul><li> Descargar este fichero:  <a rel="nofollow" class="external text" href="http://people.canonical.com/~jhm/barajas/recovery.img">recovery.img</a></li>
+<li> En el movil ubuntu darle a reiniciar</li>
+<li> Dejamos apretado el botón de encendido y el del volumen +</li>
+<li> Cuando se pone el led rojo soltamos el de encendido</li>
+<li> Al cabo de unos segundos entramos en el modo Bootstrap</li>
+<li> Soltamos el botón de volumen +</li>
+<li> Con + seleccionamos el modo Fastboot</li>
+<li> Le damos al botón - para seleccionar Fastboot</li>
+<li> Ejecutar este comando desde ubuntu pc:</li></ul>
+<pre>$ ubuntu-device-flash touch --channel ubuntu-touch/stable/bq-aquaris.en --bootstrap --recovery-image recovery.img
+</pre>
+<pre>obijuan@dagobah ~
+$ ubuntu-device-flash touch --channel ubuntu-touch/stable/bq-aquaris.en --bootstrap --recovery-image recovery.img
+2015/04/02 11:20:45 Expecting the device to be in the bootloader... waiting
+2015/04/02 11:20:45 Device is |krillin|
+2015/04/02 11:20:45 Flashing version 20 from ubuntu-touch/stable/bq-aquaris.en channel and server <a rel="nofollow" class="external free" href="https://system-image.ubuntu.com/">https://system-image.ubuntu.com</a> to device krillin
+2015/04/02 11:21:04 Start pushing /home/obijuan/.cache/ubuntuimages/ubuntu-touch/stable/bq-aquaris.en/krillin/version-20.tar.xz to device
+2015/04/02 11:21:04 Start pushing /home/obijuan/.cache/ubuntuimages/pool/custom-a3941aab372c0186baf02b45f12a9f3fb09cf751b3fe5f938dc9c208190c4dd1.tar.xz to device
+2015/04/02 11:21:05 Start pushing /home/obijuan/.cache/ubuntuimages/pool/device-3d9dd0223548ca63a353ce8460b9aaa0ed5f7b065c4d11aeb8ee05a9c0fc28b3.tar.xz to device
+2015/04/02 11:21:05 Start pushing /home/obijuan/.cache/ubuntuimages/pool/ubuntu-82d7ffe31cedfe186f053995aef55d37377b38e282e66e8dbe97eb2b3945d0fd.tar.xz to device
+2015/04/02 11:21:05 Start pushing /home/obijuan/.cache/ubuntuimages/gpg/image-signing.tar.xz to device
+2015/04/02 11:21:05 Start pushing /home/obijuan/.cache/ubuntuimages/gpg/image-master.tar.xz to device
+2015/04/02 11:21:05 Done pushing /home/obijuan/.cache/ubuntuimages/ubuntu-touch/stable/bq-aquaris.en/krillin/version-20.tar.xz to device
+2015/04/02 11:21:05 Done pushing /home/obijuan/.cache/ubuntuimages/gpg/image-signing.tar.xz to device
+2015/04/02 11:21:05 Done pushing /home/obijuan/.cache/ubuntuimages/gpg/image-master.tar.xz to device
+2015/04/02 11:21:32 Done pushing /home/obijuan/.cache/ubuntuimages/pool/custom-a3941aab372c0186baf02b45f12a9f3fb09cf751b3fe5f938dc9c208190c4dd1.tar.xz to device
+2015/04/02 11:21:35 Done pushing /home/obijuan/.cache/ubuntuimages/pool/device-3d9dd0223548ca63a353ce8460b9aaa0ed5f7b065c4d11aeb8ee05a9c0fc28b3.tar.xz to device
+2015/04/02 11:22:22 Done pushing /home/obijuan/.cache/ubuntuimages/pool/ubuntu-82d7ffe31cedfe186f053995aef55d37377b38e282e66e8dbe97eb2b3945d0fd.tar.xz to device
+2015/04/02 11:22:22 Created ubuntu_command: /home/obijuan/.cache/ubuntuimages/ubuntu_commands717803469
+2015/04/02 11:22:22 Rebooting into recovery to flash
+</pre>
+<p><br>
+Tras varios minutos, nos arrancara el movil ubuntu tal cual vienen de fabrica
+</p><p>El proceso completo me ha tardado 5 minutos y medio.
+</p><p>Mas información:  <a rel="nofollow" class="external free" href="http://askubuntu.com/questions/602035/how-do-i-use-ubuntu-device-flash-with-the-bq-aquaris-e4-5">http://askubuntu.com/questions/602035/how-do-i-use-ubuntu-device-flash-with-the-bq-aquaris-e4-5</a>
+</p><p>Más información sobre la arquitectura de ubuntu touch: <a rel="nofollow" class="external free" href="http://events.linuxfoundation.org/sites/events/files/slides/Ubuntu%20Touch%20Internals_1.pdf">http://events.linuxfoundation.org/sites/events/files/slides/Ubuntu%20Touch%20Internals_1.pdf</a>
+</p><p><br>
+</p>
+<h3><span class="mw-headline" id="28.2FMarzo.2F2015">28/Marzo/2015</span></h3>
+<ul><li> Tengo instalado en el portatil un ubuntu 14.10</li></ul>
+<pre>$ lsb_release -dc
+Description:	Ubuntu 14.10
+Codename:	utopic
+</pre>
+<ul><li> Voy a instalar las <b>herramientas para flashear</b>:</li></ul>
+<pre>$ sudo add-apt-repository ppa:ubuntu-sdk-team/ppa
+$ sudo apt-get update
+$ sudo apt-get install ubuntu-device-flash
+</pre>
+<ul><li> Instalacion de phablet-tools. Son las herramientas que nos permiten acceder al telefono conectado por usb:</li></ul>
+<pre>$ sudo apt-get install phablet-tools
+</pre>
+<ul><li> Todas las utilidades includidas en phablet-tools se pueden ver con:</li></ul>
+<pre>$ dpkg -L phablet-tools | grep bin
+
+/usr/bin
+/usr/bin/phablet-config
+/usr/bin/phablet-test-run
+/usr/bin/repo
+/usr/bin/phablet-demo-setup
+/usr/bin/click-buddy
+/usr/bin/phablet-shell
+/usr/bin/phablet-network
+/usr/bin/phablet-click-test-setup
+/usr/bin/phablet-dev-bootstrap
+/usr/bin/phablet-screenshot
+/usr/bin/phablet-bootchart
+/usr/bin/phablet-flash
+</pre>
+<ul><li> Ponemos el teléfono en modo desarrollador. Para ello vamos a configuración del sistema y pinchamos en "Acerca de este teléfono", en la parte inferior. Luego pinchamos en mode de desarrollador en la parte inferior. Activamos el modo desarrollador (es necesario que haya algún tipo de seguridad. Yo tengo puesto un código, el 1234 (para frikear)</li></ul>
+<ul><li> Podemos usar ahora phablet-tools para tomer pantallazos y que se nos graben en nuestro directorio de trabajo. Lo hacemos así:</li></ul>
+<pre> $ phablet-screenshot test5.png
+ I: Dumping fb0 ...
+ 4657 KB/s (2073600 bytes in 0.434s)
+ I: Done
+</pre>
+<p>Nos genera el archivo test5.png, con un pantallazo del móvil. Esto es genial para hacer documentaciones.
+</p>
+<ul><li> Para poder instalar aplicaciones con apt-get install, y sentir el verdadero de poder&nbsp;:-)  es necesario poner la imagen del teléfono en modo de escritura - lectura. Esto lo hacemos con el comando:</li></ul>
+<pre> phablet-config writable-image
+</pre>
+<p>Al cabo de un tiempo el teléfono se re-iniciará en este modo, y ya podremos instalar dese apt-get install
+</p>
+<ul><li> Para abrir la consola hay que instalarla primero. Nos vamos a la tienda de ubuntu y buscamos la aplicación "Terminal". La instalamos</li></ul>
+<ul><li> Arrancamos el terminal</li></ul>
+<ul><li> Ahora ya podemos instalar. Vamos a probar con python:</li></ul>
+<p>sudo apt-get install python
+</p>
+<ul><li> Y lo arrancamos</li></ul>
+
+</div>
+</body>
+</html>
