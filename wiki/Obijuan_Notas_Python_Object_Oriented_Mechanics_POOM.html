@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Obijuan:Notas:Python Object Oriented Mechanics (POOM)</title>
+	<link rel="stylesheet" href="load.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">Obijuan:Notas:Python Object Oriented Mechanics (POOM)</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contenido</h2><span class="toctoggle">&nbsp;[<a href="#" id="togglelink">ocultar</a>]&nbsp;</span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Opencascade"><span class="tocnumber">1</span> <span class="toctext">Opencascade</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Instalaci.C3.B3n_en_Ubuntu_13.10"><span class="tocnumber">2</span> <span class="toctext">Instalación en Ubuntu 13.10</span></a>
+<ul>
+<li class="toclevel-2 tocsection-3"><a href="#Compilar_la_libreria_geom_.28opcional.29"><span class="tocnumber">2.1</span> <span class="toctext">Compilar la libreria geom (opcional)</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Compilar_smesh_.28opcional.29"><span class="tocnumber">2.2</span> <span class="toctext">Compilar smesh (opcional)</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Compilar_pythonocc"><span class="tocnumber">2.3</span> <span class="toctext">Compilar pythonocc</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Opencascade">Opencascade</span></h2>
+<ul><li> OpenCascade para python: <a rel="nofollow" class="external free" href="http://www.pythonocc.org/">http://www.pythonocc.org/</a>. Muy interesante!
+<ul><li> <a rel="nofollow" class="external text" href="http://julienbld.github.io/pycado/">pycado</a>. CAD en python que usa pythonocc</li></ul></li></ul>
+<ul><li> Opencascade github: <a rel="nofollow" class="external free" href="https://github.com/tpaviot/pythonocc">https://github.com/tpaviot/pythonocc</a></li></ul>
+<ul><li> <a rel="nofollow" class="external text" href="http://trac.lecad.si/vaje/raw-attachment/wiki/PythonOcc/VisualizationOfGeometryWithUtilisingpythonOCC.pdf">Documentación</a></li></ul>
+<h2><span class="mw-headline" id="Instalaci.C3.B3n_en_Ubuntu_13.10">Instalación en Ubuntu 13.10</span></h2>
+<ul><li> Instalación de opencascade:</li></ul>
+<p>Descargar del github:
+</p>
+<pre>git clone <a rel="nofollow" class="external free" href="https://github.com/tpaviot/pythonocc.git">https://github.com/tpaviot/pythonocc.git</a>
+</pre>
+<h3><span class="mw-headline" id="Compilar_la_libreria_geom_.28opcional.29">Compilar la libreria geom (opcional)</span></h3>
+<pre>cd pythoncc/src/contrib/geom-6.3.1.8
+mkdir cmake-build
+cd cmake-build
+cmake-gui ..
+</pre>
+<p>Darle a Configure y luego a Generate
+</p><p>modificar las variables:
+</p>
+<pre> OCE_INCLUDE_PATH  /usr/include/oce
+ OCE_LIB_PATH      /usr/lib
+</pre>
+<p>Volver a dar a Configure y Generate. Salir del cmake y compilar con make:
+</p>
+<pre>make
+sudo make install
+</pre>
+<h3><span class="mw-headline" id="Compilar_smesh_.28opcional.29">Compilar smesh (opcional)</span></h3>
+<pre>cd python/src/contrib/smesh-5.1.2.2
+mkdir cmake-build
+cd cmake-build
+cmake-gui
+
+</pre>
+<p>Darle a configure y Generate:
+</p><p>modificar las variables:
+</p>
+<pre> OCE_INCLUDE_PATH  /usr/include/oce
+ OCE_LIB_PATH      /usr/lib 
+</pre>
+<p><br>
+Pulsar configure y Generate
+modificar las variables:
+</p>
+<pre> OCE_INCLUDE_PATH  /usr/include/oce
+ OCE_LIB_PATH      /usr/lib
+</pre>
+<p>Pulsar otra vez configure y generate
+</p>
+<pre>make
+sudo make install
+</pre>
+<h3><span class="mw-headline" id="Compilar_pythonocc">Compilar pythonocc</span></h3>
+<p>Es necesario que el compilador de fortran esté instalado:
+</p>
+<pre>sudo apt-get install gfortran
+</pre>
+<p>cd pythonocc
+</p>
+<pre>mkdir cmake-build
+cd cmake-build
+cmake-gui ..
+</pre>
+<p>Pulsar configure y Generate
+modificar las variables:
+</p>
+<pre> OCE_INCLUDE_PATH  /usr/include/oce
+ OCE_LIB_PATH      /usr/lib
+</pre>
+<p>Pulsar en el check de las librerias GEOM y SMESH
+volver a pulsar configure y Generate
+</p><p>Compilar:
+</p>
+<pre>make
+sudo make install
+</pre>
+</div>
+</body>
+</html>
