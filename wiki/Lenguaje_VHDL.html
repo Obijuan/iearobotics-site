@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Lenguaje VHDL</title>
+	<link rel="stylesheet" href="load.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">Lenguaje VHDL</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contenido</h2><span class="toctoggle">&nbsp;[<a href="#" id="togglelink">ocultar</a>]&nbsp;</span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Introducci.C3.B3n"><span class="tocnumber">1</span> <span class="toctext">Introducción</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Ejemplos"><span class="tocnumber">2</span> <span class="toctext">Ejemplos</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#VHDL_en_Linux"><span class="tocnumber">3</span> <span class="toctext">VHDL en Linux</span></a>
+<ul>
+<li class="toclevel-2 tocsection-4"><a href="#Instalaci.C3.B3n"><span class="tocnumber">3.1</span> <span class="toctext">Instalación</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Simulando_un_registro"><span class="tocnumber">3.2</span> <span class="toctext">Simulando un registro</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-6"><a href="#Licencia"><span class="tocnumber">4</span> <span class="toctext">Licencia</span></a></li>
+<li class="toclevel-1 tocsection-7"><a href="#Autor"><span class="tocnumber">5</span> <span class="toctext">Autor</span></a></li>
+<li class="toclevel-1 tocsection-8"><a href="#Enlaces"><span class="tocnumber">6</span> <span class="toctext">Enlaces</span></a></li>
+<li class="toclevel-1 tocsection-9"><a href="#Noticias"><span class="tocnumber">7</span> <span class="toctext">Noticias</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Introducci.C3.B3n">Introducción</span></h2>
+<p>(por hacer)
+</p>
+<h2><span class="mw-headline" id="Ejemplos">Ejemplos</span></h2>
+<ul><li> Registro de 8 bits (<a rel="nofollow" class="external text" href="images/e/ee/Reg.tar.gz">Download</a>)</li></ul>
+<h2><span class="mw-headline" id="VHDL_en_Linux">VHDL en Linux</span></h2>
+<p>Se pueden simular diseños hardware en VHDL bajo linux usando las herramientas <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/GTKWave">gtkwave</a> y <a rel="nofollow" class="external text" href="http://ghdl.free.fr/">ghdl</a>.
+</p>
+<h3><span class="mw-headline" id="Instalaci.C3.B3n">Instalación</span></h3>
+<p>Su instalación es inmediata en <b>Debian</b> y <b>Ubuntu</b>. Seleccionar mediante Synaptic los paquetes gtkwave y ghdl o bien usar la siguiente línea de comando:
+</p>
+<pre>$ apt-get install ghdl gtkwave
+</pre>
+<h3><span class="mw-headline" id="Simulando_un_registro">Simulando un registro</span></h3>
+<p>Para comprobar que las herramientas están correctamente instaladas vamos a simular un registro de 8 bits. Para ello seguir los siguientes pasos:
+</p>
+<ul><li> Descargar el ejemplo (<a rel="nofollow" class="external text" href="images/e/ee/Reg.tar.gz">Reg.tar.gz</a>)</li>
+<li> Descomprimirlo y entrar en el directorio reg</li></ul>
+<pre>$ tar vzxf Reg.tar.gz
+$ cd reg
+</pre>
+<ul><li> Lanzar la simulación:</li></ul>
+<pre>$ make simulate
+ghdl -i --workdir=work *.vhd
+ghdl -m  --workdir=work reg_tb
+analyze reg_tb.vhd
+analyze reg.vhd
+elaborate reg_tb
+./reg_tb --wave=simulacion/reg_tb.ghw 
+reg_tb.vhd:106:6:@25585ns:(report note): Simulacion correcta
+gtkwave simulacion/reg_tb.ghw simulacion/reg_tb.cfg &amp;
+
+GTKWave Analyzer v3.1.10 (w)1999-2008 BSI 
+
+[0] start time.
+[25600000000] end time.
+Warning: encountered 8 glitches across 8 glitch regions.
+</pre>
+<p>Se abrirá el Gtkwave con los resultados de la simulación:
+</p>
+<table>
+<tbody><tr>
+<td> <div class="thumb tright"><div class="thumbinner" style="width:302px;"><a href="images/0/05/Vhdl-reg-pantallazo.jpg" class="image"><img alt="" src="Lenguaje_VHDL_files/300px-Vhdl-reg-pantallazo__srU.jpg" width="300" height="181" class="thumbimage"></a>  <div class="thumbcaption">Simulación de un registro de 8 bits en una máquina Debian/Lenny (Pinchar en la imagen para agrandar)</div></div></div>
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Licencia">Licencia</span></h2>
+<table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
+<tbody><tr>
+<td> <a href="images/c/c1/Cc_logo.png" class="image"><img alt="Cc logo.png" src="Lenguaje_VHDL_files/Cc_logo__srU.png" width="88" height="31"></a> This work is licensed under a <a rel="nofollow" class="external text" href="http://creativecommons.org/licenses/by-sa/3.0/es/">Creative Commons Attribution-ShareAlike 3.0 Spain License</a>.
+</td></tr>
+<tr>
+<td> <a href="images/d/d1/GPLv3-logo-red.png" class="image" title="150px">
+	<img alt="150px" src="Lenguaje_VHDL_files/GPLv3-logo-red__srU.png" width="100"></a> El código está liberado bajo licencia GPLv3
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Autor">Autor</span></h2>
+<p><a href="Juan_Gonzalez_Main.html" title="Juan Gonzalez:Main">Juan González Gómez</a>
+</p>
+<h2><span class="mw-headline" id="Enlaces">Enlaces</span></h2>
+<h2><span class="mw-headline" id="Noticias">Noticias</span></h2>
+<ul><li> <b>26/Feb/2009</b>: Comenzada esta página. Añadido el registro de 8 bits</li></ul>
+
+</div>
+</body>
+</html>
+
+
