@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" class="client-js">
+<head>
+    <meta charset="UTF-8">
+  	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Obijuan:Notas sobre AVR</title>
+	<link rel="stylesheet" href="load.css">
+</head>
+
+
+<body style="margin: 10px; font-size: 12px;">
+
+<h1 id="firstHeading" class="firstHeading" lang="es">Obijuan:Notas sobre AVR</h1>
+<div id="bodyContent" class="mw-body-content"></div>
+
+					<!-- start content -->
+					<div id="mw-content-text" lang="es" dir="ltr" class="mw-content-ltr"><p>Goal: learn more about the AVR core. Learn how to program in assembler. Implement an AVR core for the lattice FPGAs
+</p><p>some links to process:
+</p>
+<ul><li> <a rel="nofollow" class="external free" href="http://electronics.stackexchange.com/questions/32130/documentation-on-avr-as">http://electronics.stackexchange.com/questions/32130/documentation-on-avr-as</a></li>
+<li> <a rel="nofollow" class="external free" href="http://www.nongnu.org/avr-libc/">http://www.nongnu.org/avr-libc/</a></li>
+<li> AVR instruction set: <a rel="nofollow" class="external free" href="http://www.atmel.com/images/atmel-0856-avr-instruction-set-manual.pdf">http://www.atmel.com/images/atmel-0856-avr-instruction-set-manual.pdf</a></li>
+<li> <a rel="nofollow" class="external free" href="https://en.wikipedia.org/wiki/Atmel_AVR_instruction_set">https://en.wikipedia.org/wiki/Atmel_AVR_instruction_set</a></li>
+<li> <a rel="nofollow" class="external free" href="http://www.avr-tutorials.com/">http://www.avr-tutorials.com/</a></li></ul>
+<ul><li> Leer: <a rel="nofollow" class="external free" href="http://www.avrfreaks.net/forum/looking-avr-gcc-asm-example-or-tutorial-linux">http://www.avrfreaks.net/forum/looking-avr-gcc-asm-example-or-tutorial-linux</a></li></ul>
+<ul><li> Más información sobre prog. en assembler: <a rel="nofollow" class="external free" href="http://www.nongnu.org/avr-libc/user-manual/assembler.html">http://www.nongnu.org/avr-libc/user-manual/assembler.html</a></li>
+<li> <a rel="nofollow" class="external free" href="http://www.atmel.com/webdoc/AVRLibcReferenceManual/assembler_1ass_example.html">http://www.atmel.com/webdoc/AVRLibcReferenceManual/assembler_1ass_example.html</a></li></ul>
+<h2><span class="mw-headline" id="Ejemplo_hola_mundo">Ejemplo hola mundo</span></h2>
+<p>Codigo:
+</p>
+<pre>; This is an AVR assembly code
+
+ .org 0x00
+ 
+end:
+ rjmp end 
+</pre>
+<p>Para ensamblar:
+</p>
+<pre>$ avr-as test.asm -o test.out
+</pre>
+<p>Para generar el .hex:
+</p>
+<pre>$ avr-objcopy -j .text -j .data -O ihex test.out test.hex
+</pre>
+</div>
+</body>
+</html>
