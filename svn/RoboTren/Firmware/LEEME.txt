@@ -1,0 +1,27 @@
+Distintos programas para RoboTren
+
+RoboTren-basico.c
+-----------------
+-Algoritmo básico de seguimiento de linea negra. El caso blanco-blanco detiene
+el robot. Esto permite detenerlo en cualquier "estacion" con una tarjeta blanca
+-Muy facil de arrancar/parar el robot
+-No puede tomar cualquier bifurcacion
+-Los bumpers no se usan
+
+RoboTren-basico.c
+-----------------
+-Idem que RoboTren-basico, pero los bumpers se usan, de manera que cuando se
+activa alguno (o los dos) el robot se detiene
+
+RoboTren-exterior.c
+-------------------
+-Se usa el algoritmo de seguir el exterior del camino
+-El robot se detiene cuando algun bumper esta activado
+-Ventaja: Toma cualquier bifurcacion
+
+RoboTren-multi.c
+----------------
+-Prueba de diferentes algoritmos para usar en roboTren. Mediante el pulsador
+se cambia entre los algoritmos 1, 2 y 3 que son de seguimiento de la linea
+por el interior, exterior derecho y exterior izquierdo.
+-Los bumpers detienen el robot
