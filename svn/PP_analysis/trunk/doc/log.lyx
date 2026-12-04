@@ -1,0 +1,5236 @@
+#LyX 1.6.5 created this file. For more info see http://www.lyx.org/
+\lyxformat 345
+\begin_document
+\begin_header
+\textclass article
+\use_default_options true
+\language english
+\inputencoding auto
+\font_roman default
+\font_sans default
+\font_typewriter default
+\font_default_family default
+\font_sc false
+\font_osf false
+\font_sf_scale 100
+\font_tt_scale 100
+
+\graphics default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_amsmath 1
+\use_esint 1
+\cite_engine basic
+\use_bibtopic false
+\paperorientation portrait
+\leftmargin 1cm
+\topmargin 2cm
+\rightmargin 1cm
+\bottommargin 3cm
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\defskip medskip
+\quotes_language english
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\author "" 
+\author "" 
+\end_header
+
+\begin_body
+
+\begin_layout Title
+PP analysis
+\end_layout
+
+\begin_layout Author
+Juan Gonzalez-Gomez
+\end_layout
+
+\begin_layout Section
+Introduction
+\end_layout
+
+\begin_layout Standard
+In this document I want to document all the experiments I am doing with
+ the PP configurations.
+\end_layout
+
+\begin_layout Standard
+Basically, What I want to achieve is the complete understanding of the PP
+ configuration.
+ I really is a revision of my dissertation but with the following changes:
+\end_layout
+
+\begin_layout Itemize
+Using the OpenRave and OpenMR tools instead of the ODE
+\end_layout
+
+\begin_layout Itemize
+The sampling period is now fixed to a certain value.
+ In my dissertation the time between samples depends on the angular distance....
+ with the new aproach the frequency of the oscillation is fixed to a know
+ value.
+\end_layout
+
+\begin_layout Itemize
+Starting point: The PP flat model.
+ I want to analyse this simple model and to compare with the theoretical
+ equations
+\end_layout
+
+\begin_layout Section
+Log
+\end_layout
+
+\begin_layout Subsection
+Monday, August-23th-2010
+\end_layout
+
+\begin_layout Standard
+The examples I am developing are located within the openmr project.
+ In the future I will move to a different folder:
+\end_layout
+
+\begin_layout LyX-Code
+~/desarrollo/openmr/examples
+\end_layout
+
+\begin_layout Standard
+The current revision is: rev76
+\end_layout
+
+\begin_layout Standard
+What I have now is a program for moving the PP flat configuration (Minicube-I-fl
+at.cpp).
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 1: First locomotion tests
+\end_layout
+
+\begin_layout Itemize
+Simulation Step: 0.005 sec, Period=2 sec, Amplitude=50, Phase Diff=120, offset=0,
+ mu=0.1
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Number of cycles: 1
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+Step: 5.5
+\end_layout
+
+\begin_layout LyX-Code
+Step: 5.1
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Number of cycles: 5
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+Step: 5.4
+\end_layout
+
+\begin_layout LyX-Code
+Step: 5.8
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Number of cycles: 10
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+Step: 5.5
+\end_layout
+
+\begin_layout LyX-Code
+Step: 5.8
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Number of cycles: 50
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+Step: 5.7
+\end_layout
+
+\begin_layout LyX-Code
+Step: 5.6
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Number of cycles: 100
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+Step: 5.7
+\end_layout
+
+\begin_layout LyX-Code
+Step: 5.7
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+The first thing we can notice is that the step is not a fixed value.
+ It is not clear to me why is this happening.
+ There is some random component.
+ If the mean step is calculated over 100 cycles, the values are similar.
+ What is clear is that the mean value is 5.7 mm.
+\end_layout
+
+\begin_layout Standard
+
+\color blue
+Update
+\color inherit
+: (2010/Aug/27).
+ The experiment 1 program has been rewritten based on the TestBase class.
+ Simulation results:
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 1:
+\end_layout
+
+\begin_layout LyX-Code
+-----INIT Robot---
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+Period     : 2
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 2 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 1
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.005 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, 
+\series bold
+Step: 5.5
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, 
+\series bold
+Step: 5.1 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 2:
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ----
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 2
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 5
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.005 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, 
+\series bold
+Step: 5.4
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, 
+\series bold
+Step: 5.8 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 3:
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 2
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.005 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, 
+\series bold
+Step: 5.5 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, 
+\series bold
+Step: 5.8 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 4:
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 2
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 50
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.005 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, 
+\series bold
+Step: 5.7
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, 
+\series bold
+Step: 5.6 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 5:
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 2
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 100
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.005 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, 
+\series bold
+Step: 5.7 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, 
+\series bold
+Step: 5.7  
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 2: Effect of the simulation Step
+\end_layout
+
+\begin_layout Standard
+Here there are the results when the simulation step is 0.001 (more accuracy).
+ The step is calculated over one cycle.
+ The experiment is repeated 10 times (starting from the same initial position):
+\end_layout
+
+\begin_layout Itemize
+Test 1:
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions: 10
+\end_layout
+
+\begin_layout LyX-Code
+Period: 2 sec
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step: 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles:
+\series default
+ 
+\series bold
+1
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.1
+\end_layout
+
+\begin_layout Standard
+What can be seen is that the step is greather than the case in which the
+ simulation step is 0.005.
+ Also, the step is not a fixed value.
+ It changes...
+\end_layout
+
+\begin_layout Itemize
+Test 2:
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Period: 2 sec 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step: 0.001 sec 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.2
+\end_layout
+
+\begin_layout Itemize
+Test 3: 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Period: 2 sec 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step: 0.001 sec 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 5 
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.1
+\end_layout
+
+\begin_layout Itemize
+Test 4:
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Period: 2 sec 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step: 0.001 sec 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.2 
+\end_layout
+
+\begin_layout Standard
+It is clear that with 10 simulation cycles the same result is obtained in
+ every repetition.
+ Good!
+\end_layout
+
+\begin_layout Itemize
+Test 5:
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Period: 2 sec 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step: 0.001 sec 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 50 
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.2 
+\end_layout
+
+\begin_layout Standard
+As expected...
+ The same result in every repetition!
+\end_layout
+
+\begin_layout Itemize
+Test 6:
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Period: 2 sec 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step: 0.001 sec 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 100 
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.2 
+\end_layout
+
+\begin_layout Standard
+Just a confirmation....
+\end_layout
+
+\begin_layout Standard
+
+\color blue
+This software is rev77.
+\end_layout
+
+\begin_layout Paragraph*
+Conclusions:
+\end_layout
+
+\begin_layout Itemize
+Decreasing the simulation step, increase the accuracy
+\end_layout
+
+\begin_layout Itemize
+For simulation pourpuses, 
+\series bold
+step=0.001
+\series default
+ or less have to be used!
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+10 repetions
+\series default
+ is ok for calculating the Step (maybe less than 10 is also ok...)
+\end_layout
+
+\begin_layout Paragraph
+(UPDATE) 27/Aug/2010
+\end_layout
+
+\begin_layout Standard
+The experiment-2 has been rewritten.
+ Now the code is the same like experiment-1, but with different parameters
+ values
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 1:
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 1
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.1 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 2:
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 5 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.1 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 3
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.2 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 4
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 50
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.2 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 5
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 100
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 6.2 
+\end_layout
+
+\begin_layout Standard
+The 
+\series bold
+maximum error
+\series default
+, in this experiment is 
+\series bold
++-0.2mm
+\end_layout
+
+\begin_layout Subsubsection
+And now What?
+\end_layout
+
+\begin_layout Standard
+Is 6.2mm the maximum step that the PP-flat configuration can perform when
+ the phase difference is 120 and the amplitude is 50?.
+ The answer is NO.
+ Because we have to guarantee first that the joints really reach 50 degrees.
+ Maybe the the servo speed is not enough and before reaching 50 degrees
+ another sample is sent...
+\end_layout
+
+\begin_layout Standard
+For that reason we need to plot all the servo's angle in function of time
+ to see their real values.
+ Then the period has to be modified in order to meet this requirement.
+\end_layout
+
+\begin_layout Standard
+But for doing that, I have to implement the commands record on and off...
+ But before, I have to fix the pending bug...
+ So the TODO list is the following:
+\end_layout
+
+\begin_layout Subsubsection
+TODO List
+\end_layout
+
+\begin_layout Enumerate
+Fix the bugs in the servocontroller record command! 
+\color green
+OK
+\end_layout
+
+\begin_layout Enumerate
+Implement the record on/off commands in the sinusoidal controller 
+\color green
+OK
+\end_layout
+
+\begin_layout Enumerate
+Meassure the servo angle in the PP-flat configuration for one cycle (or
+ two) and determine if the servo reach the maximum angle (the amplitude)
+\end_layout
+
+\begin_layout Enumerate
+Change the period if necesary to fit this requirement
+\end_layout
+
+\begin_layout Enumerate
+Repeat the locomotion experiments to determine the maximum step...
+\end_layout
+
+\begin_layout Enumerate
+Do the same in the worst case: A=90 degrees.
+ That parameters should be ok for all the amplitudes!
+\end_layout
+
+\begin_layout Subsubsection
+Working...
+\end_layout
+
+\begin_layout Standard
+Points 1 and 2 finished! The new program Test-sinoscontroller2.cpp has been
+ implemented.
+ Now it can be see that the servos response is behind the references.
+ That is, that before reaching the reference position, the servo if moving
+ to the next position and never reaching completely the reference position.
+\end_layout
+
+\begin_layout Standard
+If the period is incresead, the servo response the error is decreased, BUT
+ the movement is performed not continuously.
+ From a kinematic point of view, it does not matter if the movement is not
+ smooth...
+ So for the calculation of the step it is better to use a very big period...
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 3: Influence of the period in the Step
+\end_layout
+
+\begin_layout Standard
+In this set of experiments I want to determine wich is the minimum period
+ that maximize the Step.
+ The first thing to do is to plot the servo positions vs the reference to
+ see how they match.
+\end_layout
+
+\begin_layout Standard
+The new project is located in the folder:
+\end_layout
+
+\begin_layout LyX-Code
+~/desarrollo/PP_analysis
+\end_layout
+
+\begin_layout Standard
+I have written the experiment-1.cpp example.
+ I want to embedded all the common code into the TestBase class.
+ So that, all the following experiments can reuse the code.
+ Now I am just doing copy & paste...
+ I prefer to have a common class...
+ Besides it will allow me to learm something about object-oriented programming!
+\end_layout
+
+\begin_layout Standard
+OK.
+ I have created the new TestBase class for being used as a base class for
+ all the experiments...
+ It is so powerfull!!!
+\end_layout
+
+\begin_layout Subsection
+Friday, August-27th-2010
+\end_layout
+
+\begin_layout Standard
+I have been working on the TestBase class.
+ Now All the examples in the openmr project are using it.
+ I have also started to re-write the experiments based on this class.
+ The code now is more readable...
+ but I am sure that in the near future I will have to create another class
+ derived from TestBase....
+\end_layout
+
+\begin_layout Standard
+Perfect! Now the Class Experiment has all the stuff to perform at least
+ the experiments 1, 2 and three!!!!
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 3 (continuation...)
+\end_layout
+
+\begin_layout Standard
+The first thing to to is to plot the robot joint angles.
+ It is done in the experiment3.cpp file.
+ The file created is experiment3-plot1.m.
+ All the value of the parameters of this experiment are:
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+const dReal STEP            = 0.001;
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+const dReal PERIOD          = 2;
+\end_layout
+
+\begin_layout LyX-Code
+const bool REALTIME         = true;
+\end_layout
+
+\begin_layout LyX-Code
+const bool SHOWGUI          = true;
+\end_layout
+
+\begin_layout LyX-Code
+const dReal AMPLITUDE       = 50;
+\end_layout
+
+\begin_layout LyX-Code
+const dReal PHASE_DIFF      = 120;
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+const int SIMULATION_CYCLES = 2;
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+const int REPETITIONS       = 1;
+\end_layout
+
+\begin_layout LyX-Code
+const string REC_FILE       = "experiment3_plot1.m";
+\end_layout
+
+\begin_layout LyX-Code
+const string ENV_FILE       = "models/Minicube-I-flat.env.xml";
+\end_layout
+
+\begin_layout Standard
+Only the locomotion in two cycles (with no repetition) is performed.
+ The Step is:
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Step: 6.3
+\end_layout
+
+\begin_layout Standard
+The original plot is the following:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename eps/experiment3_plot1.eps
+	scale 50
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Experiment3-plot1
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+What can be seen is that the the servo cannot follow the reference positions.
+ There are two effects of this:
+\end_layout
+
+\begin_layout Itemize
+1) When the period is ginished (t=2000), the servo is not in its initial
+ position (0 degrees).
+ That is the reson why before starting the next cycle some simulation time
+ is added.
+ The added time is enought to let the servo reach the 0 position
+\end_layout
+
+\begin_layout Itemize
+2) The servo never reach the amplitude angle.
+ It is always satisfized that angle < A
+\end_layout
+
+\begin_layout Standard
+Now, let's have a look at the same graph but with only the servo 0 and one
+ period:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename eps/experiment3_plot2.eps
+	scale 80
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Experiment3-plot2
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Standard
+Some values: 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+A1=46.8
+\series default
+,
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+A2=46.2
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+e1 = 0.87
+\end_layout
+
+\begin_layout Standard
+As can be seen, the real amplitude is 46.5 more or less.
+ That is, 3.5 degrees lesser than the real Amplitude.
+ We know that the Step depend on the amplitude, therefore the step for A=50
+ is greater than 6.3.
+\end_layout
+
+\begin_layout Standard
+We have to find the minimum period that makes the reference position and
+ the real angles be similar.
+ When the period is increased, the servos have more time to reach the reference
+ positions, but the movement is performed in a step by step manner, that
+ is, it is not smooth.
+ But it does not matter.
+ We are concern about the step.
+ We want to find the real value of the step with the amplitude.
+ If the movement is not smooth it does not matter.
+\end_layout
+
+\begin_layout Standard
+So, 
+\series bold
+the conclusion is that the PERIOD should be greater than 2
+\series default
+.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 2
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 4
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 1
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 1 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+n: 0,
+\series bold
+ Step: 6.8
+\end_layout
+
+\begin_layout LyX-Code
+Size: 4800
+\end_layout
+
+\begin_layout Standard
+As expected, increasing the perio means the Step is bigger (because the
+ real amplitude is closer to 50 degrees)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename eps/experiment3_plot3.eps
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Experiment3-plot3
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+A1=49.2 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+A2=-48.8
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+e1 = 0.03
+\end_layout
+
+\begin_layout Standard
+Now A1 and A2 are closer to 50 degrees.
+ The error is 0.8 and 1.2 respectively
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 3
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 1
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 1
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+RECORD on:experiment3_plot4.m
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, 
+\series bold
+Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+Size: 7200 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/experiment3_plot4.eps
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Experiment3-plot4
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+A1= 49.7
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+A2=-49.5
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+e1 =0
+\end_layout
+
+\begin_layout Standard
+The error is 0.3 and 0.5 respectively
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Execution 4
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 8
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 1
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 1 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec 
+\end_layout
+
+\begin_layout LyX-Code
+RECORD on:experiment3_plot5.m
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, 
+\series bold
+Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+Size: 9600 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+A1=49.9
+\series default
+ (0.1)
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+A2=-49.7
+\series default
+ (0.3)
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Execution 5
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 10
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 1
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 1
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+RECORD on:experiment3_plot6.m
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, 
+\series bold
+Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+Size: 12000
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A1=49.96 (0.04)
+\end_layout
+
+\begin_layout Itemize
+A2=49.86 (0.14)
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Execution 6
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 20
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 1
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 1
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec 
+\end_layout
+
+\begin_layout LyX-Code
+RECORD on:experiment3_plot7.m
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, 
+\series bold
+Step: 6.6
+\end_layout
+
+\begin_layout LyX-Code
+Size: 24000
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A1=50
+\end_layout
+
+\begin_layout Itemize
+A2=-49.93 (0.07)
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+It is strange to see that the step is a little bit smaller...
+ Maybe it is because it is calculated only in one cycle, and no repetition..
+\end_layout
+
+\begin_layout Paragraph
+Data recopilation
+\end_layout
+
+\begin_layout Standard
+Cycles:1
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="7" columns="5">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Period
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Step
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+A1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+A2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+e1
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6.3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+46.8
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+46.2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.87
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6.8
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+49.2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+48.8
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.03
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6.7
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+49.7
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+49.5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+8
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6.7
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+49.9
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+49.7
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+10
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6.7
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+49.96
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+49.86
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+20
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6.6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+50
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+49.93
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Paragraph
+Conclusions-I
+\end_layout
+
+\begin_layout Itemize
+The Step seems to be 6.7.
+ The minimum period is 6.
+ The A1 and A2 are very closer to 50
+\end_layout
+
+\begin_layout Itemize
+Period=5 should be tested
+\end_layout
+
+\begin_layout Itemize
+The number of cycles should be increased
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 4: Refinement of experiment 3
+\end_layout
+
+\begin_layout Standard
+The idea here is to collect more data before selecting the best period.
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Execution 1
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 20
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.5 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.5 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.6 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.5 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.6
+\end_layout
+
+\begin_layout LyX-Code
+FIN! 
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Execution 2
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 10
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.7 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.7 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.7 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.7 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.7 
+\end_layout
+
+\begin_layout LyX-Code
+FIN! 
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Execution 3
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 8
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.8
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.8 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+FIN! 
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Execution 4
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.7 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.8
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.8
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.8
+\end_layout
+
+\begin_layout LyX-Code
+FIN! 
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Execution 5
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 5
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.8
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.8
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.8
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.8
+\end_layout
+
+\begin_layout LyX-Code
+FIN
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Execution 6
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 4
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.8
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.7
+\end_layout
+
+\begin_layout LyX-Code
+FIN!
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Execution
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 3
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.6
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.6
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.6
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.6
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.6
+\end_layout
+
+\begin_layout LyX-Code
+FIN!
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Execution
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 2
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.2
+\end_layout
+
+\begin_layout LyX-Code
+FIN!
+\end_layout
+
+\begin_layout Paragraph
+Conclusions
+\end_layout
+
+\begin_layout Itemize
+The 
+\series bold
+Period
+\series default
+ can be chosen between 
+\series bold
+3-6
+\series default
+.
+ It is not clear where the step is maximum.
+ It is also not clear why it is change with period...
+ for periods bigger than a certain value, the step should be the same...
+ but it seem to rise and the fall..
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 5: Step vs phase difference for A=50
+\end_layout
+
+\begin_layout Standard
+I just doing simple test...
+ the surprise is that...
+ the best phase difference is 70 degrees!!!!! The movement is not very good..
+ I have tried to change the friction but the same result!.
+ So, maybe the problem is that I have to determine what is a good coordination.
+ Maybe maximizing the step is not the issue...
+ maybe I have to maximize the efficiency....
+\end_layout
+
+\begin_layout Standard
+Intuitively I know that a pd=120 is better than 70....
+\end_layout
+
+\begin_layout Subsection
+Saturday, August-28th-2010
+\end_layout
+
+\begin_layout Standard
+I have a few ideas to try.
+ I think that there is a problem with the PP-flat model.
+ It is clear that when the phase difference is 0, the step should be 0.
+\end_layout
+
+\begin_layout Standard
+But it is NOT the case.
+ The robot is moving forward!!!! I cannot be.
+ The rule of the pd=0 is broken!!!!!
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50 
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 0
+\end_layout
+
+\begin_layout LyX-Code
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001
+\end_layout
+
+\begin_layout LyX-Code
+sec -------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 1
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 1.2
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 1.9
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 1.7
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 1.4
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 1.5 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 1.6
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 1.4
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 1.8
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 1.7
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 1.52
+\end_layout
+
+\begin_layout Standard
+The first thing to do is 
+\series bold
+TO FIX THIS!!!!!
+\series default
+ And then I will see what hapen with the other experiments.
+\end_layout
+
+\begin_layout Subsubsection
+Test 1
+\end_layout
+
+\begin_layout Standard
+I have located the origin in the midle segment.
+ Now the result is:
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 0
+\end_layout
+
+\begin_layout LyX-Code
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: -0.6 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 0.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: -0.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 0.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: -0.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 0.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: -0.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 0.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: -0.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: -0.5 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: -0.1
+\end_layout
+
+\begin_layout LyX-Code
+FIN! 
+\end_layout
+
+\begin_layout Standard
+The mean step is lesser but it is not 0.
+ I have made a small test with phase differences 70 and 110 and the same
+ results are obtained (step(70)>step(110)).
+\end_layout
+
+\begin_layout Subsubsection
+Test 2
+\end_layout
+
+\begin_layout Standard
+I have located the local origin of every box in its middle.
+ I am also using 0.025kg for the tail and head and 0.05 for the segment in
+ the middle.
+ Now the results are:
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude : 50 
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 0
+\end_layout
+
+\begin_layout LyX-Code
+Period : 6
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions : 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: -0.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: -0.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 0.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: -0.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 0.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: -0.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: -0.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 0.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: -0.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 0.2 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: -0.04
+\end_layout
+
+\begin_layout Subsubsection
+Test 3
+\end_layout
+
+\begin_layout Standard
+Now I the reference piece is the middle segment.
+ The result is very similar:
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude : 50 
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 0 Period : 6
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions : 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 0.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: -0.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: -0.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: -0.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: -0.3 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 0.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: -0.1 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 0.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 0 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 0.1 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: -0.03
+\end_layout
+
+\begin_layout Subsubsection
+New model of the PP-flat configuration
+\end_layout
+
+\begin_layout Standard
+From rev-13, I have changed the PP-flat configuration (
+\color blue
+Minicube-I-flat-2
+\color inherit
+).
+ The main changes are:
+\end_layout
+
+\begin_layout Itemize
+More simetric (the origin is in the middle segment)
+\end_layout
+
+\begin_layout Itemize
+The head and tail mass is 25gr.
+ The middle segment mass is 50gr
+\end_layout
+
+\begin_layout Itemize
+The thickness is 0.02mm (In the previous model it was 2mm)
+\end_layout
+
+\begin_layout Standard
+This model seems to be a little better, but still persist the previous problems.
+\end_layout
+
+\begin_layout Paragraph
+Reference values 
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 4.85 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 4.804
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 4.808 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 4.835 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 4.828 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 4.834 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 4.844 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 4.845 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 4.81 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 4.825
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 4.828 
+\end_layout
+
+\begin_layout Standard
+Now the step are more similar between different repetitions.
+ This is good.
+ As can be seen, the step values are lesser than with the previous model.
+\end_layout
+
+\begin_layout Subsection
+Sunday, August-29th-2010
+\end_layout
+
+\begin_layout Subsubsection
+Behaviour with the period
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 1
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 2
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 4.2 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 4.189 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 4.189 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 4.21 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 4.136 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 4.212 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 4.217 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 4.204 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 4.197 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 4.188
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 4.194
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 2
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50 
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 3
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 4.578 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 4.567 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 4.552 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 4.557 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 4.55 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 4.564 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 4.572 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 4.594 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 4.553 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 4.593 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 4.568
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 3
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50 
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 4
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 4.661 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 4.706 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 4.678 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 4.716 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 4.698 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 4.743 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 4.775 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 4.71 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 4.734 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 4.69 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 4.711
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 2
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 5
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 4.753 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 4.788 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 4.829 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 4.819 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 4.772 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 4.783 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 4.736 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 4.769 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 4.788 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 4.803 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 4.784
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 2
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ----
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 4.85 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 4.804 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 4.808 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 4.835 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 4.828 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 4.834 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 4.844 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 4.845 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 4.81 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 4.825 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 4.828
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 2
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 8
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 4.884
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 4.856 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 4.845 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 4.924 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 4.876 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 4.886 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 4.885 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 4.887 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 4.881 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 4.855 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 4.878
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 2
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50 
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 10
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 4.931 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 4.931 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 4.906 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 4.866 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 4.942 
+\end_layout
+
+\begin_layout LyX-Code
+n: 5, Step: 4.917 
+\end_layout
+
+\begin_layout LyX-Code
+n: 6, Step: 4.922 
+\end_layout
+
+\begin_layout LyX-Code
+n: 7, Step: 4.888 
+\end_layout
+
+\begin_layout LyX-Code
+n: 8, Step: 4.878 
+\end_layout
+
+\begin_layout LyX-Code
+n: 9, Step: 4.941 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 4.912
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 2
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50 
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 20
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 5.062 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 5.105 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 5.083 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 5.053 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 5.084 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 5.077
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 2
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50 
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 50
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 5.481 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 5.412 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 5.41 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 5.356 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 5.444 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 5.42
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 2
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 120 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Period     : 100
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 5 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec 
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+n: 0, Step: 5.979 
+\end_layout
+
+\begin_layout LyX-Code
+n: 1, Step: 6.006 
+\end_layout
+
+\begin_layout LyX-Code
+n: 2, Step: 6.095 
+\end_layout
+
+\begin_layout LyX-Code
+n: 3, Step: 6.06 
+\end_layout
+
+\begin_layout LyX-Code
+n: 4, Step: 6.089 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Mean Step: 6.046
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Paragraph
+Summary
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="2" columns="11">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Period
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+8
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+10
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+20
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+50
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+100
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Mean Step
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4.194
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4.568
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4.711
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4.784
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4.828
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4.878
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4.912
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5.077
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5.42
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6.046
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Paragraph
+Graphical representation
+\end_layout
+
+\begin_layout Standard
+Here the data is plot (
+\series bold
+A50_df120_Step_vs_T.m
+\series default
+):
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename eps/A50_df120_Step_vs_T.eps
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+It can be seen that there are two kind of behaviour.
+ On one hand the step rise very fast....
+ until T=6 (more or less).
+ After that it is increased linearly.
+ The first stage is well explained because the amplitude A=50 is not reached
+ (the servo cannot follow the reference position).
+ I am not sure about the second behaviour..
+ What is clear is that there should be a maximum step...
+ I have to calculate it theoretically.
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 5 (continuation)
+\end_layout
+
+\begin_layout Standard
+Now it is time to resume the experiment 5, with the new PP-flat model.
+ The period is fixed to 6.
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 1:
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+Repetitions      : 1 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation cycles: 5 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+PD: 0-- Step: 0 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 10-- Step: 1.317 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 20-- Step: 2.254 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 30-- Step: 3.101 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 40-- Step: 3.978 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 50-- Step: 5.021 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 60-- Step: 5.618 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 70-- Step: 5.961 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 80-- Step: 6.04 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 90-- Step: 6.056 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 100-- Step: 5.775 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 110-- Step: 5.423 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 120-- Step: 4.806 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 130-- Step: 3.998 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 140-- Step: 3.071 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 150-- Step: 2.112 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 160-- Step: 1.07 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 170-- Step: 0.245 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 180-- Step: -0.004
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 2:
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50 
+\end_layout
+
+\begin_layout LyX-Code
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Repetitions      : 10 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+PD: 0-- Step: -0.033 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 10-- Step: 0.964 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 20-- Step: 2.149 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 30-- Step: 3.094 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 40-- Step: 4.069 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 50-- Step: 4.996 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 60-- Step: 5.653 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 70-- Step: 5.966 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 80-- Step: 6.072 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 90-- Step: 6.046 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 100-- Step: 5.785 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 110-- Step: 5.424 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 120-- Step: 4.817 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 130-- Step: 4.043 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 140-- Step: 3.057 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 150-- Step: 2.091 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 160-- Step: 1.061 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 170-- Step: 0.226 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 180-- Step: 0.009
+\end_layout
+
+\begin_layout Standard
+In this plot is drawn:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename eps/experiment5_plot1.eps
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The maximum value is obtained for PD=80.
+ It is equal to 6.07
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 3:
+\end_layout
+
+\begin_layout Standard
+The experiment is repeated, but with 5 cycles and 5 repetitions
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 180
+\end_layout
+
+\begin_layout LyX-Code
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Repetitions      : 5 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 5 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+PD: 0-- Step: -0.072 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 10-- Step: 0.877 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 20-- Step: 2.11 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 30-- Step: 3.035 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 40-- Step: 4.186 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 50-- Step: 4.918 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 60-- Step: 5.612 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 70-- Step: 5.962 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 80-- Step: 6.043 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 90-- Step: 6.041 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 100-- Step: 5.765 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 110-- Step: 5.445 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 120-- Step: 4.813 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 130-- Step: 4.048 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 140-- Step: 3.043 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 150-- Step: 2.102 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 160-- Step: 1.064 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 170-- Step: 0.234 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 180-- Step: 0.011
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 4:
+\end_layout
+
+\begin_layout Standard
+Now only with two repetitions:
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase diff : 180
+\end_layout
+
+\begin_layout LyX-Code
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Repetitions      : 2
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 5
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout LyX-Code
+PD: 0-- Step: -0.007 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 10-- Step: 0.63 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 20-- Step: 2.153 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 30-- Step: 3.402 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 40-- Step: 4.257 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 50-- Step: 4.982 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 60-- Step: 5.669 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 70-- Step: 5.937 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 80-- Step: 6.01 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 90-- Step: 6.037 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 100-- Step: 5.804 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 110-- Step: 5.451 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 120-- Step: 4.783 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 130-- Step: 4.013 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 140-- Step: 3.061 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 150-- Step: 2.108 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 160-- Step: 1.055 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 170-- Step: 0.239 
+\end_layout
+
+\begin_layout LyX-Code
+PD: 180-- Step: 0.021
+\end_layout
+
+\begin_layout Standard
+The comparison of the three plots:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename eps/experiment5_plot4.eps
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+It can be seen that they are very similar.
+ They differ more in the left-part...
+ In order to have more accuracy, I am going to chose 5 repetitions
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 5:
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude : 50
+\end_layout
+
+\begin_layout LyX-Code
+Period : 6
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Repetitions : 5 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 5 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Standard
+File: experiment5-plot5.m
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 6
+\color inherit
+:
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 10
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout Standard
+File: experiment5_plot6.m
+\end_layout
+
+\begin_layout Subsection
+Monday, August-30th-2010
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 5: Continuation
+\end_layout
+
+\begin_layout Standard
+The previous experiments (Test5 and Test6) took a lot of time.
+ The phase incrementation is 1 degree and for every phase diffference (180
+ in total) there are 10 cycles and 10 repetitions...
+ It is a lot! But the results are very accurate:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename eps/experiment5_plot7.eps
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The blue line connect the points taken with 5 repetitions and 5 periods.
+ The green are 10 repetitions and 10 periods.
+ The green graph is smoother than the blue.
+\end_layout
+
+\begin_layout Standard
+Also it can be seen that for phases >=90, the two plots are eactly the same!
+ There is very little noise superimposed.
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 6: Simetry
+\end_layout
+
+\begin_layout Standard
+I want to compare the simetry.
+ The step function should be an odd function: step(-pd)=-step(pd).
+ Let's check it! but first I have to implement the initial phase in the
+ Experiment Class!
+\end_layout
+
+\begin_layout Standard
+OK.
+ It is working.
+ Now it is time to test the simetry!
+\end_layout
+
+\begin_layout Itemize
+
+\color blue
+Test 1: 
+\end_layout
+
+\begin_layout Standard
+10 repetitions, phase inc: 2.
+ Phase range: -180, 180 (in progress)
+\end_layout
+
+\begin_layout LyX-Code
+Amplitude  : 50
+\end_layout
+
+\begin_layout LyX-Code
+Phase Ini  : 0
+\end_layout
+
+\begin_layout LyX-Code
+Period     : 6
+\end_layout
+
+\begin_layout LyX-Code
+---- Simulation parameters ---- 
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Repetitions      : 10
+\end_layout
+
+\begin_layout LyX-Code
+
+\series bold
+Simulation cycles: 10 
+\end_layout
+
+\begin_layout LyX-Code
+Simulation Step  : 0.001 sec
+\end_layout
+
+\begin_layout LyX-Code
+-------------------------------
+\end_layout
+
+\begin_layout Standard
+It took around two hours to complete...
+ The result is amazing!
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename eps/experiment6_plot1.eps
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+It is very similar to a sinusoidal function (but it is not).
+ There can be seen that the function is odd, so from now on only the range
+ from 0 to 180 will be analysed!
+\end_layout
+
+\begin_layout Standard
+The software is rev15.
+\end_layout
+
+\begin_layout Subsection
+Tuesday, August-31th-2010
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 7: Step vs phase different
+\end_layout
+
+\begin_layout Standard
+I have collected all the data for ploting the relationship between the step
+ vs phase difference (only positive part) for different amplitudes:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename eps/experiment7_all.eps
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+For A=90 it is not simulated because there appear an error with the ODE.
+\end_layout
+
+\begin_layout Subsection
+Tuesday, September-7th-2010
+\end_layout
+
+\begin_layout Subsubsection
+Experiment 8: Step vs Amplitude
+\end_layout
+
+\begin_layout Standard
+I have finished the experiment 8.
+ Here are the results:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename eps/experiment8_all.eps
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename eps/experiment8_all2.eps
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+As can be seen, the step is not increasing linearly with the amplitude.
+\end_layout
+
+\begin_layout Subsection
+Monday, october-4th-2010
+\end_layout
+
+\begin_layout Standard
+I have updated OpenRave to rev 1755.
+ The precision has been changed to Double.
+ I have done some test and I have seen that the results are quite similar...
+ so, doubling the precision does not change the step so much
+\end_layout
+
+\begin_layout Section*
+TODO
+\end_layout
+
+\begin_layout Itemize
+Generate the trajectory on the yz plane of the middle point (how can it
+ be done?)
+\end_layout
+
+\begin_layout Itemize
+Generate the trajectory of different important points: extremes and joints
+\end_layout
+
+\begin_layout Itemize
+What happens with the x direction? It is always 0?
+\end_layout
+
+\end_body
+\end_document
