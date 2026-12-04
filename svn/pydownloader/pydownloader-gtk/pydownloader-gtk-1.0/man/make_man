@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+all: man
+  
+DBK2MAN_XSL=/usr/share/xml/docbook/stylesheet/nwalsh/manpages/docbook.xsl
+
+
+man:: pydownloader-gtk.1
+
+pydownloader-gtk.1: pydownloader-gtk.xml
+	xsltproc --nonet $(DBK2MAN_XSL) pydownloader-gtk.xml
+
+view:: pydownloader-gtk.1
+	nroff -man pydownloader-gtk.1

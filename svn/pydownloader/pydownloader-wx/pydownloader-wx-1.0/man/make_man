@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+all: man
+  
+DBK2MAN_XSL=/usr/share/xml/docbook/stylesheet/nwalsh/manpages/docbook.xsl
+
+
+man:: pydownloader-wx.1
+
+pydownloader-wx.1: pydownloader-wx.xml
+	xsltproc --nonet $(DBK2MAN_XSL) pydownloader-wx.xml
+
+view:: pydownloader-wx.1
+	nroff -man pydownloader-wx.1
