@@ -1,0 +1,383 @@
+EESchema Schematic File Version 2
+LIBS:./Monolito-1_1,./skypads-2_0
+EELAYER 24  0
+EELAYER END
+$Descr A4 11700 8267
+Sheet 1 1
+Title "Tarjeta Skypads 2.0"
+Date "27 dec 2009"
+Rev "2.0"
+Comp "www.iearobotics.com"
+Comment1 "Hardware libre. Creative commons attribution share-alike"
+Comment2 "8 pulsadores"
+Comment3 "Juan Gonzalez"
+Comment4 "Ricardo Gomez"
+$EndDescr
+NoConn ~ 7500 2800
+Wire Wire Line
+	7500 2700 7400 2700
+Wire Wire Line
+	7400 2700 7400 3400
+Connection ~ 3250 2800
+Wire Wire Line
+	3350 2800 3250 2800
+Wire Wire Line
+	3150 3700 7400 3700
+Wire Wire Line
+	3150 3300 6500 3300
+Connection ~ 3850 3400
+Wire Wire Line
+	3850 2800 3850 3400
+Connection ~ 4050 3300
+Wire Wire Line
+	4050 2800 4050 3300
+Connection ~ 4250 3200
+Wire Wire Line
+	4250 2800 4250 3200
+Connection ~ 4450 3100
+Wire Wire Line
+	4450 2800 4450 3100
+Wire Wire Line
+	3150 4000 4850 4000
+Wire Wire Line
+	3150 3200 5700 3200
+Wire Wire Line
+	5700 4300 5700 3900
+Wire Wire Line
+	6500 4300 6500 3800
+Wire Wire Line
+	4850 4000 4850 4300
+Wire Wire Line
+	6600 2800 6500 2800
+Wire Wire Line
+	6500 2800 6500 3300
+Wire Wire Line
+	5800 2800 5700 2800
+Wire Wire Line
+	5700 2800 5700 3200
+Wire Wire Line
+	4850 4300 4950 4300
+Wire Wire Line
+	6200 4200 6250 4200
+Wire Wire Line
+	6250 4200 6250 4450
+Wire Wire Line
+	7050 4450 7050 4200
+Wire Wire Line
+	7050 4200 7000 4200
+Wire Wire Line
+	7500 4300 7400 4300
+Wire Wire Line
+	4950 2800 4850 2800
+Wire Wire Line
+	4850 2800 4850 3100
+Wire Wire Line
+	3150 3600 3250 3600
+Wire Wire Line
+	3250 3600 3250 4400
+Wire Wire Line
+	3150 3500 3250 3500
+Wire Wire Line
+	3250 3500 3250 2650
+Wire Wire Line
+	5350 2700 5400 2700
+Wire Wire Line
+	5400 2700 5400 2950
+Wire Wire Line
+	7900 4200 7950 4200
+Wire Wire Line
+	7950 4200 7950 4450
+Wire Wire Line
+	6500 4300 6600 4300
+Wire Wire Line
+	5700 4300 5800 4300
+Wire Wire Line
+	5400 4450 5400 4200
+Wire Wire Line
+	5400 4200 5350 4200
+Wire Wire Line
+	6250 2950 6250 2700
+Wire Wire Line
+	6250 2700 6200 2700
+Wire Wire Line
+	7000 2700 7050 2700
+Wire Wire Line
+	7050 2700 7050 2950
+Wire Wire Line
+	7950 2950 7950 2700
+Wire Wire Line
+	7950 2700 7900 2700
+Wire Wire Line
+	7400 4300 7400 3700
+Wire Wire Line
+	4850 3100 3150 3100
+Wire Wire Line
+	5700 3900 3150 3900
+Wire Wire Line
+	4550 2800 4550 4000
+Connection ~ 4550 4000
+Wire Wire Line
+	4350 2800 4350 3900
+Connection ~ 4350 3900
+Wire Wire Line
+	4150 2800 4150 3800
+Connection ~ 4150 3800
+Wire Wire Line
+	3950 2800 3950 3700
+Connection ~ 3950 3700
+Wire Wire Line
+	6500 3800 3150 3800
+Wire Wire Line
+	7400 3400 3150 3400
+Wire Wire Line
+	4550 2150 4550 2250
+Wire Wire Line
+	3350 4200 3250 4200
+Connection ~ 3250 4200
+Text Notes 1600 3750 0    40   ~
+pines del conector
+Text Notes 1600 3650 0    40   ~
+Numeracion de los
+Text Notes 1800 3100 0    60   ~
+Puerto B
+$Comp
+L CT_DOC CT_DOC2
+U 1 1 4B373254
+P 1900 4000
+F 0 "CT_DOC2" H 2000 3700 60  0001 C C
+F 1 "CT_DOC" H 2000 3600 60  0001 C C
+	1    1900 4000
+	1    0    0    -1  
+$EndComp
+$Comp
+L PORTB_DOC CT_DOC1
+U 1 1 4B373245
+P 1550 3500
+F 0 "CT_DOC1" H 1960 3300 60  0001 C C
+F 1 "PORTB_DOC" H 1940 3200 60  0001 C C
+	1    1550 3500
+	1    0    0    -1  
+$EndComp
+$Comp
+L VCC #PWR01
+U 1 1 4B2546E6
+P 4550 2150
+F 0 "#PWR01" H 4550 2300 30  0001 C C
+F 1 "VCC" H 4550 2250 30  0000 C C
+	1    4550 2150
+	1    0    0    -1  
+$EndComp
+$Comp
+L ARRAY8 R1
+U 1 1 4B25468F
+P 4550 2800
+F 0 "R1" H 3950 3300 60  0000 C C
+F 1 "4k7" H 3950 3200 60  0000 C C
+	1    4550 2800
+	1    0    0    -1  
+$EndComp
+NoConn ~ 5800 2700
+NoConn ~ 6200 2800
+NoConn ~ 6600 2700
+NoConn ~ 7000 2800
+NoConn ~ 7900 2800
+NoConn ~ 6600 4200
+NoConn ~ 7900 4300
+NoConn ~ 7500 4200
+NoConn ~ 7000 4300
+NoConn ~ 6200 4300
+NoConn ~ 5800 4200
+NoConn ~ 5350 4300
+NoConn ~ 4950 4200
+NoConn ~ 4950 2700
+NoConn ~ 5350 2800
+$Comp
+L VCC #PWR02
+U 1 1 4B25403E
+P 3250 2650
+F 0 "#PWR02" H 3250 2800 30  0001 C C
+F 1 "VCC" H 3250 2750 30  0000 C C
+	1    3250 2650
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR03
+U 1 1 4B254035
+P 3250 4400
+F 0 "#PWR03" H 3250 4430 30  0001 C C
+F 1 "GND" H 3250 4330 30  0001 C C
+	1    3250 4400
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR04
+U 1 1 4B254032
+P 5400 2950
+F 0 "#PWR04" H 5400 2980 30  0001 C C
+F 1 "GND" H 5400 2880 30  0001 C C
+	1    5400 2950
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR05
+U 1 1 4B25402E
+P 5400 4450
+F 0 "#PWR05" H 5400 4480 30  0001 C C
+F 1 "GND" H 5400 4380 30  0001 C C
+	1    5400 4450
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR06
+U 1 1 4B25402B
+P 6250 4450
+F 0 "#PWR06" H 6250 4480 30  0001 C C
+F 1 "GND" H 6250 4380 30  0001 C C
+	1    6250 4450
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR07
+U 1 1 4B253FED
+P 6250 2950
+F 0 "#PWR07" H 6250 2980 30  0001 C C
+F 1 "GND" H 6250 2880 30  0001 C C
+	1    6250 2950
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR08
+U 1 1 4B253FE7
+P 7050 2950
+F 0 "#PWR08" H 7050 2980 30  0001 C C
+F 1 "GND" H 7050 2880 30  0001 C C
+	1    7050 2950
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR09
+U 1 1 4B253FE5
+P 7950 2950
+F 0 "#PWR09" H 7950 2980 30  0001 C C
+F 1 "GND" H 7950 2880 30  0001 C C
+	1    7950 2950
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR010
+U 1 1 4B253FDC
+P 7050 4450
+F 0 "#PWR010" H 7050 4480 30  0001 C C
+F 1 "GND" H 7050 4380 30  0001 C C
+	1    7050 4450
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR011
+U 1 1 4B253FD8
+P 7950 4450
+F 0 "#PWR011" H 7950 4480 30  0001 C C
+F 1 "GND" H 7950 4380 30  0001 C C
+	1    7950 4450
+	1    0    0    -1  
+$EndComp
+$Comp
+L PWR_FLAG #FLG012
+U 1 1 4B253FC7
+P 3350 4200
+F 0 "#FLG012" H 3350 4470 30  0001 C C
+F 1 "PWR_FLAG" H 3350 4430 30  0000 C C
+	1    3350 4200
+	0    1    1    0   
+$EndComp
+$Comp
+L PWR_FLAG #FLG013
+U 1 1 4B253FC2
+P 3350 2800
+F 0 "#FLG013" H 3350 3070 30  0001 C C
+F 1 "PWR_FLAG" H 3350 3030 30  0000 C C
+	1    3350 2800
+	0    1    1    0   
+$EndComp
+$Comp
+L PULSADOR S6
+U 1 1 4B253F8D
+P 7900 4200
+F 0 "S6" H 7700 4325 50  0000 C C
+F 1 "PULSADOR" H 7710 4040 50  0001 C C
+	1    7900 4200
+	1    0    0    -1  
+$EndComp
+$Comp
+L PULSADOR S4
+U 1 1 4B253F89
+P 7000 4200
+F 0 "S4" H 6800 4325 50  0000 C C
+F 1 "PULSADOR" H 6810 4040 50  0001 C C
+	1    7000 4200
+	1    0    0    -1  
+$EndComp
+$Comp
+L PULSADOR S2
+U 1 1 4B253F86
+P 6200 4200
+F 0 "S2" H 6000 4325 50  0000 C C
+F 1 "PULSADOR" H 6010 4040 50  0001 C C
+	1    6200 4200
+	1    0    0    -1  
+$EndComp
+$Comp
+L PULSADOR S0
+U 1 1 4B253F84
+P 5350 4200
+F 0 "S0" H 5150 4325 50  0000 C C
+F 1 "PULSADOR" H 5160 4040 50  0001 C C
+	1    5350 4200
+	1    0    0    -1  
+$EndComp
+$Comp
+L PULSADOR S7
+U 1 1 4B253F75
+P 7900 2700
+F 0 "S7" H 7700 2825 50  0000 C C
+F 1 "PULSADOR" H 7710 2540 50  0001 C C
+	1    7900 2700
+	1    0    0    -1  
+$EndComp
+$Comp
+L PULSADOR S5
+U 1 1 4B253F72
+P 7000 2700
+F 0 "S5" H 6800 2825 50  0000 C C
+F 1 "PULSADOR" H 6810 2540 50  0001 C C
+	1    7000 2700
+	1    0    0    -1  
+$EndComp
+$Comp
+L PULSADOR S3
+U 1 1 4B253F6F
+P 6200 2700
+F 0 "S3" H 6000 2825 50  0000 C C
+F 1 "PULSADOR" H 6010 2540 50  0001 C C
+	1    6200 2700
+	1    0    0    -1  
+$EndComp
+$Comp
+L PULSADOR S1
+U 1 1 4B253F59
+P 5350 2700
+F 0 "S1" H 5175 2825 50  0000 C C
+F 1 "PULSADOR" H 5160 2540 50  0001 C C
+	1    5350 2700
+	1    0    0    -1  
+$EndComp
+$Comp
+L CT CT1
+U 1 1 4B24E379
+P 2800 3550
+F 0 "CT1" V 2800 3550 60  0000 C C
+F 1 "CT" V 2850 3550 60  0001 C C
+	1    2800 3550
+	-1   0    0    -1  
+$EndComp
+$EndSCHEMATC
