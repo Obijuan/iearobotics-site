@@ -1,0 +1,2008 @@
+#LyX 1.6.7 created this file. For more info see http://www.lyx.org/
+\lyxformat 345
+\begin_document
+\begin_header
+\textclass IEEEconf
+\begin_preamble
+
+\IEEEoverridecommandlockouts                              % This command is only
+                                                          % needed if you want to
+                                                          % use the \thanks command
+\overrideIEEEmargins
+
+\author{J. Gonzalez-Gomez, J. G. Victores, A. Valero-Gomez, M. Abderrahim%
+\thanks{J. Gonzalez-gomez, J. G. Victores, A. Valero-Gomez and M. Abderrahim are members of the Robotics Lab research group within the Department of System Engineering and Automation, Universidad Carlos III de Madrid{\tt\small ( jggomez,  jcgvicto,  avgomez,  mohamed)@ing.uc3m.es}}
+}
+\end_preamble
+\options letterpaper, 10 pt, conference
+\use_default_options true
+\language english
+\inputencoding auto
+\font_roman default
+\font_sans default
+\font_typewriter default
+\font_default_family default
+\font_sc false
+\font_osf false
+\font_sf_scale 100
+\font_tt_scale 100
+
+\graphics default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_amsmath 1
+\use_esint 1
+\cite_engine basic
+\use_bibtopic false
+\paperorientation portrait
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\defskip medskip
+\quotes_language english
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\author "" 
+\author "" 
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Motion Control of Differential Wheeled Robots with Joint Limit Constraints
+\end_layout
+
+\begin_layout Abstract
+The motion of wheeled mobile robots is inherently based on their wheels'
+ rolling capabilities.
+ The assumption is that each wheel can rotate indefinitely, forward and
+ backwards.
+ This is the starting point for all motion control mechanisms of wheeled
+ robots.
+ In this paper, a new motion capability of differential mobile robots with
+ limited wheel rotation capabilities is presented.
+ The robot will be able to travel any distance and change its direction
+ of movement even if the its wheels can not rotate within more than a certain
+ range of angles.
+ The proposed solution is based on the bio-inspired controller principles
+ used for modular and legged robots, in which oscillations are generated
+ for achieving motion.
+ A total of two oscillators, one per wheel, are enough to generate well-coordina
+ted rhythms on the wheels to control the robot motion.
+ The kinematics of this new type of mobile robot motion is presented, and
+ the relation between the oscillator's parameters and the trajectory is
+ studied.
+ Experiments with real robots will demonstrate the viability of this new
+ locomotion gait.
+\end_layout
+
+\begin_layout Section
+Introduction
+\end_layout
+
+\begin_layout Standard
+Motion control of a mobile robot assumes that its wheels can rotate indefinitely
+ and in any direction.
+ Based on this principle, controllers are designed to set the speed of the
+ wheels in order to follow a trajectory or reach a target location.
+ This motion principle is inherent to the wheel concept, and the four basic
+ wheel types rely on it: standard wheels, castor wheels, spherical wheels,
+ and Swedish wheels 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Siegwart04"
+
+\end_inset
+
+.
+ All of these configurations are controlled by means of their wheel's angular
+ velocities, assuming that their rotation is not constrained by any internal
+ or external factor.
+ 
+\end_layout
+
+\begin_layout Standard
+Researchers around the world are designing articulated wheeled robots 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "fu08"
+
+\end_inset
+
+ that include wheels and joints.
+ The combination of wheels and joints allows robots to adapt their morphology
+ to the terrain, increasing their maneuverability or even climbing steps
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Siegwart02"
+
+\end_inset
+
+.
+ These robots also have the capability of reconfiguring themselves if a
+ wheel is broken, continuing movement (with a reduced maneuverability),
+ thus increasing their robustness.
+\end_layout
+
+\begin_layout Standard
+Fault tolerant control systems is currently a hot topic of research, including
+ its applications in the field of mobile wheeled robots.
+ Within this topic, there are two important research issues: first, how
+ to detect faults from their consequences (self-aware agents) 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Sanz:cons"
+
+\end_inset
+
+; second, how to cope with faults once they are detected 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Axenie10"
+
+\end_inset
+
+.
+ Among this second line of research, it is important to deal with hardware
+ faults, that may require a reconfiguration of the robot to replace the
+ functionality of the faulty part.
+ Robustness can be also achieved by means of reconfigurable robots, which
+ are capable of adapting themselves to given tasks.
+ In these situations robots are not dealing with faults but with unexpected
+ situations or scenarios.
+ Hofbaur et al.
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Hofbaur10"
+
+\end_inset
+
+ have recently proposed a new wheeled modular re-configurable robot.
+ It consists of interconnected hexagonal cells that allow the user to quickly
+ configure/reconfigure various robot drives and change the robot's geometry.
+ The drive units that can be attached to each module are either standard
+ wheels or omni-directional wheels.
+ 
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/Miniskybot-1.eps
+	lyxscale 50
+	scale 50
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+A mobile robot with limited wheels, which cannot rotate 360 degrees
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:miniskybot-limited-wheels"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In 2002 Quinn et at.
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Quinn02"
+
+\end_inset
+
+ developed the idea of 
+\emph on
+whegs
+\emph default
+, that combines the advantages of wheels and legs.
+ Wheels are relatively simple, and allow a vehicle to move over terrain
+ quickly.
+ Legs allow robots to climb obstacles that are higher than what a wheeled
+ vehicle would be able to climb over.
+ Whegs have also been used for climbing robots 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Daltorio09"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The X-RHex biologically inspired hexapedal robot 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Galloway10"
+
+\end_inset
+
+ is the latest generation of the RHex family.
+ It includes six legs with a half-circle shape, each one connected to a
+ rotatory actuator.
+ Therefore, the legs turn like standard wheels.
+ Even if this design is mechanically simple, the robot is able to walk,
+ run, move on rough terrains, and climb stairs.
+\end_layout
+
+\begin_layout Standard
+Shen et al.
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Shen09"
+
+\end_inset
+
+ have designed the Quattroped, a new Leg-wheel hybrid mobile platform.
+ The morphology of the wheels can change dynamically from a full circle
+ into a half-circle leg, similar to the ones used by Rhex.
+ It has great mobility on both flat grounds (by wheels) and rough terrains
+ (by legs).
+\end_layout
+
+\begin_layout Standard
+All of these approaches rely on the 
+\begin_inset Quotes eld
+\end_inset
+
+rolling principle
+\begin_inset Quotes erd
+\end_inset
+
+ of the wheels, assuming that there are no limit constraints on the rotation
+ of the wheels.
+ This includes articulated wheeled robots, differential drive robots with
+ fault tolerance capabilities, modular reconfigurable wheeled robots, any
+ robot with the four basic types of wheels, and robots with whegs and Rhex-like
+ robots among others.
+ 
+\end_layout
+
+\begin_layout Standard
+The question that arises is if it is possible to provide mobility to a wheeled
+ robot when joint limit restrictions are imposed on the wheels.
+ If the wheels cannot rotate indefinitely, can the robot travel? How? These
+ questions, to the best of our knowledge, have not been addressed in literature.
+\end_layout
+
+\begin_layout Standard
+In this paper a new robot prototype with joint limit constraints (by design)
+ is presented (Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:miniskybot-limited-wheels"
+
+\end_inset
+
+).
+ The robot's wheels can only rotate within a certain range of angles.
+ Nonetheless, it will be proved that the robot is capable of performing
+ reasonable 2D translations and rotations without counting on any kind of
+ 
+\begin_inset Quotes eld
+\end_inset
+
+skid
+\begin_inset Quotes erd
+\end_inset
+
+ mechanism.
+\end_layout
+
+\begin_layout Section
+Limited wheels
+\end_layout
+
+\begin_layout Subsection
+Definition and classification
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/limited-wheels-types.eps
+	lyxscale 90
+	scale 33
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+The three types of limited wheels: by actuator, by shape or by the environment
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:limted-wheel-type"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The authors define a 
+\emph on
+limited wheel
+\emph default
+ as a driven wheel that has a limitation in the rotation angle.
+ Because of this constraint, the rotation range is less than 360 degrees:
+ the wheel cannot turn infinitely.
+ Limited wheels can be divided into three types (shown in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:limted-wheel-type"
+
+\end_inset
+
+) according to the nature of the constraints: limited by the actuator, limited
+ by the shape, and limited by the environment.
+ The first are driven by actuators that have some kinematic constraint,
+ such as linear actuators (pneumatic cylinders, SMA-based actuators...), or
+ servos which present mechanically built-in joint limits.
+\end_layout
+
+\begin_layout Standard
+The second type comprises wheels that cannot turn 360 degrees because their
+ shape is not a circle.
+ This restriction is caused either by external factors, such as impacts
+ capable of modifying the wheel's original shape, or by design criteria.
+ A wheel limited by shape (quarter circle section) can be seen in figure
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:limted-wheel-type"
+
+\end_inset
+
+.
+ Its rotation range is limited to 90 degrees (from -45 to 45 degrees).
+ A compendium of wheels limited by shape is shown in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Limited-wheels-shape"
+
+\end_inset
+
+.
+ 
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+I know the latter two wheels are very 
+\begin_inset Quotes eld
+\end_inset
+
+frikis
+\begin_inset Quotes erd
+\end_inset
+
+...
+ But Why not keeping them in the paper? They ilustrate very clearly the
+ idea of custom wheels.
+ New completely different wheels can be used for this 
+\begin_inset Quotes eld
+\end_inset
+
+crazy
+\begin_inset Quotes erd
+\end_inset
+
+ robots.
+ I have NOT added them for fun or for showing we are frikis, but just to
+ show how powerfull is this concept.
+ And also, science is not incompatible with the sense of humor.
+ Of course, if the reviewers think they should be removed, ok, we will do
+ it ;-)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/limited-wheels.eps
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Some examples of wheels limited by the shape.
+ 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Limited-wheels-shape"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The third type of limitation is due to the environment constraints.
+ Even if the wheel is not limited, objects in the environment may limit
+ the rotation angle, acting as if the limitation was inside the wheel.
+ An example is shown on the right of figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Limited-wheels-shape"
+
+\end_inset
+
+, in which the wheel is in a narrow path with walls in the front and the
+ back.
+ The wheel only can turn 90 degrees forward and then 90 degrees backward.
+\end_layout
+
+\begin_layout Standard
+The robot shown in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:miniskybot-limited-wheels"
+
+\end_inset
+
+ is the one built for the experiments.
+ The wheels are limited by shape (half-circle) with a rotation range of
+ 180 degrees.
+ The wheels' rotation is additionally limited by their actuators, as they
+ are attached to hobby servos which also have a rotation range of 180 degrees.
+\end_layout
+
+\begin_layout Subsection
+Locomotion principle
+\end_layout
+
+\begin_layout Standard
+The capacity of rolling indefinitely is inherent to the wheel concept.
+ The authors will refer to this as the 
+\begin_inset Quotes eld
+\end_inset
+
+rolling principle
+\begin_inset Quotes erd
+\end_inset
+
+.
+ On the contrary, this principle cannot be applied to limited wheels.
+ As joint angle limits exist, the rotational angle is confined to the 
+\begin_inset Formula $\varphi\in\left[-\varphi_{max},\varphi_{max}\right]$
+\end_inset
+
+ restriction.
+ Therefore, if a constant angular speed is applied to the wheel, the joint
+ angle limits will soon be reached.
+ Nevertheless, it is possible to apply oscillatory movements to the joint
+ axes, with certain amplitudes and frequencies, given they do not exceed
+ the joint limits.
+ We will refer to this idea as the 
+\begin_inset Quotes eld
+\end_inset
+
+swing principle
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Animals in nature perform rhythmic movements 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Degallier10"
+
+\end_inset
+
+ controlled by groups of neurons called central pattern generators (CPGs).
+ Some researchers have been applying these principles for controlling the
+ locomotion of bio-inspired robots 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Ijspeert08"
+
+\end_inset
+
+ and modular robots 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Carron11"
+
+\end_inset
+
+ with great success.
+ When the CPGs reach the steady state, they behave like sinusoidal oscillators.
+ Gonzalez-Gomez et al.
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Gonzalez-Gomez08"
+
+\end_inset
+
+ used these simplified oscillators to achieve the locomotion of modular
+ snake robots.
+ Changing the parameters of amplitude, frequency and phase difference many
+ locomotion gaits can be performed.
+\end_layout
+
+\begin_layout Standard
+In a similar way, the proposed swing principle for achieving the motion
+ of mobile robots with limited wheels is based on sinusoidal generators.
+ Only two of theses oscillators, one per wheel, are necessary for achieving
+ the desired robot motion.
+\end_layout
+
+\begin_layout Section
+Kinematics
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/kinematic-parameters.eps
+	scale 45
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+On the left: Kinematic parameters and reference frames.
+ On the right: control scheme of a differential drive robot with two limited
+ wheels
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Kinematics-parameters"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Differential drive mobile robot
+\end_layout
+
+\begin_layout Standard
+The kinematic model of a differential drive robot is obtained from the equation
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Basic-kin"
+
+\end_inset
+
+), where 
+\begin_inset Formula $\xi_{I}$
+\end_inset
+
+ and 
+\begin_inset Formula $\xi_{R}$
+\end_inset
+
+ are the robot poses referred to the inertial and robot frames respectively,
+ and 
+\begin_inset Formula $R\left(\theta\right)$
+\end_inset
+
+ is the instant rotation matrix for transforming from the robot to the global
+ reference frame, given by (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Rotation-matrix"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\dot{\xi_{I}}=R\left(\theta\right)\dot{\xi_{R}}\label{eq:Basic-kin}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+R\left(\theta\right)=\left[\begin{array}{ccc}
+\cos\theta & -\sin\theta & 0\\
+\sin\theta & \cos\theta & 0\\
+0 & 0 & 1\end{array}\right]\label{eq:Rotation-matrix}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The robot parameters, shown in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Kinematics-parameters"
+
+\end_inset
+
+, are the wheel's radius (
+\begin_inset Formula $r$
+\end_inset
+
+), the distance from the wheel to the center of mass (
+\begin_inset Formula $l$
+\end_inset
+
+), and the wheel's rotation angles (
+\begin_inset Formula $\varphi_{1}$
+\end_inset
+
+, 
+\begin_inset Formula $\varphi_{2}$
+\end_inset
+
+).
+ As the robot is a differential drive with a castor wheel, 
+\begin_inset Formula $\dot{\xi_{R}}$
+\end_inset
+
+ is given by the equation:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\dot{\xi_{R}}=\left[\begin{array}{c}
+\frac{r}{2}\left(\dot{\varphi_{1}}+\dot{\varphi_{2}}\right)\\
+0\\
+\frac{r}{2l}\left(\dot{\varphi_{1}}-\dot{\varphi_{2}}\right)\end{array}\right]\label{eq:Pose_robot_frame}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Combining (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Basic-kin"
+
+\end_inset
+
+), (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Rotation-matrix"
+
+\end_inset
+
+) and (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Pose_robot_frame"
+
+\end_inset
+
+), the equation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Kinematics-1"
+
+\end_inset
+
+) for the direct kinematics of a differential mobile robot with a castor
+ wheel is obtained, where 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $y$
+\end_inset
+
+ are the robot position coordinates in the global reference frame and 
+\begin_inset Formula $\theta$
+\end_inset
+
+ its orientation.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\dot{\xi_{I}}=\left[\begin{array}{c}
+\dot{x}\\
+\dot{y}\\
+\dot{\theta}\end{array}\right]=\left[\begin{array}{c}
+\frac{r}{2}\left(\dot{\varphi_{1}}+\dot{\varphi_{2}}\right)\cos\theta\\
+\frac{r}{2}\left(\dot{\varphi_{1}}+\dot{\varphi_{2}}\right)\sin\theta\\
+\frac{r}{2l}\left(\dot{\varphi_{1}}-\dot{\varphi_{2}}\right)\end{array}\right]\label{eq:Kinematics-1}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If the initial wheel angles are set to 0, and the initial orientation is
+ also 0, the equation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Kinematics-1"
+
+\end_inset
+
+) can be rewritten as:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\left[\begin{array}{c}
+\dot{x}\\
+\dot{y}\\
+\theta\end{array}\right]=\left[\begin{array}{c}
+\frac{r}{2}\left(\dot{\varphi_{1}}+\dot{\varphi_{2}}\right)\cos\left(\frac{r}{2l}\left(\varphi_{1}-\varphi_{2}\right)\right)\\
+\frac{r}{2}\left(\dot{\varphi_{1}}+\dot{\varphi_{2}}\right)\sin\left(\frac{r}{2l}\left(\varphi_{1}-\varphi_{2}\right)\right)\\
+\frac{r}{2l}\left(\varphi_{1}-\varphi_{2}\right)\end{array}\right]\label{eq:Kinematics-final}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+which is the general kinematic model for a differential drive mobile robot
+ with standard wheels, that moves according to the 
+\emph on
+rolling principle.
+\end_layout
+
+\begin_layout Subsection
+Oscillating wheels
+\end_layout
+
+\begin_layout Standard
+As previously stated, the locomotion of a differential drive mobile robot
+ with limited wheels follows the 
+\emph on
+swing principle
+\emph default
+.
+ The wheels cannot turn indefinitely, but they can oscillate.
+ In the model we propose, the two wheels are oscillating sinusoidally, as
+ shown in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Kinematics-parameters"
+
+\end_inset
+
+, according to the following equations: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\left[\begin{array}{c}
+\varphi_{1}\\
+\varphi_{2}\end{array}\right]=\left[\begin{array}{c}
+A\sin\left(\frac{2\pi}{T}t+\phi_{0}\right)+O\\
+A\sin\left(\frac{2\pi}{T}t+\Delta\phi+\phi_{0}\right)-O\end{array}\right]\label{eq:oscillating-wheels}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+where the amplitude (
+\begin_inset Formula $A$
+\end_inset
+
+), period (
+\begin_inset Formula $T$
+\end_inset
+
+) and initial phase (
+\begin_inset Formula $\phi_{0}$
+\end_inset
+
+) are the same for the two wheels.
+ The offset (
+\begin_inset Formula $O$
+\end_inset
+
+) is also the same in absolute value but with different sign.
+ There is a phase difference (
+\begin_inset Formula $\Delta\phi$
+\end_inset
+
+) between the right and left wheels.
+ Combining (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:oscillating-wheels"
+
+\end_inset
+
+) with (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Kinematics-final"
+
+\end_inset
+
+), the kinematic equations of differential mobile robot with limited wheels
+ are obtained: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\left[\begin{array}{c}
+\dot{x}\\
+\dot{y}\\
+\theta\end{array}\right]=\left[\begin{array}{c}
+\frac{\pi rA}{T}\left(C\left(0\right)+C\left(\Delta\phi\right)\right)\cos\theta\\
+\frac{\pi rA}{T}\left(C\left(0\right)+C\left(\Delta\phi\right)\right)\sin\theta\\
+\frac{r}{2l}\left(AS\left(0\right)-AS\left(\Delta\phi\right)+2O\right)\end{array}\right]\label{eq:kinematics-limited-wheels}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+where the 
+\begin_inset Formula $C(x)$
+\end_inset
+
+ and 
+\begin_inset Formula $S(x)$
+\end_inset
+
+ functions are defined as:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \[
+C\left(x\right)=\cos\left(\frac{2\pi n}{T}+\phi_{0}+x\right)\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \[
+S\left(x\right)=\cos\left(\frac{2\pi n}{T}+\phi_{0}+x\right)\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Controlling the movement
+\end_layout
+
+\begin_layout Subsection
+Trajectory and step
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/trajectory-1.eps
+	lyxscale 60
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Typical trajectory described by a differential mobile robot with limited
+ wheels controlled by means of two oscillators
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Typical-robot-trajectory"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The equation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Kinematics-final"
+
+\end_inset
+
+) is used to compute the trajectory described by a differential mobile robot
+ with limited wheels controlled by means of two sinusoidal oscillators.
+ In figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Typical-robot-trajectory"
+
+\end_inset
+
+ the trajectory is shown, using the same parameters than the robot built
+ for the experiments.
+ The robot is moving sideways along the 
+\begin_inset Formula $x$
+\end_inset
+
+ axis describing a periodic path.
+ The distance traveled by the robot during one period is defined as the
+ 
+\emph on
+step
+\emph default
+.
+ Following, the influence of the oscillator parameters on the movement will
+ be explained.
+\end_layout
+
+\begin_layout Standard
+The initial phase (
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+
+\begin_inset Formula $\phi_{0}$
+\end_inset
+
+
+\family default
+\series default
+\shape default
+\size default
+\emph default
+\bar default
+\noun default
+\color inherit
+) determines the initial robot pose relative to the path.
+ It has no effect on the locomotion in the steady state.
+ Therefore 
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+
+\begin_inset Formula $\phi_{0}$
+\end_inset
+
+
+\family default
+\series default
+\shape default
+\size default
+\emph default
+\bar default
+\noun default
+\color inherit
+ is only used to calculate the initial robot orientation and linear 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $y$
+\end_inset
+
+ velocities (
+\begin_inset Formula $\dot{x}$
+\end_inset
+
+,
+\begin_inset Formula $\dot{y}$
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/step_vs_pd.eps
+	lyxscale 60
+	scale 30
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Variation of the step with the phase difference for different amplitudes
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:step_vs_phase_diff"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/step_A.eps
+	lyxscale 50
+	scale 30
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Variation of the step with the amplitude for different phase differences
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:step_vs_amplitude"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The phase difference (
+\begin_inset Formula $\Delta\phi$
+\end_inset
+
+) is the most import parameter as it establishes the coordination between
+ the two wheels.
+ It has a great impact on the trajectory shape and step.
+ If the two wheels are oscillating in phase (
+\begin_inset Formula $\Delta\phi=0$
+\end_inset
+
+) the robot moves forward and backward along the 
+\begin_inset Formula $y$
+\end_inset
+
+ axis, maintaining the same orientation (
+\begin_inset Formula $\theta=0$
+\end_inset
+
+) but with no displacement on the 
+\begin_inset Formula $x$
+\end_inset
+
+ axis.
+ The step is therefore 0.
+ On the contrary, when the wheels are oscillating 180 degrees out of phase
+ (
+\begin_inset Formula $\Delta\phi=180$
+\end_inset
+
+), there is no translation but pure rotation: the robot points left and
+ right alternatively.
+ When the phase difference is between 0 and 180, the movement is a combination
+ of movements: turning left, going backwards turning right and going forward.
+ Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:step_vs_phase_diff"
+
+\end_inset
+
+ shows the variation of the step with the phase difference.
+ The step is maximum when the phase difference is 90 degrees, and does not
+ depend on the amplitudes.
+ 
+\end_layout
+
+\begin_layout Standard
+The amplitude (
+\begin_inset Formula $A$
+\end_inset
+
+) is directly related to the step size.
+ As can be seen in the figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:step_vs_amplitude"
+
+\end_inset
+
+, for a given phase difference, when the amplitude is increased, the step
+ is bigger.
+ 
+\end_layout
+
+\begin_layout Standard
+The period (
+\begin_inset Formula $T$
+\end_inset
+
+) determines the time it takes for the robot to complete a step, but does
+ not affect the trajectory.
+\end_layout
+
+\begin_layout Subsection
+Trajectory and direction
+\end_layout
+
+\begin_layout Standard
+In the trajectory previously shown in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Typical-robot-trajectory"
+
+\end_inset
+
+, the robot is moving in the 
+\begin_inset Formula $x$
+\end_inset
+
+ axis direction (
+\begin_inset Formula $\gamma=0$
+\end_inset
+
+).
+ Initially, the two wheel angles are 0 (
+\begin_inset Formula $\varphi_{1}=\varphi_{2}=0$
+\end_inset
+
+).
+ In order to change the direction of the movement, the initial orientation
+ 
+\begin_inset Formula $\theta$
+\end_inset
+
+ should be change by means of the offsets (
+\begin_inset Formula $O$
+\end_inset
+
+) applied to the wheels (eq.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:Kinematics-final"
+
+\end_inset
+
+).
+ The robot will move in the same fashion, but in a new direction given by
+ the following expression:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\gamma=\frac{r}{l}O\label{eq:trajectory_direction}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Therefore, the direction is controlled by means of the offset parameter.
+ In figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:robot-trajectories"
+
+\end_inset
+
+, three trajectories in different directions are shown.
+ The robot moves along the following directions: 
+\begin_inset Formula $\gamma=28.3$
+\end_inset
+
+ degrees (
+\begin_inset Formula $O=40$
+\end_inset
+
+ degrees), 
+\begin_inset Formula $\gamma=0$
+\end_inset
+
+ (
+\begin_inset Formula $O=40$
+\end_inset
+
+) and 
+\begin_inset Formula $\gamma=-28.3$
+\end_inset
+
+ (
+\begin_inset Formula $O=-40$
+\end_inset
+
+).
+ The trajectories are the same, but rotated 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ degrees around the 
+\begin_inset Formula $z$
+\end_inset
+
+ axis.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/trajectories_direction.eps
+	lyxscale 50
+	scale 30
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Robot trajectories in three directions
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:robot-trajectories"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/step_gamma.eps
+	lyxscale 50
+	scale 30
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Graphical representation of the step and direction using the maximum amplitude.
+ When 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ is increased, the step is smaller
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:step_direction_range"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Limited wheels impose a constraint on the trajectory direction.
+ The robot gross translation movement direction is limited within the range
+ of 
+\begin_inset Formula $\left[-\gamma_{max},\gamma_{max}\right]$
+\end_inset
+
+, as shown below.
+ As the limited wheels angles 
+\begin_inset Formula $\varphi_{1}$
+\end_inset
+
+ and 
+\begin_inset Formula $\varphi_{2}$
+\end_inset
+
+ are restricted to the range 
+\begin_inset Formula $\left[-\varphi_{max},\varphi_{max}\right]$
+\end_inset
+
+, the following restriction is always satisfied:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\left|\varphi_{i}\right|\leq A+\left|O\right|\leq\varphi_{max},\,\, i\in\left\{ 1,2\right\} \label{eq:phi_max}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In order to change the direction, 
+\begin_inset Formula $\left|O\right|$
+\end_inset
+
+ should be different from zero.
+ Due to the restriction 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:phi_max"
+
+\end_inset
+
+, the amplitude should be less than 
+\begin_inset Formula $\varphi_{max}-\left|O\right|$
+\end_inset
+
+.
+ Applying the equation 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:trajectory_direction"
+
+\end_inset
+
+ the range for the amplitude is calculated:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+A\in\left[0,\,\varphi_{max}-\frac{l}{r}\left|\gamma\right|\right]\label{eq:amplitude-direction}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+It can be seen how the direction 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ restricts the amplitude and consequently the step.
+ When the offset is equal to 
+\begin_inset Formula $\varphi_{max}$
+\end_inset
+
+, the amplitude is 0 and therefore there is no movement in that direction.
+ The value of 
+\begin_inset Formula $\gamma_{max}$
+\end_inset
+
+ is then:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\gamma_{max}=\frac{r}{l}\left|\varphi_{max}\right|\label{eq:gamma_max}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:step_direction_range"
+
+\end_inset
+
+ is shown the relation between the step and the direction when 
+\begin_inset Formula $\varphi_{max}=90$
+\end_inset
+
+ and the oscillators have the maximum amplitude.
+ The robot only can move in the directions less than 63.3 degrees.
+ When 
+\begin_inset Formula $\left|\gamma\right|$
+\end_inset
+
+ is decreased, the step is bigger (as the amplitude is bigger).
+ The maximum step is obtained when the robot is moving along the 
+\begin_inset Formula $x$
+\end_inset
+
+ axis (
+\begin_inset Formula $\gamma=0$
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Section
+Experiments
+\end_layout
+
+\begin_layout Subsection
+Mobile robot with limited wheels
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/Miniskybot-limited-freecad-1.eps
+	lyxscale 50
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+The mobile robot built for the experiments.
+ It is a modified version of the Miniskybot robot with limited wheels
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Miniskybot-robot-freecad"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A mobile robot with limited wheels has been built for performing the experiments
+, shown in figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Miniskybot-robot-freecad"
+
+\end_inset
+
+.
+ It is a modified version of the Open Source Miniskybot 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Gonzalez-Gomez11"
+
+\end_inset
+
+, with a size of 71x87x62
+\begin_inset Formula $mm^{3}$
+\end_inset
+
+ and 200 gr in weight (including batteries).
+ The chassis consist of 4 parts (in blue color in the figure): the front,
+ the rear, the battery holder and the battery compartment.
+ They have been printed in ABS plastic (Acrylonitrile Butadiene Styrene)
+ using an Open Source Reprap-like 3D printer.
+ The limited wheels are driven by two hobby servos, with a rotation range
+ of 180 degrees (
+\begin_inset Formula $\varphi_{max}=90$
+\end_inset
+
+).
+ The wheels have also been built with the 3D-printer and are screwed directly
+ to the servo horn.
+\end_layout
+
+\begin_layout Subsection
+Locomotion with limited wheels
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/motion-pictures-2.eps
+	lyxscale 50
+	scale 50
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Locomotion of the robot with limited wheels during two oscillation cycles
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:robot-motion"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Several experiments on the locomotion of a robot with limited wheels have
+ been conducted.
+ They confirm the principle and demonstrate the viability of these new locomotio
+n gaits for mobile robots.
+ In figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:robot-motion"
+
+\end_inset
+
+ the locomotion of the robot is shown for two oscillation cycles (see the
+ video attached to the paper or watch it on-line
+\begin_inset Foot
+status collapsed
+
+\begin_layout Plain Layout
+http://goo.gl/2qv6V
+\end_layout
+
+\end_inset
+
+).
+ The robot moves with maximum step (
+\begin_inset Formula $A=90$
+\end_inset
+
+, 
+\begin_inset Formula $\Delta\phi=90$
+\end_inset
+
+) along the 
+\begin_inset Formula $x$
+\end_inset
+
+ axis (
+\begin_inset Formula $\gamma=0$
+\end_inset
+
+).
+ The oscillation frequency has been set to 1/1.8=0.55Hz.
+ The robot is initially at the rest position (
+\begin_inset Formula $t<0$
+\end_inset
+
+, not shown in the pictures), with the wheels perpendicular to the 
+\begin_inset Formula $x$
+\end_inset
+
+ axis and the robot front pointing in the positive 
+\begin_inset Formula $y$
+\end_inset
+
+ axis (there is a red led on the robot front).
+ When the robot is switched on (
+\begin_inset Formula $t=0$
+\end_inset
+
+), the wheels are rotated to their initial positions given by the oscillators,
+ 
+\begin_inset Formula $\varphi_{1}=0$
+\end_inset
+
+, 
+\begin_inset Formula $\varphi_{2}=90$
+\end_inset
+
+ and the robot turns to the right.
+ From this position, the two wheels start oscillating and the robot moves
+ sideways to the right.
+ 
+\end_layout
+
+\begin_layout Standard
+The coordination of the two wheels is given by the phase difference.
+ The 
+\begin_inset Quotes eld
+\end_inset
+
+magic
+\begin_inset Quotes erd
+\end_inset
+
+ value of 90 degrees combines the four movements equally and smoothly: turn
+ left, go backwards, turn right and go forward generating that particular
+ trajectory.
+ During the periods of time in which the two wheels move in the same direction,
+ the robot goes forward or backward.
+ When they do in opposite directions, the robot turns left or right.
+ The transitions among these movements are smooth because they are propagated
+ through the continuous generated oscillations.
+\end_layout
+
+\begin_layout Subsection
+Robot tracking and trajectory recording
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename eps/trajectory-real.eps
+	lyxscale 50
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+A trajectory performed by the real robot.
+ The robot was tracked and the trajectory recorded on a file 
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Real-robot-trajectory"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+It is written very bad.
+ It is just to show some ideas...
+ It has to be rewritten and polished!
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In order to compare the real robot trajectory with those predicted by the
+ kinematics, experiments on tracking the robot positions and recording the
+ trajectory have been conducted.
+ An infrared emitter has been located on the top of the robot, aligned with
+ the center of mass.
+ A Nintendo Wiimote controller has been situated 1.5 m above the robot, pointing
+ towards the ground.
+ This device has an infrared camera that is able to track the 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $y$
+\end_inset
+
+ coordinates of an infrared source and send them to a PC via bluetooth.
+ 
+\end_layout
+
+\begin_layout Standard
+The software running on the PC of the setup receives IR positions and records
+ the trajectory.
+ Therefore the trajectory of the robot center of mass is obtained and stored
+ into a file.
+ 
+\end_layout
+
+\begin_layout Standard
+In figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Real-robot-trajectory"
+
+\end_inset
+
+ a trajectory of the real robot is shown.
+ The robot was programmed to change the direction every five cycles.
+ The locomotion parameters used were: 
+\begin_inset Formula $A=50$
+\end_inset
+
+, 
+\begin_inset Formula $\Delta\phi=50$
+\end_inset
+
+ and 
+\begin_inset Formula $\phi_{0}=0$
+\end_inset
+
+.
+ This experiment demonstrates the viability of controlling the robot direction.
+\end_layout
+
+\begin_layout Section
+Conclusion and future work
+\end_layout
+
+\begin_layout Standard
+All the mobile wheeled robots found in literature rely on the 
+\emph on
+rolling principle
+\emph default
+: it is assumed that the wheels can rotate indefinitely.
+ However, this principle does not work in the case of mobile robots with
+ limited wheels.
+ For coping with this, we propose the 
+\emph on
+swing principle
+\emph default
+.
+ Even though the available joint angle range of limited wheels is constrained,
+ oscillatory movements are permitted.
+ A correct coordination of these oscillations propels the robot sideways,
+ performing a new locomotion gait not previously implemented by other researcher
+s (to the best of our knowledge).
+\end_layout
+
+\begin_layout Standard
+Motion can be controlled with only three parameters: the amplitude that
+ determines the step size, frequency for setting the speed, and the offset
+ for changing the direction of advance.
+ A phase difference of 90 degrees guarantees a correct coordination of the
+ wheels and maximizes the step.
+\end_layout
+
+\begin_layout Standard
+The authors propose the use of other bio-inspired controllers such as CPGs
+ (central pattern generators) or neural networks for controlling wheeled
+ robots by means of the swing principle as future lines of research.
+ Additional advances can be provided by research on new actuators to move
+ limited wheeled mobile robots, such as artificial muscles (SMA) or other
+ kind of linear actuators.
+ Finally, the authors propose to implement this new motion principle on
+ standard wheeled mobile robots for increasing their maneuverability, addressing
+ situations in which normal functioning is impossible or developing applications
+ such as 4-wheeled robot parking.
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+bibfiles "limited-wheels"
+options "ieeetr"
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document
