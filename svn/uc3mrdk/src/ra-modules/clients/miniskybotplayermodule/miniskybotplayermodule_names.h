@@ -1,0 +1,21 @@
+#define PROPERTY_PLAYERSERVER_HOST "params/serverHost"
+#define PROPERTY_PLAYERSERVER_PORT "params/serverPort"
+#define PROPERTY_SIMSERVER_HOST "params/simServerHost"
+#define PROPERTY_SIMSERVER_PORT "params/simServerPort"
+#define PROPERTY_SLEEP "params/sleepTime"
+
+#define PROPERTY_ENABLE_IR_SHORT "devices/IR/short/enable"
+#define PROPERTY_ENABLE_IR_LONG "devices/IR/long/enable"
+#define PROPERTY_ENABLE_SONAR "devices/sonar/enable"
+#define PROPERTY_MS_SONAR_DATA "devices/sonar/data"
+#define PROPERTY_IR_SHORT_DATA "devices/ir/short/data"
+#define PROPERTY_IR_LONG_DATA "devices/ir/long/data"
+
+#define PROPERTY_ENABLE_GROUND_TRUTH "params/enableGroundTruth"
+#define PROPERTY_GROUND_TRUTH_POSE "out/groundTruthPose"
+#define PROPERTY_ROBOT_NAME "params/robotName"
+#define PROPERTY_ENABLE_MOTORS "params/enableMotors"
+#define PROPERTY_WORLD_CENTER "params/centerOfWorld"
+
+#define PROPERTY_CMD_SIMULATION_SET_POSE "cmds/simulationSetPose"
+#define PROPERTY_CMD_SIMULATION_SET_POSE_ARG "cmds/simulationSetPoseArg"

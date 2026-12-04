@@ -1,0 +1,49 @@
+# simple.world - basic world file example
+# Authors: Richard Vaughan
+# $Id$
+
+include "./common/miniskybot.inc"
+
+
+include "./common/map.inc"
+
+
+
+# time to pause (in GUI mode) or quit (in headless mode (-g)) the simulation
+quit_time 3600 # 1 hour of simulated time
+
+#paused 0
+
+size [2 2]
+
+resolution 0.02
+
+gui_interval 20
+
+# configure the GUI window
+window
+(
+  size [ 600.000 600.000 ] # in pixels
+  scale 0.005   # pixels per meter
+  center [ 0.000 0.000 ]
+  rotate [ 0 0 ]
+)
+
+# load an environment bitmap
+map
+( 
+  bitmap "bitmaps/cave.png"
+  size [2.000 2.000]
+  name "cave"
+)
+
+
+miniskybot
+(		  
+  # can refer to the robot by this name
+  name "miniskybot"
+  color "red"
+  pose [ -0.376 0.067 0.000 0 ] 
+
+)
+
