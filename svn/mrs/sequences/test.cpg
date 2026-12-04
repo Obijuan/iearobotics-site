@@ -1,0 +1,29 @@
+# Fichero de cpg's de prueba
+# Se pueden poner comentarios
+# Siempre que estos empiecen con '#'
+# Y blancos delante
+# Este fichero contiene una lista de CPG's
+# caracterizados por...
+
+# Lista de funciones a usar
+# Primero el nombre y dos puntos
+# Después la lista de variables, incluido t
+# t es la variable del paso dentro de los samples
+# Por último la definición tal y como se haría en Python
+# samples es una constante que se puede usar que determina las muestras
+# Por ejemplo, la función seno con amplitud y desfase sería así:
+
+f: A, T, Phi, O, t: int (A * sin ((2 * pi * t) / (T * samples) + DEG_TO_RAD * Phi)) + O
+
+# Después la lista debe contener el nombre de la función y la lista
+# de valores para las variables que NO son t
+# A t no se le asigna valor por el usuario
+# Funcion A   T   Phi O
+# ------- -   -   --- -
+  f       60  1   0   0
+  f       60  1   90  0
+  f       60  1   0   0
+  f       60  1   90  0
+# Con esto se obtiene mucha más potencia
+# de los CPG's y más control sobre el 
+# movimiento.

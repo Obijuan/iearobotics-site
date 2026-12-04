@@ -1,0 +1,974 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="210mm"
+   height="297mm"
+   id="svg2"
+   sodipodi:version="0.32"
+   inkscape:version="0.46"
+   sodipodi:docbase="/home/juan/desarrollo/tesis/tesis/tesis/fig_1/Modelos/control"
+   sodipodi:docname="snake_pitch_yaw_generators.svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape">
+  <defs
+     id="defs4">
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       id="perspective161" />
+    <marker
+       style="overflow:visible"
+       id="TriangleInL"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleInL">
+      <path
+         transform="scale(-0.8)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path3940" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="TriangleOutL"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleOutL">
+      <path
+         transform="scale(0.8)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path3931" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker4809"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleInL">
+      <path
+         transform="scale(-0.8)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path4811" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker4805"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleOutL">
+      <path
+         transform="scale(0.8)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path4807" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker4689"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleInL">
+      <path
+         transform="scale(-0.8)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path4691" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker4685"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="TriangleOutL">
+      <path
+         transform="scale(0.8)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         id="path4687" />
+    </marker>
+    <marker
+       inkscape:stockid="TriangleOutL"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker2336"
+       style="overflow:visible">
+      <path
+         id="path2338"
+         d="M 5.77,0.0 L -2.88,5.0 L -2.88,-5.0 L 5.77,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none"
+         transform="scale(0.8)" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Arrow1Lstart"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Lstart">
+      <path
+         transform="scale(0.8) translate(12.5,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path5508" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Arrow1Mstart"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Mstart">
+      <path
+         transform="scale(0.4) translate(10,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path5502" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Arrow2Mstart"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow2Mstart">
+      <path
+         transform="scale(0.6) translate(0,0)"
+         d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
+         style="font-size:12.0;fill-rule:evenodd;stroke-width:0.62500000;stroke-linejoin:round"
+         id="path5484" />
+    </marker>
+    <marker
+       style="overflow:visible;"
+       id="Arrow2Mend"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow2Mend">
+      <path
+         transform="scale(0.6) rotate(180) translate(0,0)"
+         d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
+         style="font-size:12.0;fill-rule:evenodd;stroke-width:0.62500000;stroke-linejoin:round;"
+         id="path5481" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Arrow2Sstart"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow2Sstart">
+      <path
+         transform="scale(0.3) translate(-2.3,0)"
+         d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
+         style="font-size:12.0;fill-rule:evenodd;stroke-width:0.62500000;stroke-linejoin:round"
+         id="path5478" />
+    </marker>
+    <marker
+       style="overflow:visible;"
+       id="Arrow2Send"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow2Send">
+      <path
+         transform="scale(0.3) rotate(180) translate(-2.3,0)"
+         d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
+         style="font-size:12.0;fill-rule:evenodd;stroke-width:0.62500000;stroke-linejoin:round;"
+         id="path5475" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.8101934"
+     inkscape:cx="346.92624"
+     inkscape:cy="902.54713"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     inkscape:window-width="1670"
+     inkscape:window-height="973"
+     inkscape:window-x="0"
+     inkscape:window-y="24"
+     showguides="true"
+     inkscape:guide-bbox="true"
+     showgrid="false" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     style="opacity:1">
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:0.50000005999999997;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0"
+       id="rect2546"
+       width="383.38446"
+       height="176.77669"
+       x="182.85339"
+       y="60.203003"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <g
+       transform="translate(1284.581,1244.43)"
+       id="g2869" />
+    <g
+       transform="translate(1025.309,1174.663)"
+       id="g4710" />
+    <text
+       xml:space="preserve"
+       style="font-size:12.20504856px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       x="226.71077"
+       y="117.90288"
+       id="text2348"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         y="117.90288"
+         x="226.71077"
+         id="tspan10086"
+         sodipodi:role="line">1</tspan></text>
+    <g
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       transform="matrix(0.365498,0,0,0.365498,215.2734,135.8835)"
+       id="g8247">
+      <path
+         transform="matrix(1.303434,0,0,1.417517,-117.3956,-639.9923)"
+         d="M 157.5838 372.52951 A 20.203051 19.192898 0 1 1  117.1777,372.52951 A 20.203051 19.192898 0 1 1  157.5838 372.52951 z"
+         sodipodi:ry="19.192898"
+         sodipodi:rx="20.203051"
+         sodipodi:cy="372.52951"
+         sodipodi:cx="137.38075"
+         id="path2352"
+         style="fill:white;fill-opacity:1;stroke:black;stroke-width:2.14909339;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         sodipodi:type="arc"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+      <path
+         sodipodi:nodetypes="cscsc"
+         id="path2354"
+         d="M 42.252779,-112.74647 C 42.252779,-112.74647 45.439894,-124.07858 50.884817,-124.22749 C 55.71404,-124.3621 58.591996,-113.28804 58.591996,-113.28804 C 58.591996,-113.28804 62.085923,-102.45694 67.326803,-102.45694 C 72.56769,-102.45694 75.753333,-112.52986 75.753333,-112.52986"
+         style="fill:white;fill-rule:evenodd;stroke:black;stroke-width:2.92121768;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+    </g>
+    <image
+       y="104.66512"
+       x="195.77473"
+       id="image2397"
+       height="115.47379"
+       width="369.69516"
+       sodipodi:absref="/home/juan/desarrollo/tesis/tesis/tesis/fig2/modelos/control/gusano-2d-orig.png"
+       xlink:href="snake-pitch-yaw-orig.png"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path2356"
+       d="M 238.67041,105.39245 L 238.67041,128.32717"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994463;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <g
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       transform="matrix(0.365498,0,0,0.365498,280.9228,137.0257)"
+       id="g8251">
+      <path
+         transform="matrix(1.303434,0,0,1.417517,-117.3956,-639.9923)"
+         d="M 157.5838 372.52951 A 20.203051 19.192898 0 1 1  117.1777,372.52951 A 20.203051 19.192898 0 1 1  157.5838 372.52951 z"
+         sodipodi:ry="19.192898"
+         sodipodi:rx="20.203051"
+         sodipodi:cy="372.52951"
+         sodipodi:cx="137.38075"
+         id="path8253"
+         style="fill:white;fill-opacity:1;stroke:black;stroke-width:2.14909339;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         sodipodi:type="arc"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+      <path
+         sodipodi:nodetypes="cscsc"
+         id="path8255"
+         d="M 42.252779,-112.74647 C 42.252779,-112.74647 45.439894,-124.07858 50.884817,-124.22749 C 55.71404,-124.3621 58.591996,-113.28804 58.591996,-113.28804 C 58.591996,-113.28804 62.085923,-102.45694 67.326803,-102.45694 C 72.56769,-102.45694 75.753333,-112.52986 75.753333,-112.52986"
+         style="fill:white;fill-rule:evenodd;stroke:black;stroke-width:2.92121768;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+    </g>
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path8257"
+       d="M 333.358,212.94864 L 268.9692,212.94864"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994475;stroke-linecap:butt;stroke-linejoin:miter;marker-start:url(#Arrow2Mstart);marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <g
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       transform="matrix(0.365498,0,0,0.365498,354.724,137.5968)"
+       id="g9144">
+      <path
+         transform="matrix(1.303434,0,0,1.417517,-117.3956,-639.9923)"
+         d="M 157.5838 372.52951 A 20.203051 19.192898 0 1 1  117.1777,372.52951 A 20.203051 19.192898 0 1 1  157.5838 372.52951 z"
+         sodipodi:ry="19.192898"
+         sodipodi:rx="20.203051"
+         sodipodi:cy="372.52951"
+         sodipodi:cx="137.38075"
+         id="path9146"
+         style="fill:white;fill-opacity:1;stroke:black;stroke-width:2.14909339;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         sodipodi:type="arc"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+      <path
+         sodipodi:nodetypes="cscsc"
+         id="path9148"
+         d="M 42.252779,-112.74647 C 42.252779,-112.74647 45.439894,-124.07858 50.884817,-124.22749 C 55.71404,-124.3621 58.591996,-113.28804 58.591996,-113.28804 C 58.591996,-113.28804 62.085923,-102.45694 67.326803,-102.45694 C 72.56769,-102.45694 75.753333,-112.52986 75.753333,-112.52986"
+         style="fill:white;fill-rule:evenodd;stroke:black;stroke-width:2.92121768;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+    </g>
+    <g
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       transform="matrix(0.365498,0,0,0.365498,443.3735,139.3101)"
+       id="g9150">
+      <path
+         transform="matrix(1.303434,0,0,1.417517,-117.3956,-639.9923)"
+         d="M 157.5838 372.52951 A 20.203051 19.192898 0 1 1  117.1777,372.52951 A 20.203051 19.192898 0 1 1  157.5838 372.52951 z"
+         sodipodi:ry="19.192898"
+         sodipodi:rx="20.203051"
+         sodipodi:cy="372.52951"
+         sodipodi:cx="137.38075"
+         id="path9152"
+         style="fill:white;fill-opacity:1;stroke:black;stroke-width:2.14909339;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         sodipodi:type="arc"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+      <path
+         sodipodi:nodetypes="cscsc"
+         id="path9154"
+         d="M 42.252779,-112.74647 C 42.252779,-112.74647 45.439894,-124.07858 50.884817,-124.22749 C 55.71404,-124.3621 58.591996,-113.28804 58.591996,-113.28804 C 58.591996,-113.28804 62.085923,-102.45694 67.326803,-102.45694 C 72.56769,-102.45694 75.753333,-112.52986 75.753333,-112.52986"
+         style="fill:white;fill-rule:evenodd;stroke:black;stroke-width:2.92121768;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+    </g>
+    <g
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       transform="matrix(0.365498,0,0,0.365498,232.6901,252.9572)"
+       id="g9156">
+      <path
+         transform="matrix(1.303434,0,0,1.417517,-117.3956,-639.9923)"
+         d="M 157.5838 372.52951 A 20.203051 19.192898 0 1 1  117.1777,372.52951 A 20.203051 19.192898 0 1 1  157.5838 372.52951 z"
+         sodipodi:ry="19.192898"
+         sodipodi:rx="20.203051"
+         sodipodi:cy="372.52951"
+         sodipodi:cx="137.38075"
+         id="path9158"
+         style="fill:white;fill-opacity:1;stroke:black;stroke-width:2.14909339;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         sodipodi:type="arc"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+      <path
+         sodipodi:nodetypes="cscsc"
+         id="path9160"
+         d="M 42.252779,-112.74647 C 42.252779,-112.74647 45.439894,-124.07858 50.884817,-124.22749 C 55.71404,-124.3621 58.591996,-113.28804 58.591996,-113.28804 C 58.591996,-113.28804 62.085923,-102.45694 67.326803,-102.45694 C 72.56769,-102.45694 75.753333,-112.52986 75.753333,-112.52986"
+         style="fill:white;fill-rule:evenodd;stroke:black;stroke-width:2.92121768;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+    </g>
+    <g
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       transform="matrix(0.365498,0,0,0.365498,324.9784,254.6704)"
+       id="g9162">
+      <path
+         transform="matrix(1.303434,0,0,1.417517,-117.3956,-639.9923)"
+         d="M 157.5838 372.52951 A 20.203051 19.192898 0 1 1  117.1777,372.52951 A 20.203051 19.192898 0 1 1  157.5838 372.52951 z"
+         sodipodi:ry="19.192898"
+         sodipodi:rx="20.203051"
+         sodipodi:cy="372.52951"
+         sodipodi:cx="137.38075"
+         id="path9164"
+         style="fill:white;fill-opacity:1;stroke:black;stroke-width:2.14909339;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         sodipodi:type="arc"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+      <path
+         sodipodi:nodetypes="cscsc"
+         id="path9166"
+         d="M 42.252779,-112.74647 C 42.252779,-112.74647 45.439894,-124.07858 50.884817,-124.22749 C 55.71404,-124.3621 58.591996,-113.28804 58.591996,-113.28804 C 58.591996,-113.28804 62.085923,-102.45694 67.326803,-102.45694 C 72.56769,-102.45694 75.753333,-112.52986 75.753333,-112.52986"
+         style="fill:white;fill-rule:evenodd;stroke:black;stroke-width:2.92121768;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+    </g>
+    <g
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       transform="matrix(0.365498,0,0,0.365498,406.0242,254.0993)"
+       id="g9168">
+      <path
+         transform="matrix(1.303434,0,0,1.417517,-117.3956,-639.9923)"
+         d="M 157.5838 372.52951 A 20.203051 19.192898 0 1 1  117.1777,372.52951 A 20.203051 19.192898 0 1 1  157.5838 372.52951 z"
+         sodipodi:ry="19.192898"
+         sodipodi:rx="20.203051"
+         sodipodi:cy="372.52951"
+         sodipodi:cx="137.38075"
+         id="path9170"
+         style="fill:white;fill-opacity:1;stroke:black;stroke-width:2.14909339;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         sodipodi:type="arc"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+      <path
+         sodipodi:nodetypes="cscsc"
+         id="path9172"
+         d="M 42.252779,-112.74647 C 42.252779,-112.74647 45.439894,-124.07858 50.884817,-124.22749 C 55.71404,-124.3621 58.591996,-113.28804 58.591996,-113.28804 C 58.591996,-113.28804 62.085923,-102.45694 67.326803,-102.45694 C 72.56769,-102.45694 75.753333,-112.52986 75.753333,-112.52986"
+         style="fill:white;fill-rule:evenodd;stroke:black;stroke-width:2.92121768;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+    </g>
+    <g
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       transform="matrix(0.365498,0,0,0.365498,480.266,255.1926)"
+       id="g9174">
+      <path
+         transform="matrix(1.303434,0,0,1.417517,-117.3956,-639.9923)"
+         d="M 157.5838 372.52951 A 20.203051 19.192898 0 1 1  117.1777,372.52951 A 20.203051 19.192898 0 1 1  157.5838 372.52951 z"
+         sodipodi:ry="19.192898"
+         sodipodi:rx="20.203051"
+         sodipodi:cy="372.52951"
+         sodipodi:cx="137.38075"
+         id="path9176"
+         style="fill:white;fill-opacity:1;stroke:black;stroke-width:2.14909339;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         sodipodi:type="arc"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+      <path
+         sodipodi:nodetypes="cscsc"
+         id="path9178"
+         d="M 42.252779,-112.74647 C 42.252779,-112.74647 45.439894,-124.07858 50.884817,-124.22749 C 55.71404,-124.3621 58.591996,-113.28804 58.591996,-113.28804 C 58.591996,-113.28804 62.085923,-102.45694 67.326803,-102.45694 C 72.56769,-102.45694 75.753333,-112.52986 75.753333,-112.52986"
+         style="fill:white;fill-rule:evenodd;stroke:black;stroke-width:2.92121768;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/sinusoidal-generators.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90" />
+    </g>
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path9182"
+       d="M 291.05993,94.73277 L 250.33998,94.73277"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994475;stroke-linecap:butt;stroke-linejoin:miter;marker-start:url(#Arrow2Mstart);marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path9184"
+       d="M 364.53116,94.73274 L 316.28023,94.73274"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994475;stroke-linecap:butt;stroke-linejoin:miter;marker-start:url(#Arrow2Mstart);marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path9186"
+       d="M 452.97791,94.73279 L 390.20291,94.73279"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994475;stroke-linecap:butt;stroke-linejoin:miter;marker-start:url(#Arrow2Mstart);marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       xml:space="preserve"
+       style="font-size:12.20504856px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       x="291.00781"
+       y="115.72992"
+       id="text10088"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         y="115.72992"
+         x="291.00781"
+         id="tspan10122"
+         sodipodi:role="line">2</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:12.20504856px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans;-inkscape-font-specification:Bitstream Vera Sans"
+       x="446.76865"
+       y="112.43614"
+       id="text10092"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         id="tspan2540"
+         x="446.76865"
+         y="112.43614">6</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:12.20504856px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       x="360.35074"
+       y="114.04681"
+       id="text10102"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         y="114.04681"
+         x="360.35074"
+         id="tspan10126"
+         sodipodi:role="line">4</tspan></text>
+    <g
+       id="g2854"
+       transform="matrix(0.365498,0,0,0.365498,167.7777,44.48697)"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90">
+      <g
+         id="g2378"
+         transform="matrix(0.431284,0,0,0.431284,232.3243,-72.5247)"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90">
+        <g
+           id="g2308"
+           transform="matrix(3.594217e-2,0,0,-4.214586e-2,76.29715,406.9764)">
+          <path
+             id="path2310"
+             d="M 50,0 L 658,1387 L 692,1387 L 1266,0 L 50,0 z M 1027,85 L 622,1081 L 184,85 L 1027,85 z "
+             style="fill:currentColor" />
+        </g>
+        <path
+           id="path2406"
+           d="M 156.90271,359.85766 C 152.27449,360.15507 151.76836,360.60089 151.76836,363.3504 C 160.6629,363.64761 173.17319,367.88318 173.17319,381.33292 C 173.17319,395.00568 160.37363,399.83567 151.76836,399.98428 C 151.76836,403.32821 152.34691,403.69963 156.90271,403.99704 L 156.90271,406.37494 L 140.48739,406.37494 L 140.48739,403.99704 C 145.04319,403.69963 145.62174,403.32821 145.62174,399.98428 C 137.23334,399.83567 124.21691,395.37729 124.21691,381.85295 C 124.21691,368.4776 136.79942,363.72181 145.62174,363.3504 C 145.62174,360.60089 145.04319,360.15527 140.92131,359.85766 L 140.92131,357.47996 L 156.90271,357.47996 L 156.90271,359.85766 L 156.90271,359.85766 z M 145.62174,366.09971 C 139.47513,366.39692 131.08672,370.03807 131.08672,381.25852 C 131.08672,392.77639 139.33029,396.78875 145.62174,397.23477 L 145.62174,366.09971 z M 151.76836,397.23497 C 157.91498,396.78895 166.37561,393.148 166.37561,381.63034 C 166.37561,370.03807 157.91498,366.39692 151.76836,366.09991 L 151.76836,397.23497 L 151.76836,397.23497 z " />
+      </g>
+      <text
+         inkscape:export-ydpi="90"
+         inkscape:export-xdpi="90"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         sodipodi:linespacing="125%"
+         id="text2839"
+         y="112.53886"
+         x="305.14868"
+         style="font-size:19.6755619px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="112.53886"
+           x="305.14868"
+           id="tspan2852"
+           sodipodi:role="line">v</tspan></text>
+    </g>
+    <g
+       id="g2862"
+       transform="matrix(0.365498,0,0,0.365498,234.2642,44.22016)"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90">
+      <g
+         id="g2864"
+         transform="matrix(0.431284,0,0,0.431284,232.3243,-72.5247)"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90">
+        <g
+           id="g2866"
+           transform="matrix(3.594217e-2,0,0,-4.214586e-2,76.29715,406.9764)">
+          <path
+             id="path2868"
+             d="M 50,0 L 658,1387 L 692,1387 L 1266,0 L 50,0 z M 1027,85 L 622,1081 L 184,85 L 1027,85 z "
+             style="fill:currentColor" />
+        </g>
+        <path
+           id="path2870"
+           d="M 156.90271,359.85766 C 152.27449,360.15507 151.76836,360.60089 151.76836,363.3504 C 160.6629,363.64761 173.17319,367.88318 173.17319,381.33292 C 173.17319,395.00568 160.37363,399.83567 151.76836,399.98428 C 151.76836,403.32821 152.34691,403.69963 156.90271,403.99704 L 156.90271,406.37494 L 140.48739,406.37494 L 140.48739,403.99704 C 145.04319,403.69963 145.62174,403.32821 145.62174,399.98428 C 137.23334,399.83567 124.21691,395.37729 124.21691,381.85295 C 124.21691,368.4776 136.79942,363.72181 145.62174,363.3504 C 145.62174,360.60089 145.04319,360.15527 140.92131,359.85766 L 140.92131,357.47996 L 156.90271,357.47996 L 156.90271,359.85766 L 156.90271,359.85766 z M 145.62174,366.09971 C 139.47513,366.39692 131.08672,370.03807 131.08672,381.25852 C 131.08672,392.77639 139.33029,396.78875 145.62174,397.23477 L 145.62174,366.09971 z M 151.76836,397.23497 C 157.91498,396.78895 166.37561,393.148 166.37561,381.63034 C 166.37561,370.03807 157.91498,366.39692 151.76836,366.09991 L 151.76836,397.23497 L 151.76836,397.23497 z " />
+      </g>
+      <text
+         inkscape:export-ydpi="90"
+         inkscape:export-xdpi="90"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         sodipodi:linespacing="125%"
+         id="text2872"
+         y="112.53886"
+         x="305.14868"
+         style="font-size:19.6755619px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="112.53886"
+           x="305.14868"
+           id="tspan2874"
+           sodipodi:role="line">v</tspan></text>
+    </g>
+    <g
+       id="g2876"
+       transform="matrix(0.365498,0,0,0.365498,315.9302,44.22016)"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90">
+      <g
+         id="g2878"
+         transform="matrix(0.431284,0,0,0.431284,232.3243,-72.5247)"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90">
+        <g
+           id="g2880"
+           transform="matrix(3.594217e-2,0,0,-4.214586e-2,76.29715,406.9764)">
+          <path
+             id="path2882"
+             d="M 50,0 L 658,1387 L 692,1387 L 1266,0 L 50,0 z M 1027,85 L 622,1081 L 184,85 L 1027,85 z "
+             style="fill:currentColor" />
+        </g>
+        <path
+           id="path2884"
+           d="M 156.90271,359.85766 C 152.27449,360.15507 151.76836,360.60089 151.76836,363.3504 C 160.6629,363.64761 173.17319,367.88318 173.17319,381.33292 C 173.17319,395.00568 160.37363,399.83567 151.76836,399.98428 C 151.76836,403.32821 152.34691,403.69963 156.90271,403.99704 L 156.90271,406.37494 L 140.48739,406.37494 L 140.48739,403.99704 C 145.04319,403.69963 145.62174,403.32821 145.62174,399.98428 C 137.23334,399.83567 124.21691,395.37729 124.21691,381.85295 C 124.21691,368.4776 136.79942,363.72181 145.62174,363.3504 C 145.62174,360.60089 145.04319,360.15527 140.92131,359.85766 L 140.92131,357.47996 L 156.90271,357.47996 L 156.90271,359.85766 L 156.90271,359.85766 z M 145.62174,366.09971 C 139.47513,366.39692 131.08672,370.03807 131.08672,381.25852 C 131.08672,392.77639 139.33029,396.78875 145.62174,397.23477 L 145.62174,366.09971 z M 151.76836,397.23497 C 157.91498,396.78895 166.37561,393.148 166.37561,381.63034 C 166.37561,370.03807 157.91498,366.39692 151.76836,366.09991 L 151.76836,397.23497 L 151.76836,397.23497 z " />
+      </g>
+      <text
+         inkscape:export-ydpi="90"
+         inkscape:export-xdpi="90"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         sodipodi:linespacing="125%"
+         id="text2886"
+         y="112.53886"
+         x="305.14868"
+         style="font-size:19.6755619px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="112.53886"
+           x="305.14868"
+           id="tspan2888"
+           sodipodi:role="line">v</tspan></text>
+    </g>
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path2890"
+       d="M 222.34749,95.36449 L 200.74565,95.36449 L 200.74565,136.1538"
+       style="fill:none;fill-rule:evenodd;stroke:black;stroke-width:1.05994511;stroke-linecap:butt;stroke-linejoin:miter;marker-start:url(#Arrow2Mstart);marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       sodipodi:nodetypes="ccc" />
+    <g
+       id="g3815"
+       transform="matrix(0,-0.365498,0.365498,0,-95.7264,296.0349)"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90">
+      <g
+         id="g3801"
+         transform="matrix(0.431284,0,0,0.431284,319.578,634.5578)"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         inkscape:export-xdpi="90"
+         inkscape:export-ydpi="90">
+        <g
+           id="g3803"
+           transform="matrix(3.594217e-2,0,0,-4.214586e-2,76.29715,406.9764)">
+          <path
+             id="path3805"
+             d="M 50,0 L 658,1387 L 692,1387 L 1266,0 L 50,0 z M 1027,85 L 622,1081 L 184,85 L 1027,85 z "
+             style="fill:currentColor" />
+        </g>
+        <path
+           id="path3807"
+           d="M 156.90271,359.85766 C 152.27449,360.15507 151.76836,360.60089 151.76836,363.3504 C 160.6629,363.64761 173.17319,367.88318 173.17319,381.33292 C 173.17319,395.00568 160.37363,399.83567 151.76836,399.98428 C 151.76836,403.32821 152.34691,403.69963 156.90271,403.99704 L 156.90271,406.37494 L 140.48739,406.37494 L 140.48739,403.99704 C 145.04319,403.69963 145.62174,403.32821 145.62174,399.98428 C 137.23334,399.83567 124.21691,395.37729 124.21691,381.85295 C 124.21691,368.4776 136.79942,363.72181 145.62174,363.3504 C 145.62174,360.60089 145.04319,360.15527 140.92131,359.85766 L 140.92131,357.47996 L 156.90271,357.47996 L 156.90271,359.85766 L 156.90271,359.85766 z M 145.62174,366.09971 C 139.47513,366.39692 131.08672,370.03807 131.08672,381.25852 C 131.08672,392.77639 139.33029,396.78875 145.62174,397.23477 L 145.62174,366.09971 z M 151.76836,397.23497 C 157.91498,396.78895 166.37561,393.148 166.37561,381.63034 C 166.37561,370.03807 157.91498,366.39692 151.76836,366.09991 L 151.76836,397.23497 L 151.76836,397.23497 z " />
+      </g>
+      <text
+         inkscape:export-ydpi="90"
+         inkscape:export-xdpi="90"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         sodipodi:linespacing="125%"
+         id="text3809"
+         y="819.6214"
+         x="392.40234"
+         style="font-size:19.6755619px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="819.6214"
+           x="392.40234"
+           id="tspan3813"
+           sodipodi:role="line">VH</tspan></text>
+    </g>
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:black;stroke-width:1.05994487;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 200.32985,174.98802 L 200.32985,211.49518 L 242.01949,211.49518"
+       id="path3823"
+       sodipodi:nodetypes="ccc"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path3825"
+       d="M 255.59609,201.69761 L 255.59609,180.55201"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994463;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path3827"
+       d="M 303.52413,105.9319 L 303.52413,143.17004"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994463;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path3829"
+       d="M 377.77933,106.50297 L 377.77933,118.98519"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994511;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path3831"
+       d="M 466.29274,108.87376 L 466.29274,121.35598"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994511;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       xml:space="preserve"
+       style="font-size:12.20504856px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       x="243.58521"
+       y="196.52672"
+       id="text3833"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         y="196.52672"
+         x="243.58521"
+         id="tspan3835"
+         sodipodi:role="line">1</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:12.20504856px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans;-inkscape-font-specification:Bitstream Vera Sans"
+       x="416.97147"
+       y="197.71201"
+       id="text3837"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         id="tspan2542"
+         x="416.97147"
+         y="197.71201">5</tspan></text>
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path3841"
+       d="M 347.53037,203.65878 L 347.53037,175.38361"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994487;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path3843"
+       d="M 428.62725,203.22604 L 428.62725,162.25301"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994511;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path3845"
+       d="M 503.43485,204.9393 L 503.43485,176.13973"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994546;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       xml:space="preserve"
+       style="font-size:12.20504856px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       x="334.979"
+       y="199.55536"
+       id="text3847"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         y="199.55536"
+         x="334.979"
+         id="tspan3849"
+         sodipodi:role="line">3</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:12.20504856px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr;text-anchor:start;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans;-inkscape-font-specification:Bitstream Vera Sans"
+       x="490.44846"
+       y="194.24236"
+       id="text3851"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         id="tspan2544">7</tspan></text>
+    <g
+       id="g2032"
+       transform="matrix(0.365498,0,0,0.365498,163.2089,17.64569)"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90">
+      <g
+         transform="matrix(1.550128e-2,0,0,-1.817684e-2,345.5742,571.0177)"
+         id="g3859">
+        <path
+           style="fill:currentColor"
+           d="M 50,0 L 658,1387 L 692,1387 L 1266,0 L 50,0 z M 1027,85 L 622,1081 L 184,85 L 1027,85 z "
+           id="path3861" />
+      </g>
+      <path
+         d="M 380.33813,550.69615 C 378.34205,550.82442 378.12377,551.01669 378.12377,552.20251 C 381.95984,552.3307 387.35533,554.15743 387.35533,559.95809 C 387.35533,565.85493 381.83508,567.93803 378.12377,568.00212 C 378.12377,569.4443 378.37328,569.60449 380.33813,569.73276 L 380.33813,570.75831 L 373.25846,570.75831 L 373.25846,569.73276 C 375.22331,569.60449 375.47283,569.4443 375.47283,568.00212 C 371.85504,567.93803 366.24127,566.0152 366.24127,560.18237 C 366.24127,554.41379 371.6679,552.3627 375.47283,552.20251 C 375.47283,551.01669 375.22331,550.82451 373.44561,550.69615 L 373.44561,549.67069 L 380.33813,549.67069 L 380.33813,550.69615 L 380.33813,550.69615 z M 375.47283,553.38825 C 372.82189,553.51643 369.2041,555.0868 369.2041,559.926 C 369.2041,564.89347 372.75942,566.62394 375.47283,566.8163 L 375.47283,553.38825 z M 378.12377,566.81639 C 380.7747,566.62403 384.42364,565.05374 384.42364,560.08636 C 384.42364,555.0868 380.7747,553.51643 378.12377,553.38833 L 378.12377,566.81639 L 378.12377,566.81639 z "
+         id="path3863" />
+      <text
+         inkscape:export-ydpi="90"
+         inkscape:export-xdpi="90"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         sodipodi:linespacing="125%"
+         id="text3865"
+         y="580.55884"
+         x="385.49289"
+         style="font-size:19.6755619px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="580.55884"
+           x="385.49289"
+           id="tspan2030"
+           sodipodi:role="line">H</tspan></text>
+    </g>
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path3887"
+       d="M 416.92931,213.2084 L 359.76854,213.2084"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994487;stroke-linecap:butt;stroke-linejoin:miter;marker-start:url(#Arrow2Mstart);marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <path
+       inkscape:export-ydpi="90"
+       inkscape:export-xdpi="90"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       id="path3889"
+       d="M 491.55002,213.2083 L 440.48488,213.2083"
+       style="fill:black;fill-rule:evenodd;stroke:black;stroke-width:1.05994499;stroke-linecap:butt;stroke-linejoin:miter;marker-start:url(#Arrow2Mstart);marker-end:url(#Arrow2Mend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <g
+       id="g2039"
+       transform="matrix(0.365498,0,0,0.365498,253.6823,16.53153)"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90">
+      <g
+         transform="matrix(1.550128e-2,0,0,-1.817684e-2,345.5742,571.0177)"
+         id="g2041">
+        <path
+           style="fill:currentColor"
+           d="M 50,0 L 658,1387 L 692,1387 L 1266,0 L 50,0 z M 1027,85 L 622,1081 L 184,85 L 1027,85 z "
+           id="path2043" />
+      </g>
+      <path
+         d="M 380.33813,550.69615 C 378.34205,550.82442 378.12377,551.01669 378.12377,552.20251 C 381.95984,552.3307 387.35533,554.15743 387.35533,559.95809 C 387.35533,565.85493 381.83508,567.93803 378.12377,568.00212 C 378.12377,569.4443 378.37328,569.60449 380.33813,569.73276 L 380.33813,570.75831 L 373.25846,570.75831 L 373.25846,569.73276 C 375.22331,569.60449 375.47283,569.4443 375.47283,568.00212 C 371.85504,567.93803 366.24127,566.0152 366.24127,560.18237 C 366.24127,554.41379 371.6679,552.3627 375.47283,552.20251 C 375.47283,551.01669 375.22331,550.82451 373.44561,550.69615 L 373.44561,549.67069 L 380.33813,549.67069 L 380.33813,550.69615 L 380.33813,550.69615 z M 375.47283,553.38825 C 372.82189,553.51643 369.2041,555.0868 369.2041,559.926 C 369.2041,564.89347 372.75942,566.62394 375.47283,566.8163 L 375.47283,553.38825 z M 378.12377,566.81639 C 380.7747,566.62403 384.42364,565.05374 384.42364,560.08636 C 384.42364,555.0868 380.7747,553.51643 378.12377,553.38833 L 378.12377,566.81639 L 378.12377,566.81639 z "
+         id="path2045" />
+      <text
+         inkscape:export-ydpi="90"
+         inkscape:export-xdpi="90"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         sodipodi:linespacing="125%"
+         id="text2047"
+         y="580.55884"
+         x="385.49289"
+         style="font-size:19.6755619px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="580.55884"
+           x="385.49289"
+           id="tspan2049"
+           sodipodi:role="line">H</tspan></text>
+    </g>
+    <g
+       id="g2051"
+       transform="matrix(0.365498,0,0,0.365498,333.064,16.53153)"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90">
+      <g
+         transform="matrix(1.550128e-2,0,0,-1.817684e-2,345.5742,571.0177)"
+         id="g2053">
+        <path
+           style="fill:currentColor"
+           d="M 50,0 L 658,1387 L 692,1387 L 1266,0 L 50,0 z M 1027,85 L 622,1081 L 184,85 L 1027,85 z "
+           id="path2055" />
+      </g>
+      <path
+         d="M 380.33813,550.69615 C 378.34205,550.82442 378.12377,551.01669 378.12377,552.20251 C 381.95984,552.3307 387.35533,554.15743 387.35533,559.95809 C 387.35533,565.85493 381.83508,567.93803 378.12377,568.00212 C 378.12377,569.4443 378.37328,569.60449 380.33813,569.73276 L 380.33813,570.75831 L 373.25846,570.75831 L 373.25846,569.73276 C 375.22331,569.60449 375.47283,569.4443 375.47283,568.00212 C 371.85504,567.93803 366.24127,566.0152 366.24127,560.18237 C 366.24127,554.41379 371.6679,552.3627 375.47283,552.20251 C 375.47283,551.01669 375.22331,550.82451 373.44561,550.69615 L 373.44561,549.67069 L 380.33813,549.67069 L 380.33813,550.69615 L 380.33813,550.69615 z M 375.47283,553.38825 C 372.82189,553.51643 369.2041,555.0868 369.2041,559.926 C 369.2041,564.89347 372.75942,566.62394 375.47283,566.8163 L 375.47283,553.38825 z M 378.12377,566.81639 C 380.7747,566.62403 384.42364,565.05374 384.42364,560.08636 C 384.42364,555.0868 380.7747,553.51643 378.12377,553.38833 L 378.12377,566.81639 L 378.12377,566.81639 z "
+         id="path2057" />
+      <text
+         inkscape:export-ydpi="90"
+         inkscape:export-xdpi="90"
+         inkscape:export-filename="/home/juan/desarrollo/ponencias/ARS-book-2007/chapter/control-approach/pitch8.png"
+         sodipodi:linespacing="125%"
+         id="text2059"
+         y="580.55884"
+         x="385.49289"
+         style="font-size:19.6755619px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="580.55884"
+           x="385.49289"
+           id="tspan2061"
+           sodipodi:role="line">H</tspan></text>
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-size:12.20504856px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr;text-anchor:start;opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans;-inkscape-font-specification:Bitstream Vera Sans"
+       x="223.61169"
+       y="115.17749"
+       id="text2534"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/juan/desarrollo/ode_mr/trunk/pictures/snake-pitch-yaw-generators.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         id="tspan2538">0</tspan></text>
+  </g>
+</svg>
