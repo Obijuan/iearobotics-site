@@ -1,0 +1,2358 @@
+#LyX 2.0 created this file. For more info see http://www.lyx.org/
+\lyxformat 413
+\begin_document
+\begin_header
+\textclass IEEEtran
+\begin_preamble
+% for subfigures/subtables
+\ifCLASSOPTIONcompsoc
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\else
+\usepackage[caption=false,font=footnotesize]{subfig}
+\fi
+\usepackage[lined,boxed,commentsnumbered]{algorithm2e}
+\end_preamble
+\use_default_options false
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding default
+\fontencoding global
+\font_roman default
+\font_sans default
+\font_typewriter default
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100
+\font_tt_scale 100
+
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement tbh
+\paperfontsize default
+\spacing single
+\use_hyperref true
+\pdf_title "Your Title"
+\pdf_author "Your Name"
+\pdf_bookmarks true
+\pdf_bookmarksnumbered true
+\pdf_bookmarksopen true
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder true
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle false
+\pdf_quoted_options "pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
+\papersize default
+\use_geometry false
+\use_amsmath 1
+\use_esint 0
+\use_mhchem 1
+\use_mathdots 1
+\cite_engine basic
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\use_refstyle 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\quotes_language english
+\papercolumns 2
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Boosting Mechanical Design with the C++ OOML and Open Source 3D Printers
+\end_layout
+
+\begin_layout Author
+Juan Gonzalez-Gomez, Alberto Valero-Gomez, Mario Almagro
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+Juan Gonzalez-Gomez, Alberto Valero-Gomez and Mario Almagro are with the
+ Robotics Laboratory of Universidad Carlos III de Madrid, Spain.
+ jggomez@ing.uc3m.es
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Abstract
+In this paper we are presenting the C++ Object Oriented Library (OOML).
+ The OOML is a WYGIWYM (what you get is what you mean) tool that allows
+ the fast development of 3D objects for fabrication on a 3D Printer.
+ Designing with a WYGIWYM paradigm help students to communicate and reason
+ geometrically, by applying geometry in real-world settings, and by solving
+ problems through the integrated study of number systems, geometry, algebra,
+ data analysis, probability, and trigonometry.
+ These designed objects can be converted to STL files.
+ The STL file can be used in 3D printers for fast prototyping or with traditiona
+l mechanization processes.
+ We have designed and evaluated with students the OOML.
+ Results show that the OOML plus the 3D Printer boosts their creativity.
+ As a non searched result, we have observed that OOML also helps students
+ to understand better the Object Oriented Programming Paradigm.
+\end_layout
+
+\begin_layout Section
+Introduction.
+ About mechanical design and 3D printers.
+\end_layout
+
+\begin_layout Standard
+Bradshaw et.
+ al 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "bradshaw:3d"
+
+\end_inset
+
+ have recently made a study on low-cost 3D printing.
+ They briefly run through the history of 3D printing, beginning in the late
+ 1970s.
+ These more than thirty years have driven to affordable 3D printers for
+ individuals 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Bowyer:3d"
+
+\end_inset
+
+, and allow them to print complex engineering parts entirely automatically
+ from design files that it is straightforward to share over the Internet.
+ While open source software development has been studied extensively, relatively
+ little is known about the viability of the same development model for a
+ physical object design.
+ 3D printers are offering new possibilities of sharing physical objects.
+ As they can be defined using code, researchers can share their own parts,
+ evolve them and build them using 3D printers.
+ This allows for a decentralized community to independently produce physical
+ parts based on digital designs that are shared via the Internet.
+ Apart from improving the device, dedicated infrastructures were developed
+ by user innovators.
+ As Bruijn shows in his master thesis 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "erik:print3d"
+
+\end_inset
+
+, a considerable improvement of hardware are proposed by people sharing
+ parts and having access to 3D printers.
+ This hardware modifications are relatively easy for others to replicate.
+ As it has been the case with software for many years, currently, there
+ are also on-line repositories of parts, where people can download and upload
+ their designs
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+http://www.thingiverse.com
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/3D-printers-1.eps
+	width 90text%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:3D-printers-history"
+
+\end_inset
+
+
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Pictures of some open source 3D printers.
+ From left to the right: RepRap Darwin, the first generation (May, 2007);
+ Reprap Mendel (Sep, 2009) the second generation; Makerbot Cupcake (April,
+ 2009), the first commercial open-source 3D printer; Makerbot Thing-o-Matic
+ (Sep, 2010), second version
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:3D-printers-history"
+
+\end_inset
+
+ four of the most important open source 3D-printers are shown.
+ The origin of these kind of printers was the RepRap project
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+http://reprap.org/wiki/Main
+\backslash
+_Page
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Jones2011"
+
+\end_inset
+
+ started by Adrian Bowyer in 2004.
+ The aim of this project was to develop an open-source self-replicating
+ machine.
+ In May 2007 the first prototype, called Darwin was finished and some days
+ later, in May 29th the first replication was achieved.
+ Since then, the reprap community (original reprap machines and derived
+ designs) has been growing exponentially
+\begin_inset CommandInset citation
+LatexCommand cite
+key "erik:print3d"
+
+\end_inset
+
+.
+ The current estimated population is around 4500 machines.
+ The second reprap generation, called Mendel, was finished in September
+ 2009.
+ Some of the main advantages of the Mendel printers over Darwin are bigger
+ print area, better axis efficiency, simpler assembly, cheaper, lighter
+ and more portable.
+ 
+\end_layout
+
+\begin_layout Standard
+Initially, both Darwin and Mendel were not designed for the general public
+ but for people with some technical background.
+ As the reprap project was open-source, small companies were created to
+ start shelling these 3D printers, as well as derived designs.
+ The first company was Makerbot Industries
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+http://www.makerbot.com/
+\end_layout
+
+\end_inset
+
+, who shipped a first batch of their Cupcake CNC in April 2009.
+ By the end of 2009 they had shipped nearly 500 complete kits.
+ After operating for a year they had sold about 1000 kits in April 2010.
+ Their latest design is the Thing-O-Matic printer, announced in September
+ 2010.
+ It is really easy to build and use, and their cost is around 950€.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/printers.png
+	width 100col%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Our open source 3D printers at Carlos III University of Madrid.
+ On the top: the Makerbot Thing-o-Matics.
+ On the bottom: the Prusa Mendel prototypes, being built by the students
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Carlos-III-3D-printers"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Currently, at the System Engineering and Automatic Department of Carlos
+ III University of Madrid we have two Thing-O-Matic Printers at the students
+ disposal.
+ They are shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Carlos-III-3D-printers"
+
+\end_inset
+
+.
+ They were fully assembled by the students.
+ Anyone has free access to them so that they can print whatever designs
+ they want.
+ Our main goal is to stimulate their imagination and enhance their creativity.
+ 
+\end_layout
+
+\begin_layout Standard
+In addition we have started a project, called 
+\emph on
+Clone Wars
+\emph default
+
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+http://asrob.uc3m.es/index.php/Proyecto:
+\backslash
+_Clone
+\backslash
+_wars
+\end_layout
+
+\end_inset
+
+, in which a group of students are building their own reprap printers from
+ the scratch.
+ All the parts are being printed in our Thing-O-Matics.
+ We have chosen the Prusa Mendel model as the design to build, because it
+ is very well documented and it is rather easy to assemble.
+ In figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Carlos-III-3D-printers"
+
+\end_inset
+
+(on the bottom) the first two prototypes are shown.
+ In total the students are building 20 of them.
+ 
+\end_layout
+
+\begin_layout Standard
+In the following sections we are describing the designing process of the
+ mechanical parts to be printed.
+ Being our aim, first of all educational, we would like that the students
+ were able to start rapidly to have their designs done, and print them.
+ As the 
+\begin_inset Quotes eld
+\end_inset
+
+mechanization
+\begin_inset Quotes erd
+\end_inset
+
+ process is now immediate thanks to the 3D printers, the designing process
+ should not slow down their creativity.
+ As we will present, thanks to the C++ Object Oriented Library, a student
+ with a basic knowledge of C++ can design and fabricate relatively complex
+ things after just one o two training hours.
+ Having their designs made 
+\begin_inset Quotes eld
+\end_inset
+
+real
+\begin_inset Quotes erd
+\end_inset
+
+ has proved to motivate their creativity.
+ In Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:WYGIWYM"
+
+\end_inset
+
+ we will introduce the designing paradigm in which the OOML is based.
+ In Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:OOML"
+
+\end_inset
+
+ we will present the major characteristics of the OOML.
+ Last Section will present some results and students' evaluation of the
+ OOML.
+\end_layout
+
+\begin_layout Section
+Designing 3D objects through code: What You Get Is What You Mean.
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:WYGIWYM"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Designing mechanical parts has been traditionally made using graphical CAD
+ programs, following the WYSIWYG paradigm (what you see is what you get).
+ According to the Oxford English Dictionary, the term WYSIWYG is used in
+ computing to describe a system in which content (text and graphics) displayed
+ onscreen during editing appears in a form exactly corresponding to its
+ appearance when printed or displayed as a finished product which might
+ be a printed document, web page, or slide presentation.
+ Diverging from the main stream of 3D design OpenSCAD was born.
+ Unlike most 3D CAD applications OpenSCAD does not follow the WYSIWYG but
+ a derivative called WYGIWYM (what you get is what you mean).
+ In a WYGIWYM editor, the user writes the contents in a structured way,
+ marking the content according to its meaning, its significance in the document,
+ instead of designing its appearance.
+ For example, in a WYGIWYM document the user might mark text as the title
+ of the document, the name of a section, or the name of an author.
+ This requires the structure of the document (contents semantics) to be
+ known before editing it.
+ The editor also needs a system for exporting the edited text to generate
+ the final format of the document, following the indicated structure.
+ The main advantage of this paradigm is the total separation of presentation
+ and content: users can concentrate their efforts on structuring and writing
+ the document, rather than concerning themselves with the appearance of
+ the document, which is left to the export system.
+ Another advantage is that the same content can more easily be exported
+ in different formats.
+ OpenSCAD follows this paradigm.
+ OpenSCAD is something like a 3D-compiler that reads in a script file that
+ describes the object and renders the 3D model from this script file, giving
+ the possibility to export it to different standard formats for 3D objects
+ (STL, OFF, DXF).
+ This gives the designer full control over the modeling process and enables
+ him to easily change any step in the modeling process or make designs that
+ are defined by configurable parameters.
+\end_layout
+
+\begin_layout Standard
+Designing 3D objects through code has opened a new possibility that until
+ now was only present in the software community.
+ As it has been the case with software for many years, currently, 3D objects
+ can be shared on the internet, modified, improved and reused.
+ The new affordable 3D printers (for example, Thing-O-Matic by Makerbot)
+ enhance this design and sharing process, as designers can easily share,
+ print, test, and evolve the objects.
+ OpenSCAD is (to our knowledge) the only coding environment+language for
+ modeling mechanical things, nonetheless, the idea of designing 3D objects
+ (in this case for visualization and video editing) through code is also
+ present in PovRAY 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "PovRay:2003"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The differences between both paradigms do not only affect the way the designer
+ has to work, but also the required skills, or, as it can be said from the
+ education point of view, the skills a student will develop using it.
+ Lizabeth Arum has made interesting comparisons among some free CAD programs
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+http://lizarum.com/makerbot/index.html
+\end_layout
+
+\end_inset
+
+.
+ The following table shows her analysis.
+ The comparison is made in terms of the skills that are developed using/learning
+ them.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="3" columns="8">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Paradigm
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Std 1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Std 2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Std 3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Std 4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Std 5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Std 6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Std 7
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+WYSIWYG
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+WYGIWYM
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Evaluation of several CAD programs according to the NYS Learning Standards
+ for Mathematics, Science, and Technology (http://www.p12.nysed.gov/nysatl/standard
+s.html)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Standard 1: Students will use mathematical analysis, scientific inquiry,
+ and engineering design, as appropriate, to pose questions, seek answers,
+ and develop solutions.
+\end_layout
+
+\begin_layout Itemize
+Standard 2: Students will access, generate, process, and transfer information
+ using appropriate technologies.
+ 
+\end_layout
+
+\begin_layout Itemize
+Standard 3: Students will understand mathematics and become mathematically
+ confident by communicating and reasoning mathematically, by applying mathematic
+s in real-world settings, and by solving problems through the integrated
+ study of number systems, geometry, algebra, data analysis, probability,
+ and trigonometry.
+\end_layout
+
+\begin_layout Itemize
+Standard 4: Students will understand and apply scientific concepts, principles,
+ and theories pertaining to the physical setting and living environment
+ and recognize the historical development of ideas in science.
+ 
+\end_layout
+
+\begin_layout Itemize
+Standard 5: Students will apply technological knowledge and skills to design,
+ construct, use, and evaluate products and systems to satisfy human and
+ environmental needs.
+ 
+\end_layout
+
+\begin_layout Itemize
+Standard 6: Students will understand the relationships and common themes
+ that connect mathematics, science, and technology and apply the themes
+ to these and other areas of learning.
+\end_layout
+
+\begin_layout Itemize
+Standard 7: Students will apply the knowledge and thinking skills of mathematics
+, science, and technology to address real-life problems and make informed
+ decisions.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+The advantages of the WYGIWYM paradigm in education
+\end_layout
+
+\begin_layout Standard
+It could be discussed which designing paradigm is more appropriated for
+ building 3D things, in fact, data gives few space to discussion: tools
+ like Catia, 3DStduio, SolidEdge, which are based on the WYSIWYG paradigm,
+ are by far more used in engineering.
+ Nonetheless, we are not dealing with tools for final engineering design,
+ but we are focusing on the educational aspects of these tools.
+ We can enumerate three advantages of tools like OpenSCAD or OOML over other
+ more powerful commercial tools:
+\end_layout
+
+\begin_layout Itemize
+The learning time is much shorter with WYGIWYM programs.
+ Our experience over the last two years it that with a single lesson of
+ two hours students can design relatively complex things.
+ Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:things"
+
+\end_inset
+
+ shows some things designed and printed by our students after one hour lesson.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/things/rebel.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Rogue Squadron Symbol
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/things/uni_logo.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+University Logo
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/things/batman_logo.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+BatMan Symbol
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/things/chalk.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Chalk Holder
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/things/pentacle.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Pentacle
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/things/triforce.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+TriForce Kay Chain
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Things designed with OpenSCAD after one teaching hour.
+ Source Code is on http://www.thingiverse.com
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:things"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Designing through code forces students to understand the underlying geometry
+ of the objects.
+ Students will understand the mathematical relations of geometry (intersection,
+ union, difference, rotation, translation), and become mathematically confident
+ by communicating and reasoning mathematically, by applying mathematics
+ in real-world settings, and by solving problems through the integrated
+ study of number systems, geometry, algebra, data analysis, and trigonometry.
+\end_layout
+
+\begin_layout Itemize
+Designing through code allows to easily share the designs.
+ On the object code there is already disclosed its geometry (which does
+ not happen on a WYSIWYG design).
+ Objects are easy to understand, modify, and re-share.
+\end_layout
+
+\begin_layout Standard
+Against the opinion that these tools, nonetheless, do not allow to design
+ more complex objects and mechanisms we just show some examples of things
+ developed by our students (Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:complex_things"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/things/4track.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+4-Track Robot
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/things/animatornic.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Animatronic tail
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/things/miniskybot.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+MiniSkyBot Robot
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/things/orugator11.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Orugator Robot
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Things designed with OpenSCAD.
+ Source Code is on http://www.thingiverse.com
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:complex_things"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+The C++ Object Oriented Mechanics Library (OOML)
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:OOML"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+From OpenSCAD to OOML
+\end_layout
+
+\begin_layout Standard
+In academic year 2009/2010 we started applying a community oriented project
+ based learning experience with engineering students of 2nd year (this teaching
+ experience has been submitted as a full paper to this conference, in case
+ it is accepted a Ref.
+ will be placed here).
+ Students were offered to follow voluntarily a course in which they would
+ be taught to design robots, print them, design the electronics, place the
+ sensors and finally program them.
+ This course would consist of 2 hours per week plus their personal work.
+ It would give them no 
+\begin_inset Quotes eld
+\end_inset
+
+curriculum refund
+\begin_inset Quotes erd
+\end_inset
+
+ and should be done out of the hours of their regular lessons.
+ 12 students enrolled this initiative, that started in October 2009 and
+ finished in May 2010.
+ The resulting robots are shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:complex_things"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+We taught them to design the mechanical parts using OpenSCAD.
+ The electronics and the robotic agents were programmed using C/C++.
+ Through the year we realized that the single parts designed by the students
+ in OpenSCAD were not easy to share with each other.
+ It was open source and it was code, but each student had its particular
+ way of designing, which was different from the others.
+ This made that the code of each student was hardly reused by the others.
+ Another aspect that emerged was that after learning C++, students started
+ to miss basic functionality that was not present in the OpenSCAD script,
+ examples of this functionality were the while loops, the variables, etc.
+ Also after learning C++ they started saying that it would be great to define
+ physical objects as 
+\emph on
+programming objects
+\emph default
+, and then convert the geometrical operations into methods of the objects.
+\end_layout
+
+\begin_layout Standard
+After this feed-back the idea of the OOML was born and we started to develop
+ it.
+ The hard points of the idea were three.
+\end_layout
+
+\begin_layout Itemize
+Physical objects are 
+\emph on
+programmed objects.
+
+\emph default
+ 
+\end_layout
+
+\begin_layout Itemize
+Geometric operations are the 
+\emph on
+methods of the object.
+\end_layout
+
+\begin_layout Itemize
+The parameters of the physical objects are the 
+\emph on
+attributes of the object.
+\end_layout
+
+\begin_layout Standard
+During the initial development of the OOML the idea of semantics arose.
+ Geometric primitives are different from mechanical parts, and then, a part
+ can be printed, but a package, like a castor wheel, is different from a
+ part as each part must be printed separatedly.
+ Nonetheless, a package is configured as a single entity.
+ For example, the castor wheel can be configured giving the radius of the
+ wheel and the total size, while the parameters of the single parts are
+ calculated depending only on these two.
+\end_layout
+
+\begin_layout Standard
+Finally, once semantics and object oriented things are designed, the concept
+ of objects interface arises naturally, which standardizes the way in which
+ primitives, parts, and packages are defined.
+ These resulted in three base classes: PrimitiveObject, PrimitivePart, and
+ PrimitivePackage, that making use of C++ polymorphism forces that all inherited
+ objects include the same interface.
+ The first preliminary version of OOML was released in July 2010, and a
+ web page with all the required tutorials to start using it was created
+ at 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://iearobotics.com/oomlwiki"
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+Summarizing, the C++ Object Oriented Mechanics Library (OOML) can be described
+ in the following points:
+\end_layout
+
+\begin_layout Itemize
+It includes all the geometry operations required to manipulate objects in
+ space.
+\end_layout
+
+\begin_layout Itemize
+It allows designers to create mechanical parts using the C++ language and
+ applying the Object Oriented Programming Paradigm.
+\end_layout
+
+\begin_layout Itemize
+The OOML is semantics oriented.
+ It applies a semantic categorization of things, allowing to apply the WYGIWYM
+ paradigm more easily and precisely.
+\end_layout
+
+\begin_layout Itemize
+It generates OpenSCAD code.
+ Using OpenSCAD designers may generate the STL of the parts.
+ 
+\end_layout
+
+\begin_layout Itemize
+The OOML is Open Source, you can use it, modify it, share it.
+\end_layout
+
+\begin_layout Standard
+We can conclude that the major advantage of OOML in relation with OpenSCAD
+ does not lay in the designing paradigm, which is the same (WYGIWYM), but
+ on the fact that the OOML is object oriented while OpenSCAD is not.
+ An analogy could be found between C and C++.
+ While for small programs C++ seems not to offer great benefit with relation
+ to C, for big applications the benefits of the Object Oriented Methodology
+ provided by C++ is out of the question in terms of code scalability and
+ reusability.
+\end_layout
+
+\begin_layout Standard
+A summarized comparison between both functionalities is shown in Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:openscad"
+
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="3">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+OpenSCAD
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+OOML
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Geometry Operations
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔ (more than OpenSCAD)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Object Oriented
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✗
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Semantics Oriented
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✗
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\emph on
+Open Source
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Primitive Objects
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+✔(more than OpenSCAD)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+OOML and OpenSCAD
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:openscad"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Geometry Operations
+\end_layout
+
+\begin_layout Standard
+The OOML includes all the geometrical operations required for manipulating
+ objects and creating new ones:
+\end_layout
+
+\begin_layout Itemize
+Translation.
+ Moves an object from a point to another, keeping its orientation.
+\end_layout
+
+\begin_layout Itemize
+Rotation.
+ Rotates an object around an axis.
+\end_layout
+
+\begin_layout Itemize
+Movement.
+ It moves one oriented point of an object to another point with a given
+ orientation.
+ Points and orientation are given by vectors.
+ To do so it applies a translation and a rotation to the object.
+ 
+\end_layout
+
+\begin_layout Itemize
+Intersection.
+ Returns an object which is the result of the intersection of two objects.
+\end_layout
+
+\begin_layout Itemize
+Addition.
+ Returns an object resulting from adding other two objects.
+\end_layout
+
+\begin_layout Itemize
+Difference.
+ Substrates one object from another and returns the resulting object.
+\end_layout
+
+\begin_layout Itemize
+Scaling.
+ Scales an object with different (or equal) scale factors on each axis.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/translation.png
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Translation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/rotation.png
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Rotation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/movement.png
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Movement
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/intersection.png
+	height 3cm
+
+\end_inset
+
+
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Original Objects (top center).
+ Union (top left); Difference (top right); Intersection (bottom) 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Geometric Operations
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Object Oriented
+\end_layout
+
+\begin_layout Standard
+The OOML applies the model of Object Oriented Programming to Mechanical
+ Designs.
+ Parts, designed as objects follow all the Object Oriented Programming propertie
+s:
+\end_layout
+
+\begin_layout Itemize
+Encapsulation: Parts hide to the designer the attributes and methods that
+ are not required for their definition, restricting access to some of the
+ object's components.
+ Doing so the OOML facilitates the bundling of data with the methods (or
+ other functions) operating on that data.
+\end_layout
+
+\begin_layout Itemize
+Dynamic dispatch – when a method is invoked on an part, the part itself
+ determines what code gets executed by looking up the method at run time
+ in a table associated with the object.
+ 
+\end_layout
+
+\begin_layout Itemize
+Object inheritance (or delegation), parts can inherit from others following
+ the 
+\shape italic
+IS-A
+\shape default
+ relation.
+ For example, a gears wheel 
+\shape italic
+IS-A
+\shape default
+ wheel, inheriting its configuration methods and attributes, for example:
+ set_radius(), set_thickness(), set_axis_radius().
+\end_layout
+
+\begin_layout Itemize
+Reusability: Parts can be made of the addition or composition of other parts.
+\end_layout
+
+\begin_layout Subsection
+Semantics Oriented
+\end_layout
+
+\begin_layout Standard
+While in OpenSCAD all objects have the same semantic meaning (they are just
+ objects), in OOML objects are divided in three categories:
+\end_layout
+
+\begin_layout Itemize
+Primitive Objects: They are geometrical entities, without a mechanical meaning,
+ like a Cylinder or a Sphere.
+ 
+\end_layout
+
+\begin_layout Itemize
+Parts: They have a mechanical meaning in a complex 
+\emph on
+thing
+\emph default
+, like a wheel or a chain.
+\end_layout
+
+\begin_layout Itemize
+Packages: They are a set of Parts making a more complex 
+\emph on
+thing
+\emph default
+.
+ Like a Castor Wheel, which contains a Wheel and a support.
+ They cannot be printed in one time.
+\end_layout
+
+\begin_layout Standard
+This division makes possible to add different functionality to the different
+ kind of objects.
+ On PrimitiveObjects the designer can apply all the basic geometry operations;
+ Parts include 
+\emph on
+links 
+\emph default
+, which allow to join different parts together with a simple attach operation;
+ Packages provide functions generate separately
+\end_layout
+
+\begin_layout Standard
+Applying the Object Oriented methodology all these objects share the same
+ programming interface, so existing libraries are easy to use.
+\end_layout
+
+\begin_layout Section
+Teaching Experience
+\end_layout
+
+\begin_layout Standard
+Up to know we have presented the revolutionary contribution of open source
+ 3D printers on education.
+ Now, the mechanical design must not finish by necessity on the object renderiza
+tion, but students may print the objects they design, closing the fabrication
+ process.
+ We have afterward explained the differences between two designing paradigms
+ and shown how the WYGIWYM paradigm might be more suitable for educating
+ students in 3D design.
+ In the last section we have explained how the OOML was born from the students
+ feed-back and presented the major contributions of our C++ Objects Oriented
+ Library.
+ In this section we are describing our experience with students teaching
+ them to design and print things with OOML.
+ Some preliminary results will be presented.
+ Finally we are listing some feed-back received from our students.
+\end_layout
+
+\begin_layout Standard
+As we said before, last year we taught 12 students to design using OpenSCAD.
+ This year we count with 40 volunteer students following this course.
+ We have also launched an official master seminar on 3D design with OOML,
+ which counts with 13 students.
+ After showing how to use OpenSCAD we have introduced the OOML library.
+ After teaching OOML to the students, those already knowing how to program
+ in C++ rapidly started to design things and found OOML more intuitive and
+ powerful than OpenSCAD.
+ Instead, those that cannot yet program in C++ should face preliminary difficult
+ies such as installing a compiler, linking with the OOML, building the program,
+ etc which are not required when designing with OpenSCAD.
+ Due to this, starting to design with OOML was slower and a little bit discourag
+ing.
+ Nevertheless, once the OOML was installed and configured we observed that
+ students that had not programmed before with the C++ language found it
+ easy to understand and were rapidly familiar with the Objects Oriented
+ Paradigm.
+ From this point of view we can summarize that OOML seems more appropriate
+ for students that can already program in C++ (even if they are not experienced)
+, while OpenSCAD is still easier for students without prior knowledge about
+ programming.
+ Nonetheless, our experience suggests that the OOML could be appropriated
+ also for courses introducing the Object Oriented Programming paradigm.
+\end_layout
+
+\begin_layout Standard
+Another of the features that was very well received by the students using
+ OOML was the possibility to extend the Objects Library.
+ Thanks to inheritance in C++, it is straightforward to design and share
+ new PrimitiveObjects, PrimitiveParts, and Packages.
+ When we released the OOML only the Cube, Cylinder and Sphere were defined.
+ In two months the rest of primitives shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:primitives"
+
+\end_inset
+
+ were developed by the students.
+ They also developed and printed Primitive Parts, like the Battery Holder
+ of Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:battery"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/primitives.png
+	width 90col%
+
+\end_inset
+
+
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Primitive Objects in OOML
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:primitives"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/battery_holder_stl.png
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Design
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Float figure
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename figures/battery_holder.jpg
+	height 3cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Printed
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Battery Holder Designed with OOML
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:battery"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Students Feed-back
+\end_layout
+
+\begin_layout Standard
+We asked three of our students to evaluate the OOML.
+ Their impressions, even if statistically short, certainly give a hint on
+ the OOML possibilities and encourage us to keep on working on it.
+ Here we attach their answers.
+ They were in the 4th course of Electronics and Automation Engineering.
+ They could already program in C++, and they had used previously OpenSCAD.
+\end_layout
+
+\begin_layout Paragraph
+Student 1.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Quotes eld
+\end_inset
+
+I am not an experienced programmer.
+ In my first contact with the OOML these are the fundamentals I would highlight:
+\end_layout
+
+\begin_layout Standard
+- OOML provides a great flexibility.
+ You have at your disposal all the functions and libraries already present
+ in C++.
+ You can use classes, structs, etc.
+ obtaining great performance.
+\end_layout
+
+\begin_layout Standard
+- With OOML you can easily reuse the code of others as it is organized in
+ classes.
+ The programmer can create his own parts, and provide them with attributes
+ and functions that makes the part easy to reuse when you are designing
+ other things.
+\end_layout
+
+\begin_layout Standard
+- It is really easy to use.
+ It is even more intuitive than OpenSCAD.
+ For translating or rotating you call functions of the object which help
+ you to understand what are you rotating or translating.
+\end_layout
+
+\begin_layout Standard
+- As you can use objects oriented programming the code is more compact.
+\end_layout
+
+\begin_layout Standard
+- It is not the facilities that it offers currently, but all the possibilities
+ that it opens.
+ I can imagine hundreds of improvements that could be implemented in order
+ to make object design easier and more powerful.
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Paragraph
+Student 2.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Quotes eld
+\end_inset
+
+After using OpenSCAD and OOML I find the OOML objects libraries quite useful.
+ It is more intuitive than OpenSCAD if you know C++ and Object Oriented
+ Programming.
+ The great advantage I'd like to highlight is that the OOML has helped me
+ to understand better the object oriented programming paradigm.
+ Then the C++ language give the programmer much more possibilities than
+ the OpenSCAD script.
+\end_layout
+
+\begin_layout Standard
+Another advantage of the OOML is that I can use whatever code editor (IDE)
+ I want.
+ OpenSCAD editor is quite poor.
+ Then the wiki tutorials are easy to follow.
+ I could install the OOML and program my things just following the online
+ information without major problems.
+ Examples are clear and well explained.
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Paragraph
+Student 3.
+\end_layout
+
+\begin_layout Standard
+The OOML is a good initiative for designing things using C++.
+ It maybe lacks of some advanced functionality when positioning objects.
+ For example, you move obstacles in absolute coordinates, it would be nice
+ to move objects in relative coordinates respect other objects.
+ If you are experienced using C++ there are some strange things, like the
+ fact than when you move an object it generates a new moved object instead
+ of moving the object itself.
+ But once you have understood this particularity it is really easy.
+ Then, as it is C++ I do not need to learn any other programming language,
+ as in the case of OpenSCAD.
+\end_layout
+
+\begin_layout Standard
+Online tutorials are easy to follow and with little previous C++ knowledge
+ you can start designing things.
+ In comparison with other CAD programs I find OOML very easy, and thanks
+ to 3D printers you can pass from the idea to the thing in few hours.
+ Currently the OOML has few objects in the library, but with time it will
+ surely have more.
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+bibfiles "bibtex"
+options "IEEEtran"
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

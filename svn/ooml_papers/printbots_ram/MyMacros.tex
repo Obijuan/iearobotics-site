@@ -1,0 +1,89 @@
+% This file contains macros that can be called up from connected TeX files
+% It helps to summarise repeated code, e.g. figure insertion (see below).
+
+\usepackage{listings}
+
+%\usepackage{dsfont} % To use the R of the real numbers (and the N, Z, etc.)
+
+% Inserts a TODO field in your text. Useful when you need to remember
+% future tasks.
+% Parameters 1: the text associated to your TODO.
+% Usage: \TODO{your_todo_text_here}
+\newcommand{\TODO}[1] {\textcolor{magenta}{\textbf{TODO: #1}}}
+
+\usepackage{color}
+% Inserts a comment 
+\newcommand{\Asays}[1] {\textcolor{green}{\textbf{Alberto says:} #1}}
+\newcommand{\Jsays}[1] {\textcolor{blue}{\textbf{Juan says:} #1}}
+\newcommand{\Vsays}[1] {\textcolor{red}{\textbf{Victor says:} #1}}
+
+\usepackage{hyperref} % For hyperlinks in the document.
+% Changes the form and colors of the hyperlinks of the document.
+\hypersetup{
+	colorlinks,% 
+	citecolor=blue,% 
+	filecolor=blue,% 
+	linkcolor=blue,% 
+	urlcolor=blue 
+}
+
+%%% Use Helvetica instead of Roman font
+%\usepackage[T1]{fontenc}
+%\usepackage{helvet}	
+%\renewcommand*\familydefault{\sfdefault}
+
+%\usepackage{subfig} 			% Sub-Figures
+\usepackage{algorithmic} 		% For algorithms and pseudo-code 
+%\usepackage{wrapfig}			% To wrap figures (in the license page)
+
+
+% insert a centered figure with caption and description
+% parameters 1:filename, 2:title, 3:description and label
+\newcommand{\figuremacro}[3]{
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=1\textwidth]{#1}
+		\caption[#2]{\textbf{#2} - #3}
+		\label{#1}
+	\end{figure}
+}
+
+% insert a centered figure with caption and description AND WIDTH
+% parameters 1:filename, 2:title, 3:description and label, 4: textwidth
+% textwidth 1 means as text, 0.5 means half the width of the text
+\newcommand{\figuremacroW}[4]{
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=#4\textwidth]{#1}
+		\caption[#2]{\textbf{#2} - #3}
+		\label{#1}
+	\end{figure}
+}
+
+% A macro to insert two column wide figure
+% Usage: \figuremacroTC{image_filename}{Caption header}{Caption}
+% To reference the figure just use the image_filename:
+% \ref{image_filename} will be a valid label
+\newcommand{\figuremacroTC}[3]{
+	\begin{figure*}[!t]%[htbp]
+		\centering
+		\includegraphics[width=1\textwidth]{#1}
+		\caption[#2]{\textbf{#2} - #3}
+		\label{#1}
+	\end{figure*}
+}
+
+% A macro to insert Two Column wide figure
+% But this time you can select the size of the figure
+% Usage: \figuremacroTC{image_filename}{Caption header}{Caption}{RelativeSize}
+% A relative Size of 1 means the figure has a width equal to textwidth
+% To reference the figure just use the image_filename:
+% \ref{image_filename} will be a valid label
+\newcommand{\figuremacroTCW}[4]{
+	\begin{figure*}[!t]%[htbp]
+		\centering
+		\includegraphics[width=#4\textwidth]{#1}
+		\caption[#2]{\textbf{#2} - #3}
+		\label{#1}
+	\end{figure*}
+}

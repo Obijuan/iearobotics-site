@@ -1,0 +1,2895 @@
+#LyX 2.0 created this file. For more info see http://www.lyx.org/
+\lyxformat 413
+\begin_document
+\begin_header
+\textclass IEEEtran
+\begin_preamble
+% for subfigures/subtables
+\ifCLASSOPTIONcompsoc
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\else
+\usepackage[caption=false,font=footnotesize]{subfig}
+\fi
+\usepackage[lined,boxed,commentsnumbered]{algorithm2e}
+\end_preamble
+\use_default_options false
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding default
+\fontencoding global
+\font_roman default
+\font_sans default
+\font_typewriter default
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100
+\font_tt_scale 100
+
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement tbh
+\paperfontsize default
+\spacing single
+\use_hyperref true
+\pdf_title "Your Title"
+\pdf_author "Your Name"
+\pdf_bookmarks true
+\pdf_bookmarksnumbered true
+\pdf_bookmarksopen true
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder true
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle false
+\pdf_quoted_options "pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
+\papersize default
+\use_geometry false
+\use_amsmath 1
+\use_esint 0
+\use_mhchem 1
+\use_mathdots 1
+\cite_engine basic
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\use_refstyle 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\quotes_language english
+\papercolumns 2
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Printable Creativity in Plastic Valley UC3M
+\end_layout
+
+\begin_layout Author
+Alberto Valero-Gomez, Juan Gonzalez-Gomez, Victor Gonzalez-Pacheco and Miguel
+ Angel Salichs
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+Albero Valero-Gomez, Juan Gonzalez-Gomez, Victor Gonzalez-Pacheco and Miguel
+ Angel Salichs are with the Robotics Laboratory of Universidad Carlos III
+ de Madrid, Spain.
+ alberto.valero@uc3m.es, juan.gonzalez@uc3m.es, victor.gonzalez@uc3m.es, salichs@ing.uc
+3m.es
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Abstract
+In this paper we present an Open Source Community Oriented Project Based
+ Learning (CO-PBL) educational model for engineering studies.
+ We explain the pedagogical basis of our proposal and present a training
+ course in which the model has been implemented.
+ The chosen project has consisted of the design, building, and programming
+ of a printable mobile robot (PrintBot).
+ To print the robot's parts we used open source 3D printers, creating a
+ community of students (Plastic Valley) interacting with other designers
+ spread all over the world.
+ As it is shown in this paper, this initiative has proven to be highly motivatin
+g to the students and it enabled an explosion of creativity.
+\end_layout
+
+\begin_layout Section
+Introduction, Motive, and Problem Statement
+\end_layout
+
+\begin_layout Standard
+Boosting students’ creativity and motivation is one of the main challenges
+ at which professors and educators have to face.
+ Motivation is required for any person enrolling in academic studies 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Motivation"
+
+\end_inset
+
+.
+ Creativity is even more crucial in engineering, as engineers should be
+ capable of solving real life problems in a creative manner 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "cropley2001creativity"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Undergraduate studies in current engineering curricula are, currently, mostly
+ focused on giving the students a strong scientific ground.
+ This ground, will enable them to face the technical problems that they
+ will face in their future professional careers.
+ Students must acquire the fundamentals of mathematics, physics, chemistry,
+ technical design, and so forth.
+ In the latter years of their degrees they are taught specialised courses
+ such as electronics, mechanics or management.
+ All these subjects are not applied to any particular problem, but are aimed
+ to provide the tools for any general problem that may be solved with these
+ tools.
+ For example, differential calculus is not specific for heat transfer, and
+ physics is not directly aimed to solve robotic kinematics problems.
+ They cover the whole spectrum of knowledge that a good engineer should
+ know.
+ This could be seen as an horizontal education model, understood as a stack
+ of layers, where each one requieres to get basic mastery of the previous
+ matters, and loosely connected among them.
+ This model conforms the typical engineering program (Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:horizontal"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/horizontal.eps
+	width 65col%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Multi Stack Educational Model
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:horizontal"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Students learn in universities how to solve triple integrals, complex dynamic
+ systems, PID controllers, Nyquist plots, etc.
+ But when they will face their first professional job, they will probably
+ realize that they do not know where to start.
+ It is not anymore an exam about integrals, which they know (or do not know)
+ how to solve.
+ They may be aware that they have all the knowledge required to solve the
+ task, it is just that they not know how to move from the exams made in
+ paper during their college years, to the real life professional work.
+ In most cases their companies have to train them in order to enable them
+ to solve a particular task which is part of a bigger production process.
+\end_layout
+
+\begin_layout Standard
+This possible risk derived from the high specialization of engineering is
+ disclosed with an inspiring clarity by E.F.
+ Schumacher on his essay: “Technology with Human Face” 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Schumacher"
+
+\end_inset
+
+.
+ A technology that inserts the worker in the production chain without providing
+ him or her a vision of the whole drives to dehumanization.
+ The person loses the perspective between his or her work and the final
+ product.
+ According to Schumacher, technology should provide the worker with the
+ necessary tools to boost his or her creativity, capacities and potentialities,
+ so that his or her personal signature can be appreciated in the final product.
+ 
+\end_layout
+
+\begin_layout Standard
+This implies that she must understand how the part he is developing relates
+ to the whole.
+ For example the factory worker should see in the screw he tights, the whole
+ ship the screws will be tightening, and why not, he or she could have also
+ an intuition on what a ship is, how does it manages to move in water, which
+ are the skills required for sailing, and how a screw prevents accidents
+ in case of storms.
+ Whenever he sees the ship, he or she should feel a relation of mutual belonging
+ with it.
+ Understanding the whole and encouraging interdisciplinary research has
+ demonstrated to help innovation precisely from the particular position
+ in the global chain 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "lattuca2001:interdisciplinary,Metzger:interdisciplinary"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Similar ideas about science are present in the 
+\emph on
+Thoughts
+\emph default
+ of Pascal 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Pascal"
+
+\end_inset
+
+ under the concept of 
+\emph on
+Honnête Homme
+\emph default
+.
+ In Pascal's words,
+\emph on
+ 
+\begin_inset Quotes eld
+\end_inset
+
+one should not be able to say either 'He [the honnête homme] is a mathematician'
+ or 'a preacher'
+\begin_inset Quotes erd
+\end_inset
+
+
+\emph default
+ as he is able to depict the whole picture, in which he is specialist only
+ of a singular part.
+ Like Schumacher, Pascal does not ban specialization, but supports that
+ the fair scientist cannot sacrifice universal knowledge for the shake of
+ unilateral specialization.
+ 
+\end_layout
+
+\begin_layout Standard
+The University years are a privileged time for training 
+\emph on
+honnête homme
+\emph default
+s: highly specialized but without sacrificing their knowledge of the whole.
+ This task begins by integrating together all the knowledge they acquire
+ in their mathematics, physics, or electronics courses, showing the students
+ the whole picture of their curriculum and how it relates to the reality.
+ Completing the 
+\emph on
+horizontal education model, 
+\emph default
+a vertical thread joining together the horizontal stacks (Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:vertical"
+
+\end_inset
+
+) can give the student the idea of the whole, letting him or her afterward
+ deepen in any of the particular topics he or she is interested in.
+ This vertical model is not a substitute of the traditional horizontal education
+, but a natural complement that joins together all the parts giving a vision
+ of the whole.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/vertical.png
+	width 75col%
+
+\end_inset
+
+
+\begin_inset Caption
+
+\begin_layout Plain Layout
+The Vertical Thread
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:vertical"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Another important aspect of current engineering is its 
+\begin_inset Quotes eld
+\end_inset
+
+non-located
+\begin_inset Quotes erd
+\end_inset
+
+ nature.
+ As a result of specialization, engineering is increasingly distributed.
+ It is difficult that a a single work-group concentrates all the knowledge
+ and means to develop hi-tech products.
+ This involves that today's engineers work in a completely different environment
+ than a decade ago.
+ They should learn how to work in distributed environments where the teams
+ are no longer local but spread around the world 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Daniel_Schwier_McCalla_2003,Hildreth_Kimble_Wright_2001"
+
+\end_inset
+
+.
+ In addition, the increasingly competitive world demands greater creativity
+ in problem solving in order to provide original solutions.
+ The new working scenario can be defined as coopetitive (cooperative + competiti
+ve) 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Tsai_2002:coopetition"
+
+\end_inset
+
+.
+ There is, therefore, a growing necessity of providing an engineering curriculum
+ that covers aspects such as the use of on-line tools and how to be part
+ of these distributed communities.
+\end_layout
+
+\begin_layout Standard
+A way of facing both specialization and distributed working has been present
+ in the Open Source development model for years, which has proven to be
+ successful 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "weber2004success,ljungbert:opensource"
+
+\end_inset
+
+.
+ Thousands of people around the world create communities and cooperate together,
+ according to their particular expertise, to improve the software at wich
+ they are working on.
+ This model has given us the hint to propose our students an open source
+ Community-Oriented Project Based robotics course.
+ The three basis of this course are:
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Open Source
+\emph default
+: All provided and generated knowledge is open and available,
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+community oriented
+\emph default
+: it is oriented to receive feedback and contribute to, and from, a distributed
+ community, and
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+project based
+\emph default
+: aims to cover all the knowledge disciplines involved in robotics.
+\end_layout
+
+\begin_layout Standard
+In this paper we describe the course and what i) Open Source, ii) Community
+ Oriented, and iii) Project Based Learning mean and involve in our educational
+ proposal.
+ We close the paper showing the resulting robots of the course and their
+ impact on the community as a proof of the creativity and acquired knowledge
+ of the students who where involved in.
+\end_layout
+
+\begin_layout Section
+
+\series bold
+Open source Community-Oriented Project Based Learning
+\end_layout
+
+\begin_layout Standard
+This section describes the Open Source Community-Oriented Project Based
+ Learning (CO-PBL) educational model that we propose.
+ The model is based on three main pillars: open source, community oriented,
+ and project based learning.
+ First we will describe these pillars and latter we will show how we have
+ integrated them into a robotics course.
+\end_layout
+
+\begin_layout Subsection
+Open Source model
+\end_layout
+
+\begin_layout Standard
+The open source model has the unique characteristic that the source code
+ is available to everyone.
+ The open licenses grant the users the freedom of using it, studying, copying,
+ modifying and sharing.
+ This has some important consequences.
+ The first one is that open source enables the creation of communities of
+ people (developers, translators, users...) which evolve and improve the project
+ in a distributed manner.
+ Due to the increasing importance of these communities for the software
+ industry, some authors are proposing metrics for measuring their performance
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "izquierdo09:qualoss_approach"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+A second characteristic is the arousal of creativity and new ideas.
+ According to 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Fischer05distancesand"
+
+\end_inset
+
+ 
+\begin_inset Quotes eld
+\end_inset
+
+the role of interaction and collaboration with other individuals is critical
+ to creativity.
+ Creative activity grows out of the relationship between individuals and
+ their work, and from the interactions between an individual and other human
+ beings
+\begin_inset Quotes erd
+\end_inset
+
+.
+ In these communities the members interact via mailing list and forums,
+ interchanging their opinions and knowledge.
+ 
+\end_layout
+
+\begin_layout Standard
+The third characteristic is learning.
+ These is one of the most important reasons why developers participate in
+ open source projects 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "ghosh2005"
+
+\end_inset
+
+.
+ In addition, in contrast with the classical enterprise model, the motivation
+ is not money but entertainment and the passion that arises from the project
+ in which the developer is participating and feels involved in 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "pink2011drive"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+The ideas of the open source model have also been extended to other scopes
+ such as hardware, photography, art and so forth.
+ In these communities, people are sharing the design files, instead of the
+ source code.
+ One of the biggest successful hardware community is the Arduino project
+\begin_inset Foot
+status collapsed
+
+\begin_layout Plain Layout
+http://www.arduino.cc/
+\end_layout
+
+\end_inset
+
+, were electronic boards are being shared under an open source hardware
+ license 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Noble:arduino"
+
+\end_inset
+
+.
+ In this community, people are sharing electrical schematics and firmware.
+ The users are not only allowed to use, modify, copy and study the designs
+ but also to build them or even sell them.
+ This is a big step forward, as these communities are not only sharing digital
+ objects, but they have jumped to share physical objects.
+\end_layout
+
+\begin_layout Standard
+The communities around physical objects are very young (around six years
+ old).
+ The members share the design files, which have open source like licenses
+ (typically creative commons or open source hardware).
+ Nevertheless, there could appear some restrictions when sharing the designs
+ if the format is not standard or open.
+ For example, if an open source mechanical design has been created using
+ a proprietary software which has its own proprietary format, only the users
+ that have paid the license can exercise the freedom of modifying the design.
+ Thus, this community is not open to everybody but only to the users of
+ such program.
+ This problem is compounded because of the lack of a standard open format
+ in both mechanical and electrical CAD software tools.
+ Our solution is to create a community in which all the software tools used
+ for designing are open source.
+ This community will create open source designs only with open source tools,
+ or at least, allowing to save the source code in an open source format
+ than can be opened and modified by everyone without any restriction.
+ We call this 
+\emph on
+squared open source
+\emph default
+.
+\end_layout
+
+\begin_layout Subsection
+Community Oriented Model
+\end_layout
+
+\begin_layout Standard
+The community model is inherent to the open source.
+ In fact, much of the open source philosophy is based on the principle of
+ allowing participation to as many people as possible 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Raymond:1999:CB:580808"
+
+\end_inset
+
+.
+ Initially the developers are attracted by the technical details, but according
+ to 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "robles2011:trends_educon"
+
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+participating in an open-source community is a continuous learning process,
+ where not only technology is to be considered but other factors, such as
+ group work and communication
+\begin_inset Quotes erd
+\end_inset
+
+.
+ Very likely, the future engineers will have to integrate themselves in
+ one or several of these communities.
+ Therefore, it is important for them to know how to develop their work being
+ part of these communities.
+ Moreover, students should learn how to create, lead and inspire these communiti
+es.
+\end_layout
+
+\begin_layout Standard
+Nowadays, communities are getting more and more important.
+ Some companies have created the figure of the 
+\emph on
+community manager
+\emph default
+: a very qualified professional with high social skills who is capable of
+ forming and leading their own communities.
+ This is the case of Cannonical, which has a big community of people in
+ charge of maintaining packages, back-ports, support, documentation, artwork,
+ bug squad and so forth.
+ The Ubuntu Community Manager has written a book on 
+\begin_inset Quotes eld
+\end_inset
+
+the Art of Community-building the New Age of Participation
+\begin_inset Quotes erd
+\end_inset
+
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "bacon2009art"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In the community oriented model, the students publish their work from the
+ very beginning and receive the feedback from others.
+ They should learn how to use tools such repositories (svn, git...), wikis,
+ blogs and forums.
+ In addition, they can learn from other's work.
+ The great advantage of the community oriented learning lays in the fact
+ that knowledge is not anymore centralized on the professor.
+ Technical feedback can arrive from any person with expertise.
+ This, that could be received as a threat by some professors, is on the
+ contrary a relief, as the professor can concentrate his or her efforts
+ on guiding the students without worrying about their lack of expertise
+ in any of fields.
+ The figure of the professor derives into a tutor, which is in charge of
+ leading his or her students through the entire learning process, showing
+ them the methodology of studying, researching and developing.
+ The new role also requires from the tutor to have a general knowledge of
+ the topic and a predisposition to learn new things together with the students
+ he or she is tutoring.
+\end_layout
+
+\begin_layout Standard
+The purpose of our course is to teach our students, through the building
+ process of a robot, to create and participate in an open source community,
+ teaching them how to be part of it and how to behave.
+ This community should not only be local, but accessible to anyone connected
+ to Internet.
+ We have chosen Thingiverse, an on-line community, as a starting point to
+ share designs of physical objects.
+ Through this platform the students interact with the community publishing
+ all their works.
+ Nonetheless, the interaction with the community is not limited to this
+ web platform, as their work naturally expands to other sharing networks
+ as YouTube, blogs, social networks, etc.
+ Far from discouraging this, our aim is to teach them to use these tools
+ to get advantage of the community knowledge and to contribute with their
+ own expertise.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement t
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/2011-11-robot-evolution.eps
+	scale 80
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+The robots developed by the students.
+ Starting from an initial design (Miniskybot 0.1), the robot design evolved
+ propelled by the students creativity.
+ As the students shared their designs, other people from the international
+ community developed new robots based on them.
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Robot-evolution"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Project Based Learning
+\end_layout
+
+\begin_layout Standard
+Project Based Learning (PBL), is a widely used educational model where the
+ students learn by doing 
+\begin_inset Quotes eld
+\end_inset
+
+real-life like
+\begin_inset Quotes erd
+\end_inset
+
+ problems.
+\end_layout
+
+\begin_layout Standard
+According to 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "markham2003project"
+
+\end_inset
+
+, PBL is 
+\begin_inset Quotes eld
+\end_inset
+
+a systematic teaching method that engages students in learning knowledge
+ and skills through an extended inquiry process structured around complex,
+ authentic questions and carefully designed products and tasks.
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In PBL, the students are required to answer a 
+\emph on
+Driving Question
+\emph default
+ or to solve a complex problem which are tied to the content standards in
+ the curriculum of the course.
+ The question or problem are packed in the form of a project.
+ Hence, to answer that question or solve that problem, the student is required
+ to construct its own solution from the learned contents of the course.
+ But it also needs to use other side skills such as communication, planning,
+ teamwork, etc.
+\end_layout
+
+\begin_layout Standard
+In essence, a PBL project is defined by five criteria 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Thomas2000"
+
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Enumerate
+PBL projects are central, not peripheral, to the curriculum.
+ I.e., the project is the main teaching strategy.
+\end_layout
+
+\begin_layout Enumerate
+PBL projects are focused on questions or problems which "engage" students
+ to encounter, work with, and learn the central concepts and principles
+ of a discipline.
+\end_layout
+
+\begin_layout Enumerate
+PBL projects involve students in a constructive investigation.
+\end_layout
+
+\begin_layout Enumerate
+Projects are student-driven to some significant degree.
+ I.
+ e., PBL projects are not, teacher-led, scripted, or packaged.
+ For example, homework exercises or Laboratory practices are not PBL projects.
+\end_layout
+
+\begin_layout Enumerate
+PBL projects are realistic projects instead of school like projects.
+ In other words, PBL projects are real-life challenges instead of simulated
+ or controlled problems or questions.
+\end_layout
+
+\begin_layout Standard
+Adopting a PBL education model provides several benefits to the students.
+  From the research view point, there are some benefits when compared to
+ other traditional teaching strategies.
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Thomas2000"
+
+\end_inset
+
+ highlights some of them: PBL is more accepted by students and teachers
+ than traditional methods.
+ Moreover, both groups believe that PBL is beneficial and effective as an
+ instructional method.
+ Additionally, 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Thomas2000"
+
+\end_inset
+
+ states that some studies report unintended beneficial consequences of PBL
+ such as an increase of professionalism and collaboration between teachers
+ and an increase of the attendance and the positive attitudes towards learning
+ form the students.
+ Apart from that, PBL enhances the quality of learning and leads to higher-level
+ cognitive development through students’ engagement with complex, novel
+ problems.
+ Finally, there is ample evidence that PBL is an effective method for teaching
+ students complex processes and procedures such as planning, communicating,
+ problem solving, and decision making, although the studies that demonstrate
+ these findings do not include comparison groups taught by competing methods.
+\end_layout
+
+\begin_layout Standard
+There are also some reports from teachers stating the benefits from PBL
+ that they have experienced.
+ In the following list are gathered some of these teachers' reports 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "markham2003project"
+
+\end_inset
+
+ : 
+\end_layout
+
+\begin_layout Itemize
+Helps the students to both ‘‘knowing’’ and ‘‘doing.’’ 
+\end_layout
+
+\begin_layout Itemize
+Supports students in learning and practicing other 
+\begin_inset Quotes eld
+\end_inset
+
+side
+\begin_inset Quotes erd
+\end_inset
+
+ skills such as problem solving, communication, and self-management.
+ 
+\end_layout
+
+\begin_layout Itemize
+Encourages the development of habits like lifelong learning, civic responsibilit
+y, and personal or career success.
+ 
+\end_layout
+
+\begin_layout Itemize
+Forces the teachers to evaluate the students with criteria similar to those
+ they will found in the real world, thus encouraging accountability, goal
+ setting, and improved performance.
+ 
+\end_layout
+
+\begin_layout Itemize
+Creates positive communication and collaborative relationships among the
+ students.
+ 
+\end_layout
+
+\begin_layout Itemize
+Engages and motivates uninterested or indifferent students.
+\end_layout
+
+\begin_layout Standard
+But, despite all its benefits, PBL has some drawbacks that must be considered.
+ From all of them, PBL's main setback is that it is not an appropriate method
+ for teaching certain basic skills such as reading or computation.
+ However, it does provide an environment for the application of those basic
+ skills 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "markham2003project"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Section
+Course Description
+\end_layout
+
+\begin_layout Standard
+Insofar we have explained the pedagogical basis of our educational proposal.
+ In this section we are focusing on the particular implementation of this
+ proposal.
+ The first workshops following the CO-PBL have been offered to students
+ belonging to mid-school, high school, and undergraduate technical studies
+ through the last ten years.
+ The two most popular workshops were:
+\end_layout
+
+\begin_layout Itemize
+The SkyBot workshop
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.iearobotics.com/wiki/index.php?title=Taller_Skybot"
+
+\end_inset
+
+ (in Spanish)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The modular snake workshop 
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.iearobotics.com/wiki/index.php?title=Training_on_modular_snake_robots"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In these courses, the students built the Skybot or the modular snake from
+ their parts, mounted the electronics, and then programmed them.
+ Sometimes they proposed wonderful modifications to the robot design or
+ suggested modifications in the electronics, but it was not possible to
+ implement them during the course due to the time it takes to a manufacturer
+ to build a new part (apart from the cost).
+\end_layout
+
+\begin_layout Standard
+This has been the classical shape of robotics workshops in recent years.
+ They must focus, by necessity, on the programming of the robotic agent
+ given a particular platform.
+ Even if only this can be quite challenging and inspiring, with the incorporatio
+n of low cost 3D printers, the teaching programme must not be focused any
+ more only on the robot building and programming, but it may also include
+ its mechanical design and mechanization.
+ 
+\end_layout
+
+\begin_layout Standard
+In April 2009, one of the authors of this paper, acquired a MakerBot CupCake
+ 3D printer for personal use and experimentation.
+ He redesigned and printed the SkyBot robot.
+ This evolution lead to the Mini SkyBot, a printable robot for research
+ and education 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Gonzalez-Gomez11-miniskybot"
+
+\end_inset
+
+.
+ In March 2010 the University Carlos III of Madrid bought a MakerBot Thing-O-Mat
+ic oriented to train students in 3D design and printing.
+ This printer was at the total disposal of the students.
+ Due to the high utilization of this printer and the acceptance among the
+ students, the University acquired a second MakerBot Thing-O-Matic printer,
+ with the improved MK7 extruder.
+ The contribution of the 3D printer to the CO-PBL ideas has become invaluable.
+\end_layout
+
+\begin_layout Standard
+In order to apply CO-PBL methodology we designed a robotics course and offered
+ it to our undergraduate students.
+ In the following paragraphs we will show how the CO-PBL ideas were implemented
+ in this course.
+\end_layout
+
+\begin_layout Subsection
+Project Based Learning
+\end_layout
+
+\begin_layout Standard
+The design of a robot requires a multidisciplinary formation.
+ Therefore, building a robot is a good project to teach the students how
+ different engineering fields relate to others.
+ Moreover, building a robot demands a considerable integration effort.
+ Bearing in mind the idea of the vertical teaching we considered that building
+ a robot from scratch suited perfectly the methodology of project based
+ learning.
+\end_layout
+
+\begin_layout Standard
+In 2009/2010 academic year we offered to our 2nd year students the possibility
+ of assisting to a voluntary course in which they would be taught robotics,
+ from design through programming.
+ The proposed project was to design, build and program a mobile robot from
+ scratch.
+ The course consisted of weekly seminars of two hours (during 28 weeks).
+ These seminars were held out of the regular lesson hours in the University
+ classrooms.
+ No official curriculum refund was offered to them.
+ 14 students enrolled this initiative.
+ 10 of them continued until the end of the course.
+ 
+\end_layout
+
+\begin_layout Standard
+The seminars focused on providing the students with all the fundamentals
+ on robotics, including robot mechanical design, electronics, programming,
+ artificial agents design, and so forth.
+ The students were trained to design mechanical parts using only Open Source
+ tools like OpenScad, FreeCad and QCad.
+ They were taught to print 3D objects using a Makerbot’s Thing-O-Matic 3D
+ printer.
+ They also had some seminars on how to design an electronic board, how to
+ solder the components, and how to program the microprocessor.
+ Finally, some programming seminars were given about how to program in C/C++.
+ They were introduced into PID controllers, genetic algorithms, fuzzy control,
+ path planning, motion control, mapping, localization, etc.
+ None of these contents were treated deeply.
+ Students were only provided with the fundamental knowledge required to
+ let them deepen their knowledge in these fields autonomously.
+\end_layout
+
+\begin_layout Standard
+An initial simple robot, the MiniSkyBot 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Gonzalez-Gomez11-miniskybot"
+
+\end_inset
+
+ was provided to the students as a reference design where they could start
+ their own designs.
+ Starting from this robot, the students should design and build their own
+ robot.
+\end_layout
+
+\begin_layout Standard
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In the 2010/2011 academic year the course was offered again to the 2nd and
+ 3rd year students of our University.
+ The proposal was presented as a 
+\begin_inset Quotes eld
+\end_inset
+
+robotic challenge
+\begin_inset Quotes erd
+\end_inset
+
+ called 
+\begin_inset Quotes eld
+\end_inset
+
+UC3M Mars Challenge
+\begin_inset Quotes erd
+\end_inset
+
+.
+ The project consisted in a challenge where student-made full-printable
+ robot should be able to rover through a Mars-like arena.
+ The robot should be teleoperated, using wireless communications.
+ The mission consists in picking a Red Bull - Energy Shot mini can that
+ will be placed in the arena, and carry it to another given point
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+http://iearobotics.com/alberto/doku.php?id=teaching:mars
+\end_layout
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Collecting the experiences of the previous year, the programme was more
+ precise.
+ It consists of 3 major stages.
+\end_layout
+
+\begin_layout Enumerate
+Mechanical Design and Printing.
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Designing 3D parts with OpenSCAD.
+\end_layout
+
+\begin_layout Enumerate
+Designing 3D parts with the C++ OOML (a paper has been submitted to this
+ conference entitled 
+\begin_inset Quotes eld
+\end_inset
+
+Boosting Mechanical design with the C++ OOML
+\begin_inset Quotes erd
+\end_inset
+
+ in case it is accepted it will be referenced here).
+\end_layout
+
+\begin_layout Enumerate
+Printing with a MakerBot Thing-O-Matic.
+\end_layout
+
+\begin_layout Enumerate
+Wacky Cars Race.
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+Electronic Design and Programming.
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Mounting (soldering) the SkyMega board
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.iearobotics.com/wiki/index.php?title=SkyMega"
+
+\end_inset
+
+ (Spanish)
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+Programming the micro with the Arduino IDE 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Noble:arduino"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+Incorporating sensors to the board 
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+http://138.100.100.129/mrgroup/doku.php?id=mechs:sensors:ultrasound
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+Wireless communications with the SkyMega board.
+\end_layout
+
+\begin_layout Enumerate
+Designing a custom board with KiCad.
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+Robotics Agent Programming.
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Motion Control of a differential driven mobile robot.
+\end_layout
+
+\begin_layout Enumerate
+Obstacle Avoidance.
+\end_layout
+
+\begin_layout Enumerate
+Localization and Mapping with IR and ultra sound range sensors.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+46 students enrolled this second year proposal.
+ At the time of writing this paper (November 2011) we have just completed
+ the 1st stage (mechanical design).
+ This stage finishes by a competition of passive robots, which we have called
+ the 
+\begin_inset Quotes eld
+\end_inset
+
+Wacky Races
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset CommandInset href
+LatexCommand href
+target "http://en.wikipedia.org/wiki/Wacky_Races"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\begin_inset Quotes erd
+\end_inset
+
+.
+ Students organized in couples must design (in OpenScad) and print a 
+\begin_inset Quotes eld
+\end_inset
+
+car
+\begin_inset Quotes erd
+\end_inset
+
+ without electrical power supply.
+ These cars must go through a 2 meters descending ramp.
+ The challenge consists in completing the ramp before the other competitors.
+ To the date several cars have already been built.
+ The designed cars are shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:plastic"
+
+\end_inset
+
+.
+ The race took place on November 26th (in case this paper is accepted the
+ Figure will be updated with all the participant cars).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/plastic-valley-wacky-races.eps
+	width 100text%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Wacky Races
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:wacky"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Community Oriented and Open Source.
+\end_layout
+
+\begin_layout Standard
+One of the conditions we put our students is that all the produced material
+ should be published with an open license in an open format, so that others
+ could copy, modify, and improve their work.
+ Their production consists of:
+\end_layout
+
+\begin_layout Itemize
+3D things (including their OOML or OpenScad code), published on Thingiverse.
+\end_layout
+
+\begin_layout Itemize
+Electronic Designs, published on IEARobotics web page
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.iearobotics.com"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Artificial agents, which source code is published on the group webpage
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.mrgroup.es"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+ with open access.
+\end_layout
+
+\begin_layout Standard
+Also, all the educational material is published on IEARobotics page.
+\end_layout
+
+\begin_layout Standard
+The goal was not only contributing to the community but also receiving feedback
+ from it.
+ Community comments do not only provide technical feedback to the students,
+ but it also encourage and motivate them.
+ This feedback has also created some kind of competitiveness among them,
+ looking for the community recognition, in terms of being featured, visited,
+ voted, etc.
+ Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:community"
+
+\end_inset
+
+ presents some data of interaction with the community.
+ This data has been collected on November 21st, 2011.
+ We have chosen only the most impacting designs, but the impact of all the
+ rest can be consulted online by the reader.
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Float table
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="9" columns="9">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="1" alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Thingiverse
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="1" alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+YouTube
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multirow="3" alignment="left" valignment="middle" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Tweets
+\end_layout
+
+\end_inset
+</cell>
+<cell multirow="3" alignment="left" valignment="middle" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Facebook
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Votes
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Comments
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Variations
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Visitors
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Comments
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Likes
+\end_layout
+
+\end_inset
+</cell>
+<cell multirow="4" alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multirow="4" alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4-Track
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+108
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+18
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+10262
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+11
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+42
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+14
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+26
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Mini SkyBot 0.1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+28
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+862
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Mini SkyBot 1.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+94
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+14
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1237
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+11
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+11
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Uni-Track
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+98
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+22
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3342
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+14
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+9
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Orugator 1.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+11
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+20
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+548
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Orugator 1.1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+12
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+20
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+642
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Animatronic Tail
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+54
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+9
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+10574
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+14
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Community Interaction with the students
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:community"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Results
+\end_layout
+
+\begin_layout Standard
+Figures 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Robot-evolution"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:wacky"
+
+\end_inset
+
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Plastic-vally-creativity"
+
+\end_inset
+
+ give at a glance a summarized report of the course outcome.
+ We wanted students to learn how to design robots, but they started designing
+ all kind of things as it is shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Plastic-vally-creativity"
+
+\end_inset
+
+.
+ These things were not part of the training, but as soon as they learnt
+ to design and print they started to build them up.
+ An example of this is the case of the chalk holder.
+ A student created a chalk holder, then, another student improved its usability,
+ and finally, a third one changed its design to make it look like a light-saber.
+ Currently, every professor of our Department has his own printable chalk
+ holder.
+ All the things designed and printed by Universidad Carlos III de Madrid
+ are tagged with the name UC3M on Thingiverse
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.thingiverse.com/tag:uc3m"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The resulting robots of the 2009/2010 academic course can be seen in Figure
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Robot-evolution"
+
+\end_inset
+
+.
+ The students added a castor wheel and front ultrasound range sensors to
+ the Miniskybot 0.1 resulting in the Miniskybot 1.0.
+ From this version there were two modifications, one applied to the electronics
+ and other placing IR range sensors on the front, substituting the ultrasound
+ sensor.
+ Two new designs arose, the Orugator, a tank like robot, and the Unitrack,
+ that eventually resulted in the 4Track.
+\end_layout
+
+\begin_layout Standard
+Apart from the contributions of our students, the robots were modified by
+ people from America (Missouri, Pittsburgh, British Columbia).
+ We proposed the name PrintBots for the printable robots and tagged our
+ robots with that name on Thingiverse.
+ Since then other designers in the Thingiverse community have also tagged
+ their robots with that name
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.thingiverse.com/tag:printbot"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In 2010/2011 course robots have not been yet designed, but the wacky cars
+ of the first stage challenge can be seen in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:wacky"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+It is particularly encouraging that while last year 14 students enrolled,
+ this year 46 students are participating in the initiative, and 8 students
+ have decided to undertake their grade final project on topics related with
+ the PrintBots.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide true
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figures/plastic-valley-uc3m-diagram.eps
+	scale 76
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:plastic"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+The explosion of creativity in Plastic Valley UC3M.
+ Aside from the proposed project of developing mobile robots, the community
+ has created completely different printable objects
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Plastic-vally-creativity"
+
+\end_inset
+
+, from a chalk holder to an xwing passive car.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Regarding the 
+\emph on
+community oriented
+\emph default
+ dimension we can highlight here the impact over the internet of some of
+ the designed things (this completes the numbers presented in Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:community"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+The MiniSkyBot rapidly evolved and resulted in a publication 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Gonzalez-Gomez11-miniskybot"
+
+\end_inset
+
+ and several posts on international blogs
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+
+http://blog.ponoko.com/2011/05/04/a-look-at-the-miniskybot/
+\end_layout
+
+\end_inset
+
+,
+\begin_inset Newline newline
+\end_inset
+
+ 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://www.colourworks.co.za/2011/08/use-3d-printing-to-create-robots-at-home/
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The MiniSkyBot was fully replicated in the United States for teaching robotics
+ in a Boy Scout Camp
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+
+http://www.youtube.com/watch?v=2EqvuPXYKf0
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Apart from the robots, the students designed and printed their own objects
+ on self initiative
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+
+http://www.thingiverse.com/tag:UC3M
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+The Orugator was the first caterpillar robot design uploaded to Thingiverse
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+
+http://www.thingiverse.com/thing:8559
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+, an on-line community for sharing printable designs.
+ After sharing this robot, several designers from different countries started
+ using caterpillars for other designs, improving our student’s initial design
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+http://www.thingiverse.com/thing:10923
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+The UniTrack was the 
+\emph on
+Most Popular Thing
+\emph default
+ on Thingiverse for one month.
+\end_layout
+
+\begin_layout Itemize
+The 4Track is currently the 
+\emph on
+Most Popular Thing
+\emph default
+ on Thingiverse.
+\end_layout
+
+\begin_layout Itemize
+MakerBot Industries posted on their blog about one of the “other” designs
+ of our students
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+
+http://www.makerbot.com/blog/2011/06/17/printed-signs-logos-by-kepler/
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+First Parametrized battery compartment designed and printed on Thingiverse.
+ It was also posted by MakerBot Industries
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+
+http://www.makerbot.com/blog/2010/12/08/battery-compartment-with-contacts-by-obiju
+an/
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Due to the number of things shared on Thingiverse by our students, MakerBot
+ Industries posted on their blog our experience
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://www.makerbot.com/blog/2011/09/14/makerbot-in-the-wild-universidad-carlos-ii
+i-de-madrid/
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Due to the success of the experience we have been asked to give a 12 hours
+ seminar to the students of the Master in Automation and Robotics at University
+ Carlos III of Madrid about designing and printing 3D objects.
+ This master seminar counts with 13 students who are currently developing
+ their things (the outcome of this seminar can be included in the final
+ version of the paper).
+\end_layout
+
+\begin_layout Standard
+Another Engineering University in our city, Universidad Politécnica de Madrid,
+ with whom we have research relations have recently bought two MakerBot
+ Thing-O-Matic printers.
+ Together we have created what we have called the 
+\emph on
+Plastic Valley,
+\emph default
+ and all our designs are tagged with that name on Thingiverse
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.thingiverse.com/tag:Plastic_Valley"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Furthermore, a consortium of Spanish High Schools have just started a project
+ for including MakerBots in the classrooms and have asked us to lead the
+ formation of the teachers that will be in charge of them.
+\end_layout
+
+\begin_layout Subsection
+Students' feedback
+\end_layout
+
+\begin_layout Standard
+We have also asked the students that followed the course last year to write
+ their opinion about the course.
+ The students' personal experience can be summarized, using their own words,
+ in the following points:
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Quotes eld
+\end_inset
+
+...
+ the chance to learn and put into practice a whole new set of skills that
+ is not taught anywhere else (robot design, actuators, sensors, electronics,
+ programming, using a 3D printer, etc.)
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Quotes eld
+\end_inset
+
+The knowledge and hands-on experience gained by participating in the Plastic
+ Valley UC3M is much more rewarding and practical than the material taught
+ in the university lectures!
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Quotes eld
+\end_inset
+
+Learning to be a self-taught student group.
+ Students are expected to be perseverant and try to solve on their own the
+ difficulties they encounter.
+ At the same time, all information is shared so that we may learn from each
+ other, making the process faster and more efficient.
+ At the end of the day, students become more independent and resourceful
+ people.
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Quotes eld
+\end_inset
+
+The satisfaction of looking at your robot at the end of the year and saying:
+ 'I designed, printed, assembled, and programmed that!'"
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Quotes eld
+\end_inset
+
+Having fun! Building robots is fun, enjoyable, and very rewarding.
+ That's why we do it
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Section
+Conclusion
+\end_layout
+
+\begin_layout Standard
+In this paper we have presented the pedagogical foundation for an Open Source
+ Community Oriented Project Based Learning model for engineering.
+ This model tries to adapt engineering education to the current reality
+ of a distributed world in which the internet plays a central role.
+ In such a system engineers must be able to take advantage of the community
+ knowledge and be able to contribute to it.
+ The open source model is probably the most adapted model for the University,
+ as by definition the University 
+\emph on
+(universitas magistrorum et scholarium
+\emph default
+), is the community of teachers and scholars in which knowledge is freely
+ delivered to anyone attaining to it.
+ 
+\end_layout
+
+\begin_layout Standard
+Through a robotic project and with the aid of 3D printers, we have been
+ able to give our students an overall view of mechanical design (including
+ mathematics, geometry, physics, ...), electronics, and programming.
+ This experience has driven to an unexpected arousal of creativity and motivatio
+n, as it shows the amount of things designed by the students and the increasing
+ number of students interested in the initiative.
+ The course have created a community within the University, known as Plastic
+ Valley, where students share their designs on the internet and interact
+ with other students, researchers, artists, engineers, etc.
+ The PrintBot term has also born from within the course.
+ This term has been adopted by the Thingiverse community as the denomination
+ for the printable robots.
+ 
+\end_layout
+
+\begin_layout Standard
+Up to now this course has been offered out of the official curriculum.
+ This year we have offered, for the first time, an official master seminar
+ on 3D design and printing with open source tools.
+ Up to our knowledge this is the first time such a course is offered in
+ Spain and probably in Europe.
+ We are currently writing a formal proposal to include this course also
+ in the undergraduate official programme.
+\end_layout
+
+\begin_layout Section*
+Acknowledgments
+\end_layout
+
+\begin_layout Standard
+The authors are grateful to Prof.
+ Dolores Blanco, head of the Systems Engineering and Automation Department
+ for her support.
+\end_layout
+
+\begin_layout Standard
+The authors also gratefully acknowledge the funds provided by the Spanish
+ MICINN (Ministry of Science and Innovation) through the project 
+\emph on
+A new Approach to Social Robotics (AROS)
+\emph default
+.
+\end_layout
+
+\begin_layout Standard
+Finally we would like to thank all our students for their enthusiasm and
+ generosity.
+ In particular we thank the work of these last days for printing the Wacky
+ Cars shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:wacky"
+
+\end_inset
+
+ so that we could include them in this paper.
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+bibfiles "bibtex"
+options "plain"
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

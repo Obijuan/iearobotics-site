@@ -1,0 +1,597 @@
+%%%%%%%%%%%%%%%%%%%%%%% file template.tex %%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% This is a general template file for the LaTeX package SVJour3
+% for Springer journals.          Springer Heidelberg 2010/09/16
+%
+% Copy it to a new file with a new name and use it as the basis
+% for your article. Delete % signs as needed.
+%
+% This template includes a few options for different layouts and
+% content for various journals. Please consult a previous issue of
+% your journal as needed.
+%
+\documentclass{svjour3}                     % onecolumn (standard format)
+%\documentclass[smallcondensed]{svjour3}     % onecolumn (ditto)
+%\documentclass[smallextended]{svjour3}       % onecolumn (second format)
+%\documentclass[twocolumn]{svjour3}          % twocolumn
+%
+\smartqed  % flush right qed marks, e.g. at end of proof
+%
+\usepackage{multirow}
+\usepackage{graphicx}
+% The following packages can be found on http:\\www.ctan.org
+%\usepackage{graphics} % for pdf, bitmapped graphics files
+\usepackage{epsfig} % for postscript graphics files
+\usepackage{mathptmx} % assumes new font selection scheme installed
+\usepackage{times} % assumes new font selection scheme installed
+\usepackage{amsmath} % assumes amsmath package installed
+\usepackage{amssymb}  % assumes amsmath package installed
+\usepackage{listings} % for c++ code
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{bbding}
+\usepackage{listings}
+\usepackage[unicode=true,
+ bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,
+ breaklinks=false,pdfborder={0 0 0},backref=false,colorlinks=false]
+ {hyperref}
+ \usepackage{subfig}
+
+
+\usepackage{color}
+ 
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+ 
+\lstset{ %
+  language=C++,                % the language of the code
+  basicstyle=\footnotesize,           % the size of the fonts that are used for the code
+  numbers=left,                   % where to put the line-numbers
+  numberstyle=\tiny\color{gray},  % the style that is used for the line-numbers
+  stepnumber=2,                   % the step between two line-numbers. If it's 1, each line 
+                                  % will be numbered
+  numbersep=5pt,                  % how far the line-numbers are from the code
+  backgroundcolor=\color{white},      % choose the background color. You must add \usepackage{color}
+  showspaces=false,               % show spaces adding particular underscores
+  showstringspaces=false,         % underline spaces within strings
+  showtabs=false,                 % show tabs within strings adding particular underscores
+  frame=single,                   % adds a frame around the code
+  rulecolor=\color{black},        % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. commens (green here))
+  tabsize=2,                      % sets default tabsize to 2 spaces
+  captionpos=b,                   % sets the caption-position to bottom
+  breaklines=true,                % sets automatic line breaking
+  breakatwhitespace=false,        % sets if automatic breaks should only happen at whitespace
+  title=\lstname,                   % show the filename of files included with \lstinputlisting;
+                                  % also try caption instead of title
+  keywordstyle=\color{blue},          % keyword style
+  commentstyle=\color{dkgreen},       % comment style
+  stringstyle=\color{mauve},         % string literal style
+  escapeinside={\%*}{*)},            % if you want to add a comment within your code
+  morekeywords={*,Component,translate,difference}               % if you want to add more keywords to the set
+}
+
+% \usepackage{mathptmx}      % use Times fonts if available on your TeX system
+%
+% insert here the call for the packages your document requires
+%\usepackage{latexsym}
+% etc.
+%
+% please place your own definitions here and don't use \def but
+% \newcommand{}{}
+%
+% Insert the name of "your journal" with
+% \journalname{myjournal}
+%
+\begin{document}
+
+\title{A new Paradigm for Open Robotics Research and Education with the C++ OOML}
+
+\author{Alberto Valero-G\'{o}mez         \and
+        Juan Gonz\'{a}lez-G\'{o}mez  \and
+        Rafael Trevi\~{n}o%etc.
+}
+
+\institute{Alberto Valero-G\'{o}mez \at
+              Universidad Carlos III de Madrid \\
+              \email{alberto.valero.gomez@gmail.com}           %  \\
+           \and
+           Juan Gonz\'{a}lez-G\'{o}mez \at
+              Centro de Autom\'{a}tica y Rob\'{o}tica, CSIC - UPM\\
+              \email{juan@iearobotics.com}           %  \\           
+}
+
+\date{Received: date / Accepted: date}
+% The correct dates will be entered by the editor
+
+
+\maketitle
+
+\begin{abstract}
+For many years robotics has been benefited by the open source community. Community projects like Player, Stage, Gazebo, ROS, or OpenCV are present in most robotic applications. In recent years this trend has also been initiated among the electronic developments (open hardware). Arduino is a good example of an open hardware project, with a big community  of developers around it. In this paper we are presenting a tool for designing the mechanical components of a robot. These designs can be shared, reused, and modified easily. This tool is called the C++ Object Oriented Mechanics Library (OOML). The OOML brings together the advantages of the object oriented programming paradigm and the power of C++. Thanks to the OOML, robots and their mechanical parts can be completely open and reusable. With the aid of open source 3D printers researchers around the world to clone the robots, and thanks to their open nature, evolve them. 
+\end{abstract}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+
+Richard Stallman said in 2008: "maybe in 10 years most users, common or not, will use free software and will have the freedom and control of their own computing" (Invited lecture at the 4th Congress of Free Software in Venezuela, 2008). In this article we are presenting a new coding tool for roboticists that will introduce the mechanical design of robotic parts into the open source community. Perhaps in 2018 robot mechanical designs will be available to every researcher and it will be possible to replicate them as programs are \textit{replicated} just downloading them from the internet.
+
+The goal of this tool is to allow researchers or consumers to reuse, re-share, and modify the physical design of the robots (or any other \textit{thing}). We have called it the \textit{Object Oriented Mechanics Library} (OOML). The OOML is a C++ library for designing mechanical parts. The parts can be then mechanized using the classical tools for fabrication, or the new personal (and low cost) open source 3D printers. We will speak afterwards more about 3D printers, but it is important to highlight in this introduction that what personal 3D printers are bringing to the mechanical design of things is deemed to be analogous to what personal computers brought to the open source community\cite{Bak_2003}\cite{Kochan_2000}: people all around the world sharing code and being able to contribute in a joint effort to build open source projects. With 3D printers, mechanical designers can clone rapidly and cheaply others designs, use them, or adapt them to their requirements \cite{RADM:RADM567}.
+
+This paper is organized as follows. First of all we will set the basis of open science and world spread communities. Afterwards we will illustrate why the object oriented programming paradigm (OOP) emerged as a powerful tool for code sharing and reusability. Taking the model of the OOP we will justify why this paradigm fits in the design of mechanical parts. After showing the benefits of open source communities and the object oriented programming paradigm, we will present our contribution: the \textit{C++ Object Oriented Programming Library}, an open C++ library that applies the OOP paradigm to the design of mechanical parts. A final section presenting the developments made up to the date in OOML will justify the expected impact of this tool in the research community, and the advantages that it may bring to the roboticists community. A conclusions section will close this article.
+
+\section{On Open Science and Research}
+The Organisation for Economic Cooperation and Development (OECD) Guidelines defines openness as: "... access on equal terms for the international research community at the lowest possible cost, preferably at no more than the marginal cost of dissemination. Open access to research data from public funding should be easy, timely, user-friendly and preferably Internet-based" \cite{oecd_2007}.
+
+One of the major questions affecting open science regards the economical viability of such a business model: is it possible to make money when all your ideas, methods, and protocols are available for everyone? In this section we are not concerned about this question. Instead, the question we are interested in is: \textit{is open science a model that enhances research? can world spread communities, sharing their data, results, methods and ideas contribute in a better way to knowledge?} Funded research institutions have the freedom to develop research that may not be economically sound in the short term. They are not under the pressure of the market, and consequently they can focus on the research topic in itself without being worried on the economical market competitiveness: their purpose is not to sell a product, but to generate the required knowledge to create a product \cite{oecd_2007}. This is the case of public universities or research centres. \textit{Is open science a valid model to make research in such institutions?}
+
+In \cite{Whyte_Pryor_2011} the authors investigate the perceived benefits to researchers, research institutions, and funding bodies of utilising open scientific methods. The conclusions of the cited work summarize the advantages of open science around five main issues: 1) speed and efficiency of the research cycle; 2)capabilities to identify new research questions; 3) research effectiveness and quality; 4) innovation, knowledge exchange and impact; and 5) research group and career development. The authors conclude that many of the benefits envisaged for open methods relate to how far they enable not only access but active participation in a research community by newcomers and outsiders, and maintain low barriers to this participation. Greater visibility for research producers, lower barriers to collaboration, and more reusable datasets are strong motivations.
+
+The community model is inherent to the open science. In fact, much of the open source philosophy is based on the principle of allowing participation to as many people as possible \cite{Raymond:1999:CB:580808}. Initially the developers are attracted by the technical details, but according to \cite{robles2011:trends_educon}, "participating in an open-source community is a continuous learning process, where not only technology is to be considered but other factors, such as group work and communication". Very likely, the future engineers will have to integrate themselves in one or several of these communities. Therefore, it is important for them to know how to develop their work being part of these communities. Moreover, they should learn how to create, lead and inspire these communities.
+
+Up to now, open science has been extensively applied to software development with the open source software. The most accessible example is the operative system GNU/Linux. The impact of systems like Ubuntu show the viability of such projects, not only for small and specialized communities but also for the general public. The scientific community has been benefited by an important increase of productivity because of this effect \cite{Lakhani2003923}. The open source community underwent an impressive growth with the introduction of the object oriented programming (OOP) paradigm. In fact, it is inherent to the goals of OOP collaboration, reutilisation, and modification of code. Allowing for bigger projects and independent developments that can be joined together \cite{Brito:OOP}.
+
+Recently, a similar movement oriented to the electronics has arisen. It is called open hardware. The open hardware shares all information concerning the hardware development and design. Following this paradigm appears the Arduino project (and company) \cite{thomson:OH}. With Arduino a community of developers has born and currently there exist hundreds of libraries, out of the shell, ready for working with range sensors, wireless devices, servo motors, etc. The contribution of Arduino to the robotics community is difficult to quantify.
+
+Open source developments have had a deep impact on the robotic community. An example is ROS, which is becoming an standard framework in robotic research \cite{ROS} as it happened with Player in the last decade \cite{Player}. The same is lately happening with the open hardware, after Arduino similar projects have arisen like the ARM based mBed prototyping board\footnote{http://mbed.org/} or the brand new Raspberry Pi\footnote{http://www.raspberrypi.org/}. For the physical/mechanical design of robots, insofar there have  been few sharing communities. In fact, most robotic researchers test their algorithms on simulation or with a small set of manufactured platforms. Personal 3D printers are changing this panorama. In the following section we are showing how 3D printers are an optimal tool to boost the open design of physical objects. 
+
+\section{Impact of Personal 3D Printers}
+
+Bradshaw et. al \cite{bradshaw:3d} made on 2010 a study on low-cost 3D printing. They briefly ran through the history of 3D printing, beginning in the late 1970s. These more than thirty years have driven to affordable personal 3D printers \cite{Bowyer:3d}. With 3D printers individuals can print complex engineering parts entirely automatically from design files. These files can be shared over the internet, allowing anyone with access to a 3D printer to reproduce the same physical thing.
+
+While open source software development has been studied extensively, relatively little is known about the viability of the same development model for a physical object design. 3D printers are offering new possibilities of sharing physical objects. They allow for a decentralized
+community to independently produce physical parts based on digital designs that are shared via the Internet. Bruijn shows that a considerable improvement on physical things is proposed by people sharing parts and having access to 3D printers \cite{erik:print3d}. With a 3D printer, these modifications are relatively easy for others to replicate. As it has been the case with software
+for many years, currently, there are also on-line repositories of parts, where people can download and upload their designs\footnote{http://www.thingiverse.com}.
+
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.75\textwidth]{./figures/commercial_open_printers.png}
+\caption{Pictures of some open source commercial 3D printers. From left to the right: PrintrBot, MakerBot, UltiMaker, and MakerGear.}
+\label{fig:3Dprinters}
+\end{center}
+\end{figure}
+
+
+The origin open source printers was the reprap project\footnote{http://reprap.org/wiki/Main\_Page} \cite{Jones2011} started by Adrian Bowyer in 2004. The aim of this project was to develop an open-source self-replicating machine. In May 2007 the first prototype, called Darwin was finished and some days later, in May 29th the first replication was achieved. Since then, the reprap community (original reprap machines and derived designs) has been growing exponentially\cite{erik:print3d}. The second reprap generation, called Prusa Mendel, was finished in September 2009. The Prusa Air was developed in Spain in 2011. The current estimated population is around 20000 machines (considering only open source printers). In Fig. \ref{fig:RepRap} several models of RepRap printers are shown.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.75\textwidth]{./figures/reprap.png}
+\caption{Pictures of some RepRap 3D Printers developed by the community. From left to the right: Darwin, Prusa Mendel, Prusa Air, and Aluminium.}
+\label{fig:RepRap}
+\end{center}
+\end{figure}
+
+
+Initially, Darwin and Mendel were not designed for the general public but for people with some technical background. As the reprap project was open-source, small companies were created to start selling these 3D printers, as well as derived designs. The first company was Makerbot Industries\footnote{http://www.makerbot.com/}, who shipped a first batch of their Cupcake CNC in April 2009. By the end of 2009 they had shipped nearly 500 complete kits. After operating
+for a year they had sold about 1000 kits. Afterwards came the Thing-O-Matic printer, announced in September 2010, easy to build and use, and for 950\$. Their current model has been called The Replicator, it comes already assembled and it is the first personal open printer with dual extruder, allowing to use support material or print in two colors. Its price is around 1900\$. Other open printers have arisen inspired by the RepRap and following the commercial impulse of the MakerBot. These are the PrintrBot (which cost is just 450\$), the UltiMaker (around 1000\$) or the MakerGear (around 1300\$). There are other low cost printers, but they are not open source. Figure \ref{fig:3Dprinters} shows four of the most important commercial open source 3D-printers.
+
+
+\section{Designing Physical Objects to be Open Source}
+Up to this point, we have tried to motivate why open knowledge communities enhance research by sharing the sources of designs. We have shown how this model has succeed in the software and electronics communities. Recently, thanks to the possibility of replicating 3D objects, this movement has been initiated also in the mechanical design research.
+
+The first requirement to share a thing is the possibility to digitalize the information describing it. There are many formats describing 3D things, currently, the most used is the STL format. The STL (Standard Tessellation Language) is a file format native to the stereolithography CAD software created by 3D Systems. It is widely used for rapid prototyping and computer-aided manufacturing. An STL file describes a raw unstructured triangulated surface by the unit normal and vertices (ordered by the right-hand rule) of the triangles using a three-dimensional Cartesian coordinate system. Anyone having the STL can reproduce the physical thing.
+
+Having the STL of an object allows to share and replicate of the object. Unfortunately, modifying a STL file would be too complex. So, in order to allow collaboration, designers need tools to describe their designs and then to generate the STL file for mechanizing. This is analogous to source code and binary files in software development.
+
+Designing mechanical parts has been traditionally made using graphical CAD programs, following the WYSIWYG paradigm (what you see is what you get). Diverging from the main stream of 3D design OpenSCAD was born. Unlike most 3D CAD applications OpenSCAD does not follow the WYSIWYG but a derivative called WYGIWYM (what you get is what you mean). In a WYGIWYM editor, the user writes the contents in a structured way, marking the content according to its meaning, its significance in the document, instead of designing its appearance. This requires the structure of the document (contents semantics) to be known before editing it. The editor also needs a system for exporting the edited text to generate the final format of the document, following the indicated structure. The main advantage of this paradigm is the total separation of presentation and content: designers can concentrate their efforts on structuring and writing the document, rather than concerning themselves with the appearance of the document, which is left to the export system. Another advantage is that the same content can more easily be exported in different formats. OpenSCAD, which follows this paradigm, is something like a 3D-compiler that reads a script file describing the object. Then it renders the 3D model from this script file. Finally it gives the possibility of exporting it to different standard formats for 3D objects (STL, OFF, DXF).
+
+Designing 3D objects through code opens a new possibility that until now was only present in the software community. As it has been the case with software for many years, currently, 3D objects can be coded, shared on the internet, modified, improved and reused. OpenSCAD is (to our knowledge) the only coding environment+language for modelling mechanical things, nonetheless, the idea of designing 3D objects (in this case for visualization and video editing) through code is also present in PovRAY or OpenGL.
+
+This way of seeing robots opens a new paradigm for robotic research. Figure \ref{fig:printbot_flow} shows the flowchart of fabricating a PrintBot (Printable Robot).
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=1\textwidth]{./figures/printbot_flow.png}
+\caption{PrintBot Design and Fabrication Flowchart}
+\label{fig:printbot_flow}
+\end{center}
+\end{figure}
+
+
+\subsection{Impact of Coding 3D Objects on Education}
+\label{sec:education}
+The differences between both paradigms (WYSIWYG and WYGIWYM) do not only affect the way
+the designer has to work, but also the required skills, or, as it can be said from the education point of view, the skills a student will develop using it. Lizabeth Arum has made interesting comparisons among some free CAD programs\footnote{http://lizarum.com/makerbot/index.html}. The following table summarizes her analysis. The comparison is made in terms of the skills that are developed using/learning them.
+
+\begin{table}[tbh]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline 
+Paradigm & Std 1 & Std 2 & Std 3 & Std 4 & Std 5 & Std 6 & Std 7\tabularnewline
+\hline 
+\hline 
+WYSIWYG & \CheckmarkBold{} & \CheckmarkBold{} &  &  & \CheckmarkBold{} & \CheckmarkBold{} & \CheckmarkBold{}\tabularnewline
+\hline 
+WYGIWYM & \CheckmarkBold{} & \CheckmarkBold{} & \CheckmarkBold{} &  & \CheckmarkBold{} & \CheckmarkBold{} & \CheckmarkBold{}\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+
+\caption{Evaluation of CAD paradigms according to the NYS Learning Standards
+for Mathematics, Science, and Technology (http://www.p12.nysed.gov/nysatl/standards.html)}
+
+\begin{itemize}
+\item Standard 1: Students will use mathematical analysis, scientific inquiry, and engineering design, as appropriate, to pose questions, seek answers, and develop solutions.
+\item Standard 2: Students will access, generate, process, and transfer information using appropriate technologies. 
+\item Standard 3: Students will understand mathematics and become mathematically confident by communicating and reasoning mathematically, by applying mathematics in real-world settings, and by solving problems through the integrated study of number systems, geometry, algebra, data analysis,
+probability, and trigonometry.
+\item Standard 4: Students will understand and apply scientific concepts, principles, and theories pertaining to the physical setting and living environment and recognize the historical development of ideas in science. 
+\item Standard 5: Students will apply technological knowledge and skills to design, construct, use, and evaluate products and systems to satisfy human and environmental needs. 
+\item Standard 6: Students will understand the relationships and common themes that connect mathematics, science, and technology and apply the themes to these and other areas of learning.
+\item Standard 7: Students will apply the knowledge and thinking skills of mathematics, science, and technology to address real-life problems and make informed decisions.
+\end{itemize}
+\end{table}
+
+
+It could be discussed which designing paradigm is more appropriated for building 3D things, in fact, data gives few space to discussion: tools like Catia, 3DStduio, SolidEdge, which are based on the WYSIWYG paradigm, are by far more used in mechanical engineering. Nonetheless, we are not dealing with tools for final engineering design, but we are focusing on the open and shareable aspects of robotics and the benefits that it may bring to the research community. We can enumerate three advantages of tools like OpenSCAD or OOML over other more powerful commercial tools:
+\begin{itemize}
+\item The learning time is much shorter with WYGIWYM programs. Our experience over the last two years it that with a single lesson of two hours students can design relatively complex things. Figure \ref{fig:things} shows some things designed and printed by our students after one hour
+lesson.
+\end{itemize}
+\begin{figure}[tbh]
+\begin{centering}
+\subfloat[Rogue Squadron Symbol]{\includegraphics[height=3cm]{figures/rebel}
+
+
+
+}~\subfloat[University Logo]{\includegraphics[height=3cm]{figures/uni_logo}
+
+}
+\par\end{centering}
+
+\begin{centering}
+\subfloat[BatMan Symbol]{\includegraphics[height=3cm]{figures/batman_logo}
+
+}~\subfloat[Chalk Holder]{\includegraphics[height=3cm]{figures/chalk}
+
+}
+\par\end{centering}
+
+\begin{centering}
+\subfloat[Pentacle]{\includegraphics[height=3cm]{figures/pentacle}
+
+}~\subfloat[TriForce Kay Chain]{\includegraphics[height=3cm]{figures/triforce}
+
+}
+\par\end{centering}
+
+\caption{Things designed with OpenSCAD after one teaching hour. Source Code
+is on http://www.thingiverse.com}
+\label{fig:things}
+\end{figure}
+
+\begin{itemize}
+\item Designing through code forces the designer to understand the underlying geometry of the objects. The designer will understand the mathematical relations of geometry (intersection, union, difference, rotation, translation), and become mathematically confident by communicating
+and reasoning mathematically, by applying mathematics in real-world settings, and by solving problems through the integrated study of number systems, geometry, algebra, data analysis, and trigonometry.
+\item Designing through code allows to easily share the designs. On the object code there is already disclosed its geometry (which does not happen on a WYSIWYG design). Objects are easy to understand, modify, and re-share.
+\end{itemize}
+
+Against the opinion that these tools, nonetheless, do not allow to design more complex objects and mechanisms we just show some examples of things developed by our students as part of their research projets (Fig. \ref{fig:complex_things}).
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.75\textwidth]{./figures/things.png}
+\caption{Things designed with OpenSCAD and OOML. Source Code is on http://www.thingiverse.com}
+\label{fig:complex_things}
+\end{center}
+\end{figure}
+
+In the next section we will motivate our decision to move from OpenSCAD to a new coding tool for designing 3D objects. This is the OOML, and we believe, as it will be supported, that it is the natural evolution of OpenSCAD. The evolution consists of introducing the object oriented programming paradigm in the design of physical objects.
+
+\section{The Object Oriented Programming Paradigm in Mechanics}
+
+The OOP paradigm is based on the simulation of the behaviour of physical objects. Thus, it seems to be an effective method to design physical objects using OOP. We will see the main properties of OOP and how it applies to mechanics.
+
+\textit{Encapsulation and modularity}. Physical objects have many quantitative properties, some of these properties can be considered independent, while other dependent. For example, in a gear, the radius and the teeth size determine the number of teeth and their position. That means that defining a gear wheel, we only need to fix two parameters, radius and teeth size, for example, being the rest calculated according to these. Consequently, we are encapsulating some information that the designer does not need to set for defining the gear. Using the proper interface the \textit{consumer} designer can define the physical object. It is the task of the \textit{producer} designer of the thing to decide which interface the class must provide to the consumer of the object.
+
+
+\textit{Inheritance and Composition}. The Inheritance of classes is based on the IS-A, relation, in this sense it is easy to see this relation in physical objects, a gear wheel IS-A wheel, and so we could define two classes, one inheriting from the other. As for the composition is even more clear, a robot, for example is composed of parts.
+
+\textit{Polymorphism}. Polymorphism refers to the fact that each object provides the methods that apply to themselves even if the method is common to all objects. In the case of physical objects design this is straight forward. All objects are \textit{described} by an STL file. Nonetheless, each class is defined by its own STL. Polymorphism allows to make a solid class structure to define mechanical objects.
+
+\textit{Abstraction}. All wheels are conceptually the same, but each wheel can have different parameters. This illustrates that abstraction is an adequate methodology to define classes in physical objects.
+
+As its name suggests, object-oriented programming uses all these properties to imitate physical objects, and so, why not using OOP to design objects?
+
+\subsection{From OpenSCAD to the C++ OOML}
+
+Considering what has been said insofar, providing an open source tool that allows to design physical objects using the OOP paradigm, is expected to boost the design of robots, enhancing community collaboration and reusability. 
+
+According to the authors this is the major weakness of OpenSCAD: it is not object oriented. For this reason, we decided to explore the possibility of developing a library in C++ that, using object oriented programming, offered the same designing paradigm than OpenSCAD. The expected contribution of this library should be an easier collaboration and reutilisation of mechanical designs within a community of developers.
+ 
+\begin{figure}[tbh]
+\subfloat[Translation]{\begin{centering}
+\includegraphics[width=4cm]{figures/translation}
+\par\end{centering}}
+\subfloat[Rotation]{\begin{centering}
+\includegraphics[width=4cm]{figures/rotation}
+\par\end{centering}}
+\\
+\subfloat[Mirroring]{\begin{centering}
+\includegraphics[width=4cm]{figures/mirror}
+\par\end{centering}}
+\subfloat[Linear Extrusion]{\begin{centering}
+\includegraphics[width=4cm]{figures/extrusion}
+\par\end{centering}}
+\\
+\subfloat[Rotating Extrusion]{\begin{centering}\includegraphics[width=4cm]{figures/toroid_from_dxf}
+\par\end{centering}}
+\subfloat[Original Objects (top center). Union (top left); Difference (top right);
+Intersection (bottom) ]{\begin{centering}\includegraphics[width=4cm]{figures/intersection}
+\par\end{centering}}
+\caption{Geometric Operations}
+\label{fig:geo_op}
+\end{figure}
+
+The hard points of the idea were three:
+\begin{itemize}
+\item Physical objects are \emph{programmed objects.} 
+\item Geometric operations are the \emph{methods of the object.}
+\item The parameters of the physical objects are the \emph{attributes of
+the object.}
+\end{itemize}
+
+During the initial development of the OOML the idea of semantics arose: geometric primitives are different from mechanical parts.
+
+Finally, once semantics and object oriented things are designed, the concept of objects interface arises naturally, which standardizes the way in which primitives, parts are created and accessed making use of the C++ polymorphism, as all inherited objects include the same interface. The first preliminary version of OOML was released in July 2011. The second version of the OOML was released in February 2012. Together with the library a web page with all the required tutorials to start using it was created at \href{http://iearobotics.com/oomlwiki}{http://iearobotics.com/oomlwiki}.
+
+\subsection{Object Oriented}
+
+The OOML applies the model of Object Oriented Programming to Mechanical Designs. Parts, designed as objects follow all the Object Oriented Programming properties:
+\begin{itemize}
+\item Encapsulation: Parts hide to the designer the attributes and methods that are not required for their definition, restricting access to some of the object's components. Doing so the OOML facilitates the bundling of data with the methods (or other functions) operating on
+that data.
+\item Dynamic dispatch \textendash{} when a method is invoked on an part, the part itself determines what code gets executed by looking up the method at run time in a table associated with the object. 
+\item Object inheritance (or delegation), parts can inherit from others following the \textit{IS-A} relation. For example, a gears wheel \textit{IS-A} wheel, inheriting its configuration methods and attributes, for example: set\_radius(), set\_thickness(), set\_axis\_radius().
+\item Reusability: Parts can be made of the addition or composition of other parts.
+\end{itemize}
+
+\subsection{Semantics Oriented}
+
+While in OpenSCAD all objects have the same semantic meaning (they are just objects), in OOML objects are divided in three categories:
+\begin{itemize}
+\item Primitive Components: They are geometrical entities, without a mechanical meaning, like a Cylinder or a Sphere.
+\item Primitive Objects: They are geometrical entities, without a mechanical meaning made of the composition of the Primitive Components, like a Torus or a Rounded Box (Figure: \ref{fig:primitives}). 
+\item Parts: They have a mechanical meaning in a complex \emph{thing}, like a wheel or a chain.(Figure: \ref{fig:parts}).
+\end{itemize}
+
+Applying the Object Oriented methodology all these objects share the same programming interface, so existing libraries are easy to use.
+
+
+\begin{figure}[tbh]
+\subfloat[Primitives]{\begin{centering}
+\includegraphics[width=0.5\textwidth]{figures/primitives}
+\label{fig:primitives}
+\par\end{centering}}
+\subfloat[Parts]{\begin{centering}
+\includegraphics[width=0.5\textwidth]{figures/parts}
+\label{fig:parts}
+\par\end{centering}}
+\caption{OOML Objects}
+\label{fig:ooml}
+\end{figure}
+
+
+Once the physical object is defined, the OOML generates OpenSCAD code, that can be used to generate the STL files for mechanization. Up to now the OOML only generates OpenSCAD code, but the library is designed to support any code generation, or even to produce directly the STL. As our initial intention was to test the viability of the library we have not yet undertaken the implementation of an STL generation tool. Instead we have made use of OpenSCAD. This is again a proof of the power of open software: were OpenSCAD not open and available to use freely, OOML would have required a big amount of programming to see the light. But these lines of code would have been meaningless from a scientific point of view.
+
+Summing up, the features of OOML are described as follows:
+
+\begin{itemize}
+\item The OOML is Open Source, you can use it, modify it, share it.
+\item It generates OpenSCAD code. Using OpenSCAD designers may generate the STL of the parts.
+\item It allows designers to create mechanical parts using the C++ language and applying the Object Oriented Programming Paradigm.
+\item The OOML is semantics oriented. It applies a semantic categorization of things.
+\item It includes all the geometry operations required to manipulate objects in space.
+\end{itemize}
+
+\subsection{OOML Implementation}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=1\textwidth]{./figures/ooml_dia.png}
+\caption{Example of a OOML tree}
+\label{fig:ooml_tree}
+\end{center}
+\end{figure}
+
+OOML is a C++ library that describes geometrically 3D things. For this description it counts on a set of basilar geometric things (primitives) and geometrical operations. Using a description tree the 3D thing is modelled. The nodes of the tree can be geometrical primitives or geometrical operations applied to the children nodes. These geometrical operations are called decorators. They may have one or multiple child nodes.
+
+The OOML primitives are those from what all objects are built using composition and modified by the geometric operations. This means that the final nodes of a tree must always be these primitives, while all the inner nodes of the tree are modifiers. The geometric primitives are:
+\begin{itemize}
+\item \textbf{2D Shapes}. Used to build 3D things by extrusion
+\begin{itemize}
+\item Square. The sizes of the sides can be different, the class name Square has been kept to maintain the same language as OpenSCAD.
+\item Circle.
+\item Polygon.
+\end{itemize}
+\item \textbf{3D Primitives}
+\begin{itemize}
+\item Cube. The sizes can be different, the class name Cube has been kept to maintain the same language as OpenSCAD.
+\item Cylinder. It may have different radius at the bottom and the top.
+\item Sphere.
+\end{itemize}
+\end{itemize}
+
+These are shown in Figure \ref{fig:primitives}.
+
+The geometrical decorators (operations) are (Fig. \ref{fig:geo_op}):
+\begin{itemize}
+\item \textbf{Nodes with just one child node}
+\begin{itemize}
+\item \textbf{Translate}: Translates (moves) its child elements along the specified vector.
+\item \textbf{Rotate}: Rotates its child a degrees about the origin of the coordinate system or around an arbitrary axis.
+\item \textbf{Mirror}: Mirrors the child element on a plane through the origin. The argument to mirror() is the normal vector on that plane.
+\item \textbf{Scale}: Scales its child elements using the specified vector
+\item \textbf{Linear Extrude}: Linear Extrusion is a modeling operation that takes a 2D polygon as input and extends it in the third dimension. This way a 3D shape is created.
+\item \textbf{Rotate Extrude}: A rotational extrusion is a Linear Extrusion with a twist.
+\end{itemize}
+\item \textbf{Nodes with multiple child nodes}
+\begin{itemize}
+\item \textbf{Union}: Creates a union of all its child nodes. This is the sum of all children.
+\item \textbf{Difference}: Subtracts the 2nd (and all further) child nodes from the first one.
+\item \textbf{Intersection}: Creates the intersection of all child nodes. This keeps the overlapping portion
+\end{itemize}
+\end{itemize}
+
+Figure \ref{fig:ooml_tree} shows how the OOML tree is built for the following code:
+\begin{lstlisting}
+Component base = Cube(20,20,3); //Stage 1
+base.translate(0,0,-10); //Stage 2
+
+Component axis = Cube(5,5,20); //Stage 3
+Component drill = Cylinder(1,20);
+
+Component body = axis - drill; //Stage 4
+
+Component support = base + body; //Stage 5
+\end{lstlisting}
+
+or more compacted
+
+\begin{lstlisting}
+Component support = Cube(20,20,3).translate(0,0,-10) 
+					+ ( Cube(5,5,20) - Cylinder(1,20) );
+\end{lstlisting}
+
+The same thing modeled in the OpenSCAD script is as follows
+
+\begin{lstlisting}
+union(){
+	translate([0,0,-10])
+		cube([20,20,3], center=true);
+
+	difference(){
+		cube([5,5,20],center=true);
+		cylinder(r=1,h=21,$fn=20,center=true);
+	}
+}\end{lstlisting}
+
+
+\begin{figure}[h!]
+\begin{center}
+ \includegraphics[width=0.3\textwidth]{./figures/example_fig.png}
+\caption{Example of a OOML thing}
+\label{fig:ooml_thing}
+\end{center}
+\end{figure}
+
+
+This OOML code produces the thing shown in Figure \ref{fig:ooml_thing}
+
+A detailed description of the implementation alongside the class diagrams and code documentation can be found on the OOML webpage http://iearobotics.com/oomlwiki.
+
+
+\section{Impact}
+
+There has been a great impact of using code for designing physical objects since OpenSCAD was born. On Thingiverse there are 2876 designs made with OpenSCAD (data taken the 30th April 2012). Table \ref{tab:community} shows the impact on the online community of some of the designs developed by our students during the current academic year (data taken 30th April 2012):
+
+\begin{center}
+\begin{table*}[tbh]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline 
+ & \multicolumn{3}{c|}{Thingiverse} & \multicolumn{3}{c|}{YouTube} & \multirow{2}{*}{Tweets} & \multirow{2}{*}{Facebook}\tabularnewline
+\cline{1-7} 
+ & Votes & Comments & Variations & Visitors & Comments & Likes &  & \tabularnewline
+\hline 
+4-Track & 108 & 18 & 0 & 15068 & 11 & 42 & 14 & 26\tabularnewline
+\hline 
+Mini SkyBot 0.1 & 28 & 4 & 1 & 862 & 5 & 5 & 0 & 0\tabularnewline
+\hline 
+Mini SkyBot 1.0 & 94 & 14 & 3 & 1237 & 11 & 11 & 5 & 2\tabularnewline
+\hline 
+Uni-Track & 98 & 22 & 0 & 3342 & 2 & 14 & 3 & 9\tabularnewline
+\hline 
+Orugator 1.0 & 11 & 20 & 1 & 548 & 2 & 2 & 2 & 4\tabularnewline
+\hline 
+Orugator 1.1 & 12 & 20 & 1 & 642 & 2 & 6 & 1 & 5\tabularnewline
+\hline 
+Animatronic Tail & 54 & 9 & 0 & 18311 & 1 & 14 & 5 & 5\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+
+\caption{Community Impact of Code Designed Things}
+\label{tab:community}
+\end{table*}
+
+\par\end{center}
+
+In Figures \ref{fig:robots_indoor} \ref{fig:robots_outdoor} the mobile robots developed using either OpenSCAD or OOML are shown, they are the proof of the viability of using these tools and low cost 3D printers to design mobile platforms. Figure \ref{fig:fleet} shows how they can be replicated in order to build a fleet.  Figure \ref{fig:robots_other} shows other robotic platforms, developed by our research group during the last year.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.75\textwidth]{./figures/indoor.png}
+\caption{Indoor robots designed with code. Source Code is on http://www.thingiverse.com}
+\label{fig:robots_indoor}
+\end{center}
+\end{figure}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.75\textwidth]{./figures/all_terrain.png}
+\caption{All terrain robots designed with code. Source Code is on http://www.thingiverse.com}
+\label{fig:robots_outdoor}
+\end{center}
+\end{figure}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.75\textwidth]{./figures/fleet.png}
+\caption{Fleets of robots printed with a 3D printer}
+\label{fig:fleet}
+\end{center}
+\end{figure}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.75\textwidth]{./figures/other.png}
+\caption{Tricopter, boat, hand, manipulator, and modular snake robots, designed with code. Source Code is on http://www.thingiverse.com}
+\label{fig:robots_other}
+\end{center}
+\end{figure}
+
+Figure \ref{fig:skybot} is a proof of the impact on the community of open source designed things. The SkyBot robot, mechanized in aluminium and plastic with traditional methods, has been available online for more than 5 years (electronics and mechanical designs). There have been a big number of courses on Universities and High Schools. However, this robot has not evolved mechanically in all this time. In 2011, the Mini-SkyBot, designed in OpenSCAD, was first printed and released on Thingiverse \cite{juan:skybot} \footnote{http://www.thingiverse.com/thing:4954} \cite{Gonzalez-Gomez11-miniskybot}. In less than a year a great number of robots derived from this initial design, all over the world \cite{Valero:Plastic}. The first full robot developed in OOML has been the ProtoBot\footnote{http://www.thingiverse.com/thing:18264} (February 2012). Since then people around the world have replicated it and modified it, designing different kind of wheels and supports for sensors.
+
+\begin{figure*}
+\begin{centering}
+\includegraphics[width=500pt]{./figures/skybot}
+\end{centering}
+\caption{Evolution and Diversification of the SkyBot Robot}
+\label{fig:skybot}
+\end{figure*}
+
+\subsection{Impact on Education}
+
+For education OOML allows students to easily develop and share their own robotic platforms. Among the commercial educational platforms we can find a great variety of opportunities. These products are quite extended in the educational environment, they are affordable, and easy to use. They usually come with associated software, which allows users to interface with the robot, having access to sensors and actuators, program them, and so forth.
+
+The major disadvantage of these platforms is that they are close. The users can hardly adapt them to their necessities, and instead, they must adapt to them. The reconfiguration of the platform may be a great advantage in order to be able to deploy all the initiative of the researchers, professors or students. The Lego MindStorm inherits the "build-it-yourself" of the Lego traditional toys, but users are constrained to use the sensors provided by the manufacturer, as well as the development software.
+
+Ad-hoc mini-robots have been built by research groups or university spin-offs mainly for educational purposes. These solutions overcome the limitations of the commercial robots, providing cheaper and more adapted solutions. 
+
+This had been also our way of teaching robotics during many years, with our Skybot\footnote{http://goo.gl/MdRJs} platform. In our courses, the students build the Skybot from scratch and then program it. Sometimes they are so motivated that they propose wonderful modifications to the robot design. Even though some modifications are known beforehand
+that will not work well, we would like the student to discover it by himself. But in any case, it is not possible to implement these modifications during the course due to the time it takes to the manufacturer to build the parts. At the end we had to keep the platform, or in the best case, change it for the next course with new students.
+
+To summarize, the classical way of teaching robotics must focus, by necessity, on the programming of the robotic agent given a particular platform. Even if only this can be quite challenging and inspiring, with our current proposal of open source printable robots, the teaching programme must not be focused any more \textit{only} on the robotic agent, but it may also include its mechanical design. Beginning with a basic platform, like the Mini-Skybot, students can be guided through
+the design and programming process. In this way, they may discover the tight relation between hardware and software, and how each of them can and must, adapt to the other requirements in order to achieve a precise task. They may learn that a particular mechanical design suits better a precise task, test different alternatives, and so forth.
+
+And something that is hardly considered in robotic programmes, students may learn that a change in the mechanical design could solve a problem better, faster, and more robustly than a software solution.
+
+\section{Conclusions}
+In this paper we have presented the OOML, a tool for designing open source small robots or robot parts. This tool is expected to allow the collaboration of researchers around the world to create new robotic platforms, facilitating to exchange their experiences and to share their robots. Thanks to this, algorithms can be tested on others platforms, and consequently, objective benchmarking can be used. 3D printers allow for a fast and low cost building of designed things. Examples of OOML code, docuentation, and tutorials can be found in http://iearobotics.com/oomlwiki .
+
+As it has been shown in Figures \ref{fig:complex_things}, \ref{fig:robots_indoor} \ref{fig:robots_outdoor} and \ref{fig:robots_other} designing and printing robots is feasible. These robots are perfectly suitable for research as test-beds. Fleets of robots are easy and cheap to print, opening a new possibility in robotic swarm research, that up to now has been mostly done on simulation. Thanks to the Open Source and Object Oriented nature of the OOML the platforms can be modified, improved, combined, etc. opening a vast spectrum of possibilities to researchers. 
+
+The OOML is quite a recent library, and much work is to be done. Results after the first year let us think that it may have a great impact on the open research community. The current work to do is to increase the number of primitives and parts in the library. It will be the community to enrich the library, and thus, a dissemination work is necessary in order to have an impact in the research community. 
+
+%\bibliographystyle{spbasic}      % basic style, author-year citations
+\bibliographystyle{plain}
+\bibliography{bibtex}   % name your BibTeX data base
+
+\end{document}
+% end of file template.tex
+

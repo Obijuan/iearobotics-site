@@ -1,0 +1,298 @@
+\documentclass[journal]{IEEEtran}
+
+% *** MISC UTILITY PACKAGES ***
+%
+\usepackage{ifpdf}
+
+% *** CITATION PACKAGES ***
+%
+\usepackage{cite}
+
+% *** GRAPHICS RELATED PACKAGES ***
+%
+\ifCLASSINFOpdf
+   \usepackage[pdftex]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../pdf/}{../jpeg/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+   \DeclareGraphicsExtensions{.pdf,.jpeg,.jpg,.png}
+   \graphicspath{{figures/PNG/}
+    			  	  {figures/PDF/}
+    			  	  {figures/}}
+\else
+  % or other class option (dvipsone, dvipdf, if not using dvips). graphicx
+  % will default to the driver specified in the system graphics.cfg if no
+  % driver is specified.
+   \usepackage[dvips]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../eps/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+   \DeclareGraphicsExtensions{.eps}
+   \graphicspath{{figures/EPS/}
+    			  	  {figures/}}
+\fi
+
+\usepackage{epsfig}
+% *** SPECIALIZED LIST PACKAGES ***
+%
+\usepackage{algorithmic}
+\usepackage{mdwmath}
+\usepackage{mdwtab}
+
+% *** SUBFIGURE PACKAGES ***
+\usepackage[tight,footnotesize]{subfigure}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{url}
+
+% correct bad hyphenation here
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+
+\begin{document}
+%
+% paper title
+% can use linebreaks \\ within to get better formatting as desired
+\title{Concerning PrintBOTS}
+%
+%
+% author names and IEEE memberships
+% note positions of commas and nonbreaking spaces ( ~ ) LaTeX will not break
+% a structure at a ~ so this keeps an author's name from being broken across
+% two lines.
+% use \thanks{} to gain access to the first footnote area
+% a separate \thanks must be used for each paragraph as LaTeX2e's \thanks
+% was not built to handle multiple paragraphs
+%
+
+\author{Alberto Valero-G\'omez,
+        Juan Gonz\'alez-G\'omez,
+        Miguel \'Angel-Frutos,
+        Nieves Cubo}% <-this % stops a space
+\thanks{Alberto Valero-G\'omez is with Centro Autom\'atica y Robótica CSIC-UPM, alberto.valero.gomez@gmail.com}% <-this % stops a space
+
+
+% The paper headers
+\markboth{Journal of \LaTeX\ Class Files,~Vol.~6, No.~1, January~2007}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Demo of IEEEtran.cls for Journals}
+
+
+% make the title area
+\maketitle
+
+
+\begin{abstract}
+%\boldmath
+The abstract goes here.
+\end{abstract}
+
+% Note that keywords are not normally used for peerreview papers.
+\begin{IEEEkeywords}
+Printable Robotics, Robotics, Research, Education
+\end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
+
+
+\section{Introduction}
+With the definitively arrival of low cost open source 3D printers, \textbf{desktop manufacturing} is gaining space among the research and educational community. Fast and efficient prototyping is now as easy as designing (or downloading) a part and printing it. Within hours a mechanical component of a machine can be replaced, cloned or improved. The robotic community has not remained out of this trend. Printable Robotics is a new field of research, in which first steps are being taken, opening a wide spectrum of possibilities not only for research but also in education. Up to now most robotic research should focus by necessity on the control and perception algorithms that would run on a given platform. Mechanical developments of robots were left to the mechanical engineers, and the synergy between roboticists and robot designers was often non-existent. With printable robotics this gap can be easily filled thanks to the rapid and low cost manufacturing of new prototypes. The rapid development models of the software communities, can now be applied to the design of robots, allowing the evolution of the robotic platforms. This permits engineers to address the requirements of a particular application  from the mechanical and software points of view during the development process, choosing the best solution or a combination of them. Standard platforms can easily evolve, providing mechanical solutions there were only software approaches could be practised before.
+
+As it has happened with the software communities, digital models of mechanical parts can be delivered following the \textbf{open source license} and printed by anyone having a 3D printer. In \cite{Whyte_Pryor_2011} the authors investigate the perceived benefits to researchers, research institutions, and funding bodies of utilising open scientific methods. The authors conclude that many of the benefits envisaged for open methods relate to how far they enable not only access but active participation in a research community by newcomers and outsiders, and maintain low barriers to this participation. Greater visibility for research producers, lower barriers to collaboration, and more reusable datasets are strong motivations.
+
+Up to now, open science has been extensively applied to software development. The most accessible example is the operative system GNU/Linux. The impact of systems like Ubuntu show the viability of such projects, not only for small and specialized communities but also for the general public. The scientific community has been benefited by an important increase of productivity because of this effect \cite{Lakhani2003923}. Open source developments have had a deep impact on the robotic community. An example is ROS \cite{ROS}, which is becoming a standard framework in robotic research as it happened with Player in the last decade \cite{Player}. The same is lately happening with the open hardware, after Arduino similar projects have arisen like the ARM based mBed prototyping board\footnote{http://mbed.org/} or the brand new Raspberry Pi\footnote{http://www.raspberrypi.org/} which is strongly supported by the open source community. For the physical/mechanical design of robots, insofar there have been few sharing communities. Personal 3D printers are changing this panorama. 
+
+AS third aspect of this introduction we would like to highlight the inherent \textbf{community model} of open science. Distributed communities of designers share their advances using online repositories of code, documentation and multimedia content. Examples of this are the success of wikis for decentralized documenting; repositories of code like SourceForge\footnote{http://sf.net} or gitHub\footnote{http://www.github.com} are more and more hosting the major software projects; lots of results are shared among researchers through webs like YouTube or Vimeo; personal blogs or social networks like Twiter or Google+ are increasingly becoming the front page in which preliminary research results are sketched and shared before being officially published. In fact, much of the open source philosophy is based on the principle of allowing participation to as many people as possible \cite{Raymond:1999:CB:580808}. Initially the developers are attracted by the technical details, but according to \cite{robles2011:trends_educon}, "participating in an open-source community is a continuous learning process, where not only technology is to be considered but other factors, such as group work and communication". Very likely, the future engineers will have to integrate themselves in one or several of these communities. Therefore, it is important to provide tools for distributed collaboration, sharing, and reutilisation.
+
+This article would like to analyse the impact and requirements of these 3 aspects with relation to printable robots:
+\begin{itemize}
+\item Desktop Manufacturing,
+\item Open Source, and
+\item Community Model
+\end{itemize} 
+
+These three aspects should shape the new raising field of robotics.
+
+We will begin presenting the state-of-the-art in desktop manufacturing and specifically on printable robotics. Afterwards we will show the required tools to enhance the creation of communities of developers working together to design, share, and reuse printable robots. The authors of this work have been working during the last three years with open source 3D printers, designing and using printable robots (printBots) for education and research in two Spanish universities, creating a community of students and researchers, known as \textit{Plastic Valley}. Several results of this works have been already published on international conferences of both research and education (** refs **). In the current pages their experience through these years is collected, showing the requirements for an (open source) community developers of printBots to succeed. The articles closes showing the results of these three years of research, as a proof of the viability of printBots for research and education as well as the creation of communities of developers.
+
+
+\section{3D Printing Projects World Wide}
+
+Here there should go information of the ongoing projects related with 3D printing, for example MIT, or NASA, or printing with sugar, etc. All that stuff we have been seeing on G+.
+
+The origin of open source printers was the reprap project\footnote{http://reprap.org/wiki/Main\_Page} \cite{Jones2011} started by Adrian Bowyer in 2004. The aim of this project was to develop an open-source self-replicating machine. In May 2007 the first prototype, called Darwin was finished and some days later, in May 29th the first replication was achieved. Since then, the reprap community (original reprap machines and derived designs) has been growing exponentially\cite{erik:print3d}. The second reprap generation, called Prusa Mendel, was finished in September 2009. The Prusa Air was developed in Spain in 2011. The current estimated population is around 20000 machines (considering only open source printers). In Fig. \ref{fig:RepRap} several models of RepRap printers are shown.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.95\columnwidth]{./figures/reprap.png}
+\caption{Pictures of some RepRap 3D Printers developed by the community. From left to the right: Darwin, Prusa Mendel, Prusa Air, and Aluminium.}
+\label{fig:RepRap}
+\end{center}
+\end{figure}
+
+
+Initially, Darwin and Mendel were not designed for the general public but for people with some technical background. As the reprap project was open-source, small companies were created to start selling these 3D printers, as well as derived designs addressing the general end-user. The first company was Makerbot Industries\footnote{http://www.makerbot.com/}, who shipped a first batch of their Cupcake CNC in April 2009. By the end of 2009 they had shipped nearly 500 complete kits. After operating for a year they had sold about 1000 kits. Afterwards came the Thing-O-Matic printer, announced in September 2010, easy to build and use, and for 950\$. Their current model has been called The Replicator, it comes already assembled and it is the first personal open printer with dual extruder, allowing to use support material or print in two colors. Its price is around 1900\$. Other companies have been born inspired by the RepRap and following the commercial impulse of the MakerBot. These companies sell the PrintrBot (which cost is just 450\$), the UltiMaker (around 1000\$) or the MakerGear (around 1300\$). Figure \ref{fig:3Dprinters} shows four of the most important commercial open source 3D-printers. Just to compare, the cheaper \textit{closed source} desktop 3D printer currently in the market has been developed by Hewlett Packard. Its current price in Europe is about 20,000 Euro. Tests comparing several RepRap printers and the HP 3D printer have shown no meaningful quality differences. 
+
+
+\section{Concerning PrintBots}
+In order to create communities of engineers sharing their robots models and collaborating on the internet, the robots should have the following characteristics:
+\begin{itemize}
+\item Robots must be replicable, as collaborators will need to test existing contributions before making any modifications.
+\item For the same reason, they must be cheap to build and the fabrication should take short times.
+\item The robot models need to be shared over the internet on some digital format allowing others to print them.
+\item This digital format needs to be easily modifiable by others, in order to apply improvements or derivations.
+\end{itemize}
+
+We will address these aspects in the following paragraphs.
+
+\subsection{Low Cost, Fast Manufacturing, and Replicability}
+
+The outstanding points of printable robotics are their low cost, the possibility of developing rapidly new models, the ease of fabrication, and the ability to replicate existing models. All these characteristics are the result of the apparition of open source 3D printers.
+
+
+While open source software development has been studied extensively, relatively little is known about the viability of the same development model for a physical object design. 3D printers are offering new possibilities of sharing physical objects. They allow for a decentralized
+community to independently produce physical parts based on digital designs that are shared via the Internet. Bruijn shows that a considerable improvement on physical things is proposed by people sharing parts and having access to 3D printers \cite{erik:print3d}. With a 3D printer, these modifications are relatively easy for others to replicate. As it has been the case with software
+for many years, currently, there are also on-line repositories of parts, where people can download and upload their designs\footnote{http://www.thingiverse.com}.
+
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.95\columnwidth]{./figures/commercial_open_printers.png}
+\caption{Pictures of some open source commercial 3D printers. From left to the right: PrintrBot, MakerBot, UltiMaker, and MakerGear.}
+\label{fig:3Dprinters}
+\end{center}
+\end{figure}
+
+Figure \ref{fig:printbot_flow} shows the flow of fabricating the MiniSkyBot PrintBOT, from the model to the robot. The model can be developed with any 3D designing software. In the following section we would analyse the requirements this software must have to boost community collaboration and designs reusability. The model, in stl format, is sliced, generating a path for the toolhead of the printer to follow. There are several open source slicing programs, the most used are skeinforge and slic3r. Finally the gcode is sent to the printer, which "makes" the parts of the robot. In the attached video, the process of building the MiniSkyBot is shown. Figures \ref{fig:orugator_flow} and \ref{fig:quadruped_flow} show the models and the final results of a caterpillar vehicle and a quadruped.
+
+\begin{figure*}[hbtp]
+\includegraphics[width=0.95\textwidth]{figures/printbot_flow.png}
+\caption{PrintBot flow: From the model to the robot}
+\label{fig:printbot_flow}
+\end{figure*}
+
+\begin{figure}[hbtp]
+\includegraphics[width=0.95\columnwidth]{figures/orugator.jpg}
+\caption{Orugator Model and printBot by Olalla Bravo and Daniel Gomez}
+\label{fig:orugator_flow}
+\end{figure}
+
+\begin{figure}[hbtp]
+\includegraphics[width=0.95\columnwidth]{figures/composicion_cuatropatas.jpg}
+\caption{AT-AS Model and printBot by Anita de Prado}
+\label{fig:quadruped_flow}
+\end{figure}
+
+
+\subsection{Shareability and Evolution}
+
+Up to this point, we have tried to show the advantages of using 3D printers for the desktop manufacturing of robots. Now we would like to focus on the required tools to make that these robots can be managed by the community following the open source model, enhancing research on robotics by sharing the sources of designs. This model has already succeed in the software and electronics communities. Recently, thanks to the possibility of replicating 3D objects, this movement has been initiated also in the mechanical design research.
+
+The first requirement to share a thing is the possibility to digitalize the information describing it. There are many formats describing 3D things, currently, the most used is the STL format. The STL (Standard Tessellation Language) is a file format native to the stereolithography CAD software created by 3D Systems. It is widely used for rapid prototyping and computer-aided manufacturing. An STL file describes a raw unstructured triangulated surface by the unit normal and vertices (ordered by the right-hand rule) of the triangles using a three-dimensional Cartesian coordinate system. Anyone having the STL can reproduce the physical thing.
+
+Having the STL of an object allows to share and replicate the object. Unfortunately, modifying a STL file would be too complex. So, in order to allow collaboration, designers need tools to describe their designs and then to generate the STL file for mechanizing. This is analogous to source code and binary files in software development.
+
+Designing mechanical parts has been traditionally made using graphical CAD programs, following the WYSIWYG paradigm (what you see is what you get). Diverging from the main stream of 3D design OpenSCAD was born. Unlike most 3D CAD applications OpenSCAD does not follow the WYSIWYG but a derivative called WYGIWYM (what you get is what you mean). In a WYGIWYM editor, the user writes the contents in a structured way, marking the content according to its meaning, its significance in the document, instead of designing its appearance. This requires the structure of the document (contents semantics) to be known before editing it. The editor also needs a system for exporting the edited text to generate the final format of the document, following the indicated structure. The main advantage of this paradigm is the total separation of presentation and content: designers can concentrate their efforts on structuring and writing the document, rather than concerning themselves with the appearance of the document, which is left to the export system. Another advantage is that the same content can more easily be exported in different formats. OpenSCAD, which follows this paradigm, is something like a 3D-compiler that reads a script file describing the object. Then it renders the 3D model from this script file. Finally it gives the possibility of exporting it to different standard formats for 3D objects (STL, OFF, DXF).
+
+Designing 3D objects through code opens a new possibility that until now was only present in the software community. As it has been the case with software for many years, currently, 3D objects can be coded, shared on the internet, modified, improved and reused. OpenSCAD is (to our knowledge) the only coding environment+language for modelling mechanical things, nonetheless, the idea of designing 3D objects (in this case for visualization and video editing) through code is also present in PovRAY or OpenGL.
+
+An evolution in the concept of designings through code has been the C++ Object Oriented Mechanics Library (OOML) (*** Ref ***). The OOML applies the model of Object Oriented Programming to Mechanical Designs. Parts, designed as objects follow all the Object Oriented Programming properties:
+\begin{itemize}
+\item Encapsulation: Parts hide to the designer the attributes and methods that are not required for their definition, restricting access to some of the object's components. Doing so the OOML facilitates the bundling of data with the methods (or other functions) operating on
+that data.
+\item Dynamic dispatch \textendash{} when a method is invoked on an part, the part itself determines what code gets executed by looking up the method at run time in a table associated with the object. 
+\item Object inheritance (or delegation), parts can inherit from others following the \textit{IS-A} relation. For example, a gears wheel \textit{IS-A} wheel, inheriting its configuration methods and attributes, for example: set\_radius(), set\_thickness(), set\_axis\_radius().
+\item Reusability: Parts can be made of the addition or composition of other parts.
+\end{itemize}
+
+Furthermore, while in OpenSCAD all objects have the same semantic meaning (they are just objects), in OOML objects are divided in three categories, enhancing the semantic understanding of things:
+\begin{itemize}
+\item Primitive Components, geometrical entities, without a mechanical meaning, like a Cylinder or a Sphere.
+\item Primitive Objects, entities, without a mechanical meaning made of the composition of the Primitive Components, like a Torus or a Rounded Box. 
+\item Parts: things with a mechanical meaning, like a wheel or a chain.
+\end{itemize}
+
+Thanks to these two tools mechanical things can be currently shared over the internet as it was done with software code, benefiting from all the advantages of coding tools, versioning, documentation, reusability, etc. OOML is quite a recent development with few impact on the community insofar, OpenSCAD, even if also young has had a great impact. Fig. xxx shows an example of the improvements made to the extrusion mechanisms of reprap printers. The original extruder was made using OpenSCAD, since then many other designers have modified it, improving it or adjusting it to different models of printers. This open and fast evolution of a mechanical part, in the hands of the community, was unknown prior to the existence of OpenSCAD.
+
+\section{Tests an Results}
+In this section we are presenting how the ideas developed in the previous sections have been implemented in a novel experience arisen at Universidad Carlos III of Madrid (Spain)\footnote{http://uc3m.es} in year 2011. This community has already exceed the University boundaries, impacting on other Spanish Universities and also outside the University milieu.
+
+The three points we have presented are based on 1) the possibility of desktop manufacturing, making use of low cost open source 3D printers; 2) Using 3D printers there has been an flourishing of robot prototyping, 3) As they are digital design, they can be easily cloned; and 4) thanks to the designs, based on code these robots can been evolved by the community.
+
+\subsection{Desktop Manufacturing}
+
+\begin{figure*}[hbtp]
+\includegraphics[width=0.95\textwidth]{figures/clone-wars-genealogy.jpg}
+\caption{Genealoy of Printers in the "Clone Wars" Project}
+\label{fig:clonewars}
+\end{figure*}
+
+
+\subsection{Robot Prototyping}
+
+
+\begin{figure*}[hbtp]
+\begin{center}
+\includegraphics[width=0.75\textwidth]{figures/4track_1_2.png}
+\caption{F-Track Robots version 1 and 2 developed by Jon Goitia and Daniel Gonzalez}
+\label{fig:ftrack}
+\end{center}
+\end{figure*}
+
+\begin{figure}[hbtp]
+\includegraphics[width=0.95\columnwidth]{figures/alpha.jpg}
+\caption{Alpha Robot by Eduardo Martín and Jorge Rodríguez}
+\label{fig:alpha}
+\end{figure}
+
+\begin{figure}[hbtp]
+\includegraphics[width=0.95\columnwidth]{figures/kombot.jpg}
+\caption{KOMbot by Sergio Vilches, Ruy Garcia, and Alberto Maldonado}
+\label{fig:kombot}
+\end{figure}
+
+\begin{figure}[hbtp]
+\includegraphics[width=0.95\columnwidth]{figures/mars.JPG}
+\caption{Rover by Mario Almagro}
+\label{fig:rover}
+\end{figure}
+
+
+\subsection{replicability}
+
+\begin{figure}[hbtp]
+\caption{Fleets of cloned robots}
+\includegraphics[width=0.95\columnwidth]{figures/fleet.png}
+\label{fig:fleet}
+\end{figure}
+
+
+\subsection{Evolution}
+\begin{figure}[hbtp]
+\includegraphics[width=0.95\columnwidth]{figures/skybot_gen.jpg}
+\caption{Example of Evolution - SkyBot}
+\label{fig:skybot_evolution}
+\end{figure}
+
+\begin{figure}[hbtp]
+\includegraphics[width=0.95\columnwidth]{figures/caterpillar_fam2.jpg}
+\caption{Example of Evolution - Orugator}
+\label{fig:orugator_evolution}
+\end{figure}
+ 
+\subsection{Replicability}
+
+\section{Conclusions and Further Work}
+
+% use section* for acknowledgement
+%\section*{Acknowledgment}
+
+
+%The authors would like to thank...
+
+\bibliographystyle{IEEEtran}
+% argument is your BibTeX string definitions and bibliography database(s)
+\bibliography{bibtex}
+\end{document}
+
+

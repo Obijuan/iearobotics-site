@@ -1,0 +1,224 @@
+\section{Introduction}
+\label{sec:Introduction}
+Currently, robotics is present in an increasing number of technical curricula, 
+from mid and high schools to engineering schools. 
+Robotics is fun and covers a considerable number of the required knowledge developed in technical studies: mechanics, electronics and programming.
+Besides its educational aspects, robotics is becoming more relevant in industry and, consequently, more firms are recruiting candidates with experience in robot programming.
+For this reason, most technical universities are teaching robotics in their masters and degrees programmes\cite{Verner:1999,Rawat:2004}.
+
+The common approach when teaching robotics is focusing on one of the following aspects:
+\begin{itemize}
+\item Mechanical design.
+\item Electronic design.
+\item Robot programming.
+\end{itemize}
+
+\Asays{Something should be said here about Mechanics and Electronics}
+
+\subsection{Mechanical Design}
+\label{sec:Introduction:MechanicalDesign}
+
+\subsection{Electronic Design}
+\label{sec:Introduction:ElectronicDesign}
+
+\subsection{Robot Programming}
+\label{sec:Introduction:RobotProgramming}
+
+Introductory courses to autonomous mobile robot programming include theoretical contents regarding robot kinematics, motion control, planning, localization and mapping. 
+These concepts are usually taught using, mostly, simulators.
+Simulators allow to create different robot configurations and scenarios with low effort (and low budget!). 
+These simulated platforms and their environments can be also shared with other people, multiplying the number of \textit{out-of-shell} platforms \cite{Carpin:Usarsim,Player:Stage}.
+Furthermore, the cost is zero, you may have as many robots as you want and they will never break. 
+We could summarize the advantages of simulators in five points:
+\begin{itemize}
+\item They are more affordable than  real robots (many of them are free and open source).
+\item Simulated robots can be adjusted to you necessities, adding sensors and actuators.
+\item It is easy to run simulations in different scenarios and simulate different environment conditions such as indoor or outdoor scenarios, etc. 
+		Even more, it is easy to develop new scenarios.
+\item Users can share their robots and scenarios.
+%\item Each user can have its own simulated robot (or team of robots) to test his algorithms. 
+%\VSays{Perhaps this last one is too obvious to include it. That's why I've commented it. Feel free to uncoment it if you whant.}
+\end{itemize}
+
+Nevertheless, simulation has a major drawback: simulated robots do not perform in the same way that real robots. %, even if they might be quite similar. 
+Algorithms that show good performance on simulation may not achieve the same results on a real platform. 
+In addition, when considering education, students usually find their experience more enjoyable if they test their algorithms and programs in real robots rather than simulated ones.
+
+This calls for a fast, easy, and cheap way to introduce real robotic platforms in the classroom, 
+in order to they can be used as a complement to simulators, or even substitute them. 
+\Vsays{Creo que la intro esta muy bien hasta este parrafo. Pero tengo la impression que aqui empezamos a divagar demasiado. 
+Quiza sea la manera de enfocar el parrafo.
+Hay que recordar que el foco es una aproximacion holistica a la ensenyanza de robotica. 
+Acordaros, ensenyanza horizontal en lugar de vertical (nosotros la dibujamos al reves, pero lo importante es el concepto)}
+Would not be optimal that each student could have his own platform where the algorithms could be tested?.
+How could we have access to a real robot as easily as we have access to a simulated one?
+Moreover, would it not be \TODO{great} that robots could be shared in the same way that code is shared (like in simulation)? 
+If this could be possible researchers, professors and students could share their platforms through the Internet, exchange ideas with other research or student groups, compare prototypes, test their algorithms on different configurations, evolve other's prototypes, etc.
+\Vsays{Creo que el problema es porque estamos mezclando varios coneptos (i) PBL in an integrated (holistic) learning approach to robotics, (ii) using real robots vs. simulation, (iii) sharing their prototypes.}
+
+This paper presents a pedagogical and research experience 
+in which teaching robotics does not cover only one of the three former topics (i.e mechanics, electronics and programming) 
+but the three of them in an holistic and integrated way. 
+We present our experience in such an experimental course, 
+where near 40 students were taught on how to design robotic mechanical components, 
+mechanize them using personal 3D printers; 
+design and build the robot's electronics; 
+program microprocessors; acquire and process data from its sensors; 
+and control its motors. 
+Finally, they were taught the basics of robot kinematics, motion control, path planning, localization and mapping. 
+The course focused on giving the students the minimum skills to let them to construct their own solutions to the problems we presented to them.
+Concretely, we asked the students to, using all the acquired knowledge and skills, to construct a robot from scratch. 
+\Vsays{The cost of each robot, including all the electronics, sensors and motors, is less than 100 Euros, an affordable amount for both the students and the Educational Institution. --No se si vale la pena poner esto tan pronto--}
+
+\section{Motive and Problem Statement}
+
+\Vsays{En mi opinion, la motivacion y la presentacion del problema deberia estar en el propio apartado de la introduccion. 
+Lo que hay a continuacion esta muy bien, pero yo quiza lo pondria en la parte de related work ¿que os parece?}
+Among the commercial educational platforms we can find a great variety of choices, 
+starting with the Lego Robot, and going through the Meccano Robot, the RoboRobot robotic kit\footnote{http://roborobo.koreasme.com/educational-robot-kit.html}, 
+or the OWI Robot Arm Edge\footnote{http://www.owiroboticarmedge.com/}. 
+These products are quite extended in the educational environment, they are affordable, and easy to use. 
+They also usually come with associated software, which allows users to interface with the robot, having access to sensors and actuators, program them, and so forth. 
+%These platforms have been present for some years now in the educational environment.
+
+In \cite{lund:robocup98} the authors demonstrated the idea of a children's league for RoboCup, using robots built and programmed with the LEGO MindStorms kit to play soccer. 
+Since then, RoboCupJunior has evolved into an international event 
+where teams of young students build robots to compete in one of its three challenges: soccer, rescue and dance \cite{lund:robocup2000,Skar:robocup2002}. 
+Goldmand et al.\cite{Goldman:2004} presented an educational robotics curriculum to enhance teaching of standard physics and math topics to middle and early high school students.
+This project was also focused on the Lego MindStorm.
+
+But, the major disadvantage of these platforms is that they are closed and, 
+therefore, it is difficult to modify them according to the users' necessities.  
+%I. e., users can hardly adapt them to their necessities, and instead. %, they must adapt to them. 
+We believe that letting the user to adapt the platform to her own necessities might be a great advantage 
+because it brings great flexibility to and fosters teachers', researchers' and students' creativity.
+
+The Lego MindStorm inherits the "build-it-yourself" of the Lego traditional toys, 
+but users are constrained to use the sensors provided by the manufacturer, as well as the development software. 
+An effort could be done to work around this limitation, but this goes beyond the original design of the platform, which is not made to be "tuned". 
+A work trying to meet the "open source" and the "non-free" directions is done by O'Hara et al\cite{O'Hara:2003}.
+
+Ad-hoc mini-robots have been built by research groups or university spin-offs mainly for educational purposes. 
+These solutions overcome the limitations of the commercial robots, providing cheaper and more adapted solutions. 
+Efforts have been done with the intention of developing effective and low-cost robots for education and home use, 
+designed and built to fit the particular requirements of a teaching programme.
+Examples are those of IntelliBrain-Bot\footnote{http://www.ridgesoft.com/intellibrainbot/intellibrainbot.htm}, 
+Martin F. Schlogl's robots\footnote{http://www.mfs-online.at/robotics.htm}, 
+the TankBot\footnote{http://profmason.com/?p=320}, 
+the Trikebot \cite{Hsiut:trikebot} and many others. 
+
+This approach has been also our way of teaching robotics during many years, with our Skybot%
+\footnote{http://www.iearobotics.com/wiki/index.php?title=Skybot} platform (shown in figure \ref{fig:Miniskybot-skybot}). 
+In our courses, the students build the Skybot from scratch and then programmed it. 
+Sometimes, some students were deeply engaged by both the course and the robot and they proposed modifications to the robot's design. 
+%Even though some modifications are known beforehand that will not work well, we would like the student to discover it by himself. 
+Most times, these modifications seemed to us that they were very creative, and we tried to incorporate them. in the next course. 
+Eventually, we arrived to the conclusion that letting the students to incorporate these modifications to the robot by themselves would be a good learning experience for them.
+But this was impossible due the large time that has to be invested since the robot is designed until it is manufactured.
+%But in any case, it is not possible to implement these modifications during the course due to the time it takes to the manufacturer to build the parts. 
+%In the end we had to keep the platform, or in the best case, change it for the next course with new students.
+
+To summarize, the classical way of teaching robotics has been focused, by necessity, 
+on programming the robotic agent given a particular platform. \Vsays{reformular esta frase}
+With our proposal of open source printable robots, 
+the teaching programme does not only have to focus on the programming of the robot, 
+but it can also introduce robot mechanical design. 
+Starting with a basic platform, like the Miniskybot, students can be guided through both design and programming processes. 
+\Vsays{lo que queda de parrafo me parece mas de conclusiones que de introduccion}. 
+In this way, they may discover the tight relation between hardware and software, 
+and how each of them can and must, be adapted to other requirements in order to accomplish a specific task. 
+They may learn that a particular mechanical design suits better a specific task, test different alternatives, and so forth.
+And something that is hardly considered in robotic programmes, students might learn that a change in the mechanical design could solve a problem
+better, faster, and more robustly than a software solution.
+
+
+\section{A Pedagogical Question}
+The third entry of the Oxford Dictionary for the word \textit{engineer} reads: "a skilful contriver or originator of something." 
+When looking for the word \textit{genius} we find: "an exceptionally intelligent person or one with exceptional skill in a particular area of activity". 
+Similar to these we find the genie mythological character, whose description is  "a supernatural creature who does one's bidding when summoned." 
+In fact, these three words derive from the latin \textit{ingenimum}, meaning "innate quality, especially mental power, hence a clever invention."
+
+Engineering educators should not forget this when dealing with the formation of young engineer candidates. 
+The educators receive the task to "create" modern \textit{geniuses}, that apply their \textit{ingenuity} for solving problems.
+
+%We should wonder whether current engineering programs boost this ingenuity or not. 
+As a result of the huge advance in technical developments and the diversification of technique engineering are by necessity more and more specialized, as it would be difficult to cover all aspects of the engineering field. 
+Nonetheless, even if this specialization is required by modern times, 
+to focus too rapidly on a precise field could have negative effects on the formation of future engineers. 
+
+Undergraduate studies in current engineering curricula are, currently, mostly focused on giving the students a strong scientific ground. 
+This ground, will enable them to face the technical problems that they will face in their future professional careers. 
+Students must acquire the fundamentals of mathematics, physics, chemistry, technical design, and so forth. 
+In the latter years of their degrees they are taught specialised courses such as electronics, mechanics or management. 
+All these subjects are not applied to any particular problem, but are aimed to provide the tools for any general problem that may be solved with these tools. 
+For example, differential calculus is not specific for heat transfer, and physics is not directly aimed to solve robotic kinematics problems. 
+They cover the whole spectrum of knowledge that a good engineer should know. 
+This could be seen as an horizontal education model, understood as a stack of layers, 
+where each one requires to get basic mastery of the previous matters, and loosely connected among them. 
+This model conforms the typical engineering program (Fig. [fig:horizontal]).
+
+
+Students learn in universities how to solve triple integrals, complex dynamic systems, PID controllers, Nyquist plots, etc. 
+But when they will face their first professional job, they will probably realize that they do not know where to start. 
+It is not anymore an exam about integrals, which they know (or do not know) how to solve. 
+They may be aware that they have all the knowledge required to solve the task, it is just that they not know how to move from the exams made in paper during their college years, to the real life professional work. 
+In most cases their companies have to train them in order to enable them to solve a particular task which is part of a bigger production process.
+
+This possible risk derived from the high specialization of engineering is disclosed with an inspiring clarity by E.F. Schumacher on his essay: “Technology with Human Face” \cite{Schumacher}. 
+A technology that inserts the worker in the production chain without providing him or her a vision of the whole drives to dehumanization. 
+The person loses the perspective between his or her work and the final product. 
+According to Schumacher, technology should provide the worker with the necessary tools to boost his or her creativity, 
+capacities and potentialities, so that his or her personal signature can be appreciated in the final product. 
+
+This implies that she must understand how the part he is developing relates to the whole. 
+For example the factory worker should see in the screw he tights, the whole ship the screws will be tightening, 
+and why not, he or she could have also an intuition on what a ship is, how does it manages to move in water, which are the skills required for sailing, and how a screw prevents accidents in case of storms. 
+Whenever he sees the ship, he or she should feel a relation of mutual belonging with it. 
+Understanding the whole and encouraging interdisciplinary research has demonstrated to help innovation precisely from the particular position in the global chain \cite{lattuca2001:interdisciplinary, Metzger:interdisciplinary}.
+
+Similar ideas about science are present in the Thoughts of Pascal \cite{Pascal} under the concept of Honnête Homme. 
+In Pascal's words, “one should not be able to say either 'He [the honnête homme] is a mathematician' or 'a preacher'” as he is able to depict the whole picture, in which he is specialist only of a singular part. Like Schumacher, Pascal does not ban specialization, but supports that the fair scientist cannot sacrifice universal knowledge for the shake of unilateral specialization. 
+
+The University years are a privileged time for training honnête hommes: highly specialized but without sacrificing their knowledge of the whole. This task begins by integrating together all the knowledge they acquire in their mathematics, physics, or electronics courses, showing the students the whole picture of their curriculum and how it relates to the reality. 
+Completing the horizontal education model, a vertical thread joining together the horizontal stacks (Fig. [fig:vertical]) can give the student the idea of the whole, 
+letting him or her afterwards deepen in any of the particular topics he or she is interested in. 
+This vertical model is not a substitute of the traditional horizontal education, but a natural complement that joins together all the parts giving a vision of the whole.
+
+Another important aspect of current engineering is its “non-located” nature. 
+As a result of specialization, engineering is increasingly distributed. 
+It is difficult that a a single work-group concentrates all the knowledge and means to develop hi-tech products. 
+This involves that today's engineers work in a completely different environment than a decade ago. 
+They should learn how to work in distributed environments where the teams are no longer local but spread around the world \cite{Daniel_Schwier_McCalla_2003, Hildreth_Kimble_Wright_2001}. 
+In addition, the increasingly competitive world demands greater creativity in problem solving in order to provide original solutions. 
+The new working scenario can be defined as coopetitive (cooperative + competitive) \cite{Tsai_2002:coopetition}. 
+There is, therefore, a growing necessity of providing an engineering curriculum that covers aspects such as the use of on-line tools and how to be part of these distributed communities.
+
+A way of facing both specialization and distributed working has been present in the Open Source development model for years, 
+which has proven to be successful \cite{weber2004success, ljungbert:opensource}. 
+Thousands of people around the world create communities and cooperate together %, according to their particular expertise, 
+to improve the software at which they are working on. 
+This model has given us the hint to propose our students an open source Community-Oriented Project Based robotics course. 
+The three basis of this course are:
+
+\begin{itemize}
+\item Open Source: All provided and generated knowledge is open and available,
+\item community oriented: it is oriented to receive feedback and contribute to, and from, a distributed community, and
+\item project based: aims to cover all the knowledge disciplines involved in robotics.
+\end{itemize}
+
+In this paper we describe the course and what 
+i) Open Source, 
+ii) Community Oriented, and 
+iii) Project Based Learning 
+mean and involve in our educational proposal. 
+We close the paper showing the resulting robots of the course and their impact on the community 
+as a proof of the creativity and acquired knowledge of the students who where involved in.
+
+\Vsays{Hola. Esto es un comentario hecho por Victor}.
+\Asays{Hola. Esto es un comentario hecho por Alberto}
+\Jsays{Hola. Esto es un comentario hecho por Juan}
+
+\figuremacroW{animatronic_tail}
+				{This is a test}
+				{of inserting a figure}
+				{0.5}
