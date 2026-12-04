@@ -58,21 +58,35 @@
 </div>
 
 <h2><span class="mw-headline" id="Introducci.C3.B3n">Introducción</span></h2>
-<p>La <b>curva serpentinoide</b> (o curva serpenoide, serpenoid curve en inglés) la descubrió el <b>profesor Hirose</b> en 1976 cuando realizaba su tesis doctoral en el Instituto de tecnología de Tokyo. Investigaba la biomecánica de las serpientes para su aplicación a la construcción de robots.
-</p><p>La curva serpentinoide es indispensable para el estudio y construcción de <b>robots ápodos</b> (gusanos y serpientes). El autor de este artículo la ha estudiado en su 
+<p>La <b>curva serpentinoide</b> (o curva serpenoide, serpenoid curve en inglés) la descubrió el <b>profesor Hirose</b> en 1976 
+	cuando realizaba su tesis doctoral en el Instituto de tecnología de Tokyo. 
+	Investigaba la biomecánica de las serpientes para su aplicación a la construcción de robots.
+</p><p>La curva serpentinoide es indispensable para el estudio y construcción de <b>robots ápodos</b> (gusanos y serpientes). 
+	El autor de este artículo la ha estudiado en su 
 	<a href="Juan_Gonzalez_Tesis.html" title="Juan Gonzalez:Tesis">tesis doctoral</a> para aplicarla a la locomoción de estos robots.
-</p><p>En este documento se describe la <b>curva/onda serpentinoide</b>, sus parámetros, sus propiedas y se presentan los <b>scripts de Octave/Matlab</b> que las implementan.
+</p><p>En este documento se describe la <b>curva/onda serpentinoide</b>, sus parámetros, sus propiedas y 
+	se presentan los <b>scripts de Octave/Matlab</b> que las implementan.
 </p>
+
 <h2><span class="mw-headline" id="Curva_Serpentinoide_Continua">Curva Serpentinoide Continua</span></h2>
 <h3><span class="mw-headline" id="Definici.C3.B3n">Definición</span></h3>
-<p>La curva serpentinoide es aquella cuya <a rel="nofollow" class="external text" href="https://es.wikipedia.org/wiki/Geometr%C3%ADa_diferencial_de_curvas#Curvatura_y_torsi.C3.B3n">curvatura</a> <i>varía sinusoidalmente con la distancia</i> a lo largo de la curva. Su <b>curvatura</b> está dada por la ecuación:
+<p>La curva serpentinoide es aquella cuya 
+	<a rel="nofollow" class="external text" href="https://es.wikipedia.org/wiki/Geometr%C3%ADa_diferencial_de_curvas#Curvatura_y_torsi.C3.B3n">curvatura</a> 
+	<i>varía sinusoidalmente con la distancia</i> a lo largo de la curva. Su <b>curvatura</b> está dada por la ecuación:
 </p>
+
 <table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
-<tbody><tr>
-<td>&lt;math&gt;K(s) =  -\frac{2\pi k}{l}\alpha\sin\left(\frac{2\pi k}{l}s\right)&lt;/math&gt;
+<tbody>
+<tr>
+<td>      
+	
+	<img src="Curva_serpentinoide_files/eq-01.png" alt="">
 </td>
 <td> (<b>ec. 1</b>)
-</td></tr></tbody></table>
+</td></tr>
+</tbody>
+</table>
+
 <p>donde:
 </p>
 <table border="4" cellpadding="8" cellspacing="0" class="bonita" style="margin: 0.5em 0.5em 0.5em 1em; padding: 0.5em; background: #f9f9f9; border: 1px #aaa solid; border-collapse: collapse; font-size: 95%;">
@@ -82,18 +96,28 @@
 </td></tr>
 <tr>
 <td> <b>s</b> </td>
-<td> Distancia a lo largo de la curva.  &lt;math&gt;s\in\left[0,l\right]&lt;/math&gt;
+<td> Distancia a lo largo de la curva.  <img src="Curva_serpentinoide_files/s_in_0_l.png" alt="">
+	
 </td></tr>
 <tr>
 <td> <b>k</b></td>
 <td> Número de ondulaciones. k&gt;0
 </td></tr>
 <tr>
-<td> <b>&lt;math&gt;\alpha&lt;/math&gt;</b> </td>
-<td> Ángulo de serpenteo. &lt;math&gt;\alpha\in\left[0,121\right]&lt;/math&gt;
-</td></tr></tbody></table>
-<h3><span class="mw-headline" id=".C3.81ngulo_de_serpenteo_.3Cmath.3E.5Calpha.3C.2Fmath.3E">Ángulo de serpenteo &lt;math&gt;\alpha&lt;/math&gt;</span></h3>
-<p>El ángulo de serpenteo &lt;math&gt;\alpha&lt;/math&gt; es la pendiente de la curva en el punto s=0 y determina la forma que tendrá la curva.
+<td> 
+
+	<b>α</b>
+</td>
+
+<td> Ángulo de serpenteo.
+	<img src="Curva_serpentinoide_files/alpha_in_0_121.png" alt=""> 
+	<!-- &lt;math&gt;\alpha\in\left[0,121\right]&lt;/math&gt; -->
+</td>
+</tr></tbody></table>
+
+<h3><span class="mw-headline" id=".C3.81ngulo_de_serpenteo_.3Cmath.3E.5Calpha.3C.2Fmath.3E">Ángulo de serpenteo α</span></h3>
+<p>El ángulo de serpenteo α es la pendiente de la curva en el punto s=0 y determina la forma que tendrá la curva.
+	
 </p><p>En la <b>figura 1</b> se muestra la forma para ángulos de serpenteo de 0, 30, 60 y 90. Para &lt;math&gt;\alpha=0&lt;/math&gt; es una recta situada sobre el eje x de longitud <i>l</i>. Al aumentar &lt;math&gt;\alpha&lt;/math&gt; la curva se eleva, ganando en altura pero reduciéndose en anchura. 
 </p><p>En la <b>figura 2</b> se muestra la curva serpentinoide para &lt;math&gt;\alpha=121&lt;/math&gt; grados, que es su valor máximo. A partir de ahí se producen colisiones entre los puntos de la curva.
 </p>
