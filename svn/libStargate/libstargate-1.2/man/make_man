@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+all: man
+  
+DBK2MAN_XSL=/usr/share/xml/docbook/stylesheet/nwalsh/manpages/docbook.xsl
+
+
+man:: libstargate.3
+
+libstargate.3: libstargate.xml
+	xsltproc --nonet $(DBK2MAN_XSL) libstargate.xml
+
+view:: libstargate.3
+	nroff -man libstargate.3

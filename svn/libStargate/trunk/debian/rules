@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+  
+DEB_PYTHON_SYSTEM=pycentral
+DBK2MAN_XSL=/usr/share/xml/docbook/stylesheet/nwalsh/manpages/docbook.xsl
+
+include /usr/share/cdbs/1/rules/debhelper.mk
+include /usr/share/cdbs/1/class/python-distutils.mk
+
+build/python-libstargate::
+	xsltproc --nonet $(DBK2MAN_XSL) man/libstargate.xml
+	cp libstargate.3 man
+	mv libstargate.3 debian
+
+clean::
+	rm -f man/libstargate.3 debian/libstargate.3

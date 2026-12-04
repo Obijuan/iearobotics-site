@@ -1,0 +1,55 @@
+#------------------------------------------------------
+#- Direcciones de los registros para el PIC16F876A
+#------------------------------------------------------
+
+INDF    =	0x0000
+TMR0    =	0x0001
+PCL	    = 0x0002
+STATUS  =	0x0003
+FSR	    = 0x0004
+PORTA	  = 0x0005
+PORTB	  = 0x0006
+PORTC	  = 0x0007
+PCLATH  =	0x000A
+INTCON  =	0x000B
+PIR1    =	0x000C
+PIR2    =	0x000D
+TMR1L   =	0x000E
+TMR1H   =	0x000F
+T1CON   =	0x0010
+TMR2    =	0x0011
+T2CON   =	0x0012
+SSPBUF  =	0x0013
+SSPCON  =	0x0014
+CCPR1L  =	0x0015
+CCPR1H  =	0x0016
+CCP1CON =	0x0017
+RCSTA   =	0x0018
+TXREG   =	0x0019
+RCREG   =	0x001A
+CCPR2L  =	0x001B
+CCPR2H  =	0x001C
+CCP2CON =	0x001D
+ADRESH  =	0x001E
+ADCON0  =	0x001F
+OPTION_REG =	0x0081
+TRISA   =	0x0085
+TRISB   =	0x0086
+TRISC   =	0x0087
+PIE1    =	0x008C
+PIE2    =	0x008D
+PCON    =	0x008E
+SSPCON2 =	0x0091
+PR2     =	0x0092
+SSPADD  =	0x0093
+SSPSTAT =	0x0094
+TXSTA   =	0x0098
+SPBRG   =	0x0099
+ADRESL  =	0x009E
+ADCON1  =	0x009F
+EEDATA  =	0x010C
+EEADR   =	0x010D
+EEDATH  =	0x010E
+EEADRH  =	0x010F
+EECON1  =	0x018C
+EECON2  =	0x018D
