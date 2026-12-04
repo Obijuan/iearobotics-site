@@ -1,0 +1,20 @@
+<h1> Nueva reserva </h1>
+
+<% form_for(@reserva, :url => { :numero_aula => @reserva.numero_aula, :edificio => @reserva.edificio, :inicio => @reserva.fecha, :action => "create" }) do |f| %>
+  <%= f.error_messages %>
+
+  <p>
+    <%= f.label :profesor %><br />
+    <%= f.text_field :profesor %>
+  </p>
+  <p>
+    <%= f.label :asignatura %><br />
+    <%= f.text_field :asignatura %>
+  </p>
+  
+  <p>
+    <%= f.submit "Crear" %>
+  </p>
+<% end %>
+
+<%= link_to 'Volver', reservas_path %>

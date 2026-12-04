@@ -1,0 +1,140 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head><meta content="text/html; charset=ISO-8859-1" http-equiv="content-type"><title>index</title></head><body>
+<h1> RESERVAS </h1>
+<%=l @inicio_semana, :format => :fecha %> - <%=l @fin_semana, :format => :fecha %>
+<p><%= link_to "mes anterior", :action => "mes_anterior" %> | <%= link_to "mes siguiente", :action => "mes_siguiente" %></p>
+<p><%= link_to "semana anterior", :action => "semana_anterior" %> | <%= link_to "semana siguiente", :action => "semana_siguiente" %></p>
+<br>
+<% for list_edificios in @list_edificios %>
+		<%= list_edificios.edificio %>--<%= list_edificios.numero %><br>
+<table style="text-align: left;" border="3" cellpadding="5" cellspacing="5">
+  <tbody>
+    <tr>
+      <td style="vertical-align: top; text-align: center;"><br>
+      </td>
+      <td style="vertical-align: top; text-align: center;">Lunes<br>
+      </td>
+      <td style="vertical-align: top; text-align: center;">Martes<br>
+      </td>
+      <td style="vertical-align: top; text-align: center;">Miercoles<br>
+      </td>
+      <td style="vertical-align: top; text-align: center;">Jueves<br>
+      </td>
+      <td style="vertical-align: top; text-align: center;">Viernes<br>
+      </td>
+      <td style="vertical-align: top; text-align: center;">Sabado<br>
+      </td>
+      <td style="vertical-align: top; text-align: center;">Domingo<br>
+      </td>
+    </tr>
+    <% tiempo = @inicio_semana %>
+
+    <% while tiempo.hour <= 20 %>
+    <tr>
+      <td style="vertical-align: top; text-align: center;"><%= tiempo.hour %>:00<br>
+      </td>
+      <% lunes = Reserva.find(:first, :conditions => ["fecha = ? and aula_id = ?", tiempo, list_edificios.id]) %>
+      <td style="vertical-align: top; text-align: center;"> <%=l tiempo, :format => :diames %><br>
+      <% if  not (lunes == nil) then %>
+      	<%= link_to lunes.asignatura, :action => "show", :id => lunes.id %><br>
+      	<%= link_to image_tag("iconos/borrarreserva.png", :title => "Borrar Reserva Actual", :border =>0), lunes, :confirm => '¿Esta seguro de eliminar esta reserva?', :method => :delete %> | 
+      	<% if not (lunes.idrepeticiones == -1) then %>
+      		<%= link_to image_tag("iconos/borrarreservaperiodica.png", :title => "Borrar todas las repeticiones de esta reserva", :border =>0), {:action => :destroy_all, :id => lunes.id}, :confirm => '¿Esta seguro de eliminar esta reserva con todas sus repeticiones?' %> | 
+      	<% end %>
+      	<%= link_to image_tag("iconos/editar.png", :title => "Editar", :border =>0), :action => "edit", :id => lunes.id %><br>
+      <% else %>
+      	<%= link_to image_tag("iconos/crearreserva.png", :title => "Crear Reserva", :border =>0), :action => :new, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo, :hora_fin => (tiempo + 3600) %> | <%= link_to image_tag("iconos/crearreservaperiodica.png", :title => "Crear reserva semanal", :border => 0), :action => :new_periodica, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo, :hora_fin => (tiempo + 3600) %><br>
+      <% end %>
+      </td>
+      <% tiempomartes = tiempo+86400 %>
+      <% martes = Reserva.find(:first, :conditions => ["fecha = ? and aula_id = ?", tiempomartes, list_edificios.id]) %>
+      <td style="vertical-align: top; text-align: center;"><%=l tiempomartes, :format => :diames %><br>
+      <% if  not (martes == nil) then %>
+      <%= link_to martes.asignatura, :action => "show", :id => martes.id %><br>
+      <%= link_to image_tag("iconos/borrarreserva.png", :title => "Borrar Reserva Actual", :border =>0), martes, :confirm => '¿Esta seguro de eliminar esta reserva?', :method => :delete %> | 
+      <% if not (martes.idrepeticiones == -1) then %>
+      	<%= link_to image_tag("iconos/borrarreservaperiodica.png", :title => "Borrar todas las repeticiones de esta reserva", :border =>0), {:action => :destroy_all, :id => martes.id}, :confirm => '¿Esta seguro de eliminar esta reserva con todas sus repeticiones?' %> | 
+      <% end %>
+      <%= link_to image_tag("iconos/editar.png", :title => "Editar", :border =>0), :action => "edit", :id => martes.id %><br>
+      <% else %>
+      	<%= link_to image_tag("iconos/crearreserva.png", :title => "Crear Reserva", :border =>0), :action => :new, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+86400, :hora_fin => (tiempo+86400 + 3600) %> | <%= link_to image_tag("iconos/crearreservaperiodica.png", :title => "Crear reserva semanal", :border => 0), :action => :new_periodica, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+86400, :hora_fin => (tiempo+86400 + 3600) %><br>
+      <% end %>
+      </td>
+      <% tiempomiercoles = tiempo+(86400*2) %>
+      <% miercoles = Reserva.find(:first, :conditions => ["fecha = ? and aula_id = ?", tiempomiercoles, list_edificios.id]) %>
+      <td style="vertical-align: top; text-align: center;"><%=l tiempomiercoles, :format => :diames %><br>
+      <% if  not (miercoles == nil) then %>
+      <%= link_to miercoles.asignatura, :action => "show", :id => miercoles.id %><br>
+      <%= link_to image_tag("iconos/borrarreserva.png", :title => "Borrar Reserva Actual", :border =>0), miercoles, :confirm => '¿Esta seguro de eliminar esta reserva?', :method => :delete %> | 
+      <% if not (miercoles.idrepeticiones == -1) then %>
+      	<%= link_to image_tag("iconos/borrarreservaperiodica.png", :title => "Borrar todas las repeticiones de esta reserva", :border =>0), {:action => :destroy_all, :id => miercoles.id}, :confirm => '¿Esta seguro de eliminar esta reserva con todas sus repeticiones?' %> | 
+      <% end %>
+      <%= link_to image_tag("iconos/editar.png", :title => "Editar", :border =>0), :action => "edit", :id => miercoles.id %><br>
+      <% else %>
+      	<%= link_to image_tag("iconos/crearreserva.png", :title => "Crear Reserva", :border =>0), :action => :new, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+(86400*2), :hora_fin => (tiempo+(86400*2) + 3600) %> | <%= link_to image_tag("iconos/crearreservaperiodica.png", :title => "Crear reserva semanal", :border => 0), :action => :new_periodica, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+(86400*2), :hora_fin => (tiempo+(86400*2) + 3600) %><br>
+      <% end %>
+      </td>
+      <% tiempojueves = tiempo+(86400*3) %>
+      <% jueves = Reserva.find(:first, :conditions => ["fecha = ? and aula_id = ?", tiempojueves, list_edificios.id]) %>
+      <td style="vertical-align: top; text-align: center;"><%=l tiempojueves, :format => :diames %><br>
+      <% if  not (jueves == nil) then %>
+			<%= link_to jueves.asignatura, :action => "show", :id => jueves.id %><br>
+			<%= link_to image_tag("iconos/borrarreserva.png", :title => "Borrar Reserva Actual", :border =>0), jueves, :confirm => '¿Esta seguro de eliminar esta reserva?', :method => :delete %> | 
+			<% if not (jueves.idrepeticiones == -1) then %>
+				<%= link_to image_tag("iconos/borrarreservaperiodica.png", :title => "Borrar todas las repeticiones de esta reserva", :border =>0), {:action => :destroy_all, :id => jueves.id}, :confirm => '¿Esta seguro de eliminar esta reserva con todas sus repeticiones?' %> | 
+			<% end %>
+			<%= link_to image_tag("iconos/editar.png", :title => "Editar", :border =>0), :action => "edit", :id => jueves.id %><br>
+      <% else %>
+      	<%= link_to image_tag("iconos/crearreserva.png", :title => "Crear Reserva", :border =>0), :action => :new, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+(86400*3), :hora_fin => (tiempo+(86400*3) + 3600) %> | <%= link_to image_tag("iconos/crearreservaperiodica.png", :title => "Crear reserva semanal", :border => 0), :action => :new_periodica, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+(86400*3), :hora_fin => (tiempo+(86400*3) + 3600) %><br>
+      <% end %>
+      </td>
+      <% tiempoviernes = tiempo+(86400*4) %>
+      <% viernes = Reserva.find(:first, :conditions => ["fecha = ? and aula_id = ?", tiempoviernes, list_edificios.id]) %>
+      <td style="vertical-align: top; text-align: center;"><%=l tiempoviernes, :format => :diames %><br>
+      <% if  not (viernes == nil) then %>
+      <%= link_to viernes.asignatura, :action => "show", :id => viernes.id %><br>
+      <%= link_to image_tag("iconos/borrarreserva.png", :title => "Borrar Reserva Actual", :border =>0), viernes, :confirm => '¿Esta seguro de eliminar esta reserva?', :method => :delete %> | 
+      <% if not (viernes.idrepeticiones == -1) then %>
+      	<%= link_to image_tag("iconos/borrarreservaperiodica.png", :title => "Borrar todas las repeticiones de esta reserva", :border =>0), {:action => :destroy_all, :id => viernes.id}, :confirm => '¿Esta seguro de eliminar esta reserva con todas sus repeticiones?' %> | 
+      <% end %>
+      <%= link_to image_tag("iconos/editar.png", :title => "Editar", :border =>0), :action => "edit", :id => viernes.id %><br>
+      <% else %>
+      	<%= link_to image_tag("iconos/crearreserva.png", :title => "Crear Reserva", :border =>0), :action => :new, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+(86400*4), :hora_fin => (tiempo+(86400*4) + 3600) %> | <%= link_to image_tag("iconos/crearreservaperiodica.png", :title => "Crear reserva semanal", :border => 0), :action => :new_periodica, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+(86400*4), :hora_fin => (tiempo+(86400*4) + 3600) %><br>
+      <% end %>
+      </td>
+      <% tiemposabado = tiempo+(86400*5) %>
+      <% sabado = Reserva.find(:first, :conditions => ["fecha = ? and aula_id = ?", tiemposabado, list_edificios.id]) %>
+      <td style="vertical-align: top; text-align: center;"><%=l tiemposabado, :format => :diames %><br>
+      <% if  not (sabado == nil) then %>
+      <%= link_to sabado.asignatura, :action => "show", :id => sabado.id %><br>
+      <%= link_to image_tag("iconos/borrarreserva.png", :title => "Borrar Reserva Actual", :border =>0), sabado, :confirm => '¿Esta seguro de eliminar esta reserva?', :method => :delete %> | 
+      <% if not (sabado.idrepeticiones == -1) then %>
+      	<%= link_to image_tag("iconos/borrarreservaperiodica.png", :title => "Borrar todas las repeticiones de esta reserva", :border =>0), {:action => :destroy_all, :id => sabado.id}, :confirm => '¿Esta seguro de eliminar esta reserva con todas sus repeticiones?' %> | 
+      <% end %>
+      <%= link_to image_tag("iconos/editar.png", :title => "Editar", :border =>0), :action => "edit", :id => sabado.id %><br>
+      <% else %>
+      	<%= link_to image_tag("iconos/crearreserva.png", :title => "Crear Reserva", :border =>0), :action => :new, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+(86400*5), :hora_fin => (tiempo+(86400*5) + 3600) %> | <%= link_to image_tag("iconos/crearreservaperiodica.png", :title => "Crear reserva semanal", :border => 0), :action => :new_periodica, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+(86400*5), :hora_fin => (tiempo+(86400*5) + 3600) %><br>
+      <% end %>
+      </td>
+      <% tiempodomingo = tiempo+(86400*6) %>
+      <% domingo = Reserva.find(:first, :conditions => ["fecha = ? and aula_id = ?", tiempodomingo, list_edificios.id]) %>
+      <td style="vertical-align: top; text-align: center;"><%=l tiempodomingo, :format => :diames %><br>
+      <% if  not (domingo == nil) then %>
+      <%= link_to domingo.asignatura, :action => "show", :id => domingo.id %><br>
+      <%= link_to image_tag("iconos/borrarreserva.png", :title => "Borrar Reserva Actual", :border =>0), domingo, :confirm => '¿Esta seguro de eliminar esta reserva?', :method => :delete %> | 
+      <% if not (domingo.idrepeticiones == -1) then %>
+      	<%= link_to image_tag("iconos/borrarreservaperiodica.png", :title => "Borrar todas las repeticiones de esta reserva", :border =>0), {:action => :destroy_all, :id => domingo.id}, :confirm => '¿Esta seguro de eliminar esta reserva con todas sus repeticiones?' %> | 
+      <% end %>
+      <%= link_to image_tag("iconos/editar.png", :title => "Editar", :border =>0), :action => "edit", :id => domingo.id %><br>
+      <% else %>
+      	<%= link_to image_tag("iconos/crearreserva.png", :title => "Crear Reserva", :border =>0), :action => :new, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+(86400*6), :hora_fin => (tiempo+(86400*6) + 3600) %> | <%= link_to image_tag("iconos/crearreservaperiodica.png", :title => "Crear reserva semanal", :border => 0), :action => :new_periodica, :aula => list_edificios.numero, :edificio => list_edificios.edificio, :fecha => tiempo+(86400*6), :hora_fin => (tiempo+(86400*6) + 3600) %><br>
+      <% end %>
+      </td>
+    </tr>
+    	<% tiempo+=3600%>
+    <% end %>
+  </tbody>
+</table><br />
+<% end %>
+<br>
+</body></html>

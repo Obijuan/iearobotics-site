@@ -1,0 +1,26 @@
+<h1>Gestion de aulas</h1>
+
+<table>
+  <tr>
+    <th>Numero</th>
+    <th>Edificio</th>
+    <th>Aforo</th>
+    <th>Descripcion</th>
+  </tr>
+
+<% for aula in @aulas %>
+  <tr>
+    <td><%=h aula.numero %></td>
+    <td><%=h aula.edificio %></td>
+    <td><%=h aula.aforo %></td>
+    <td><%=h aula.descripcion %></td>
+    <td><%= link_to 'Mostrar', aula %></td>
+    <td><%= link_to 'Editar', edit_aula_path(aula) %></td>
+    <td><%= link_to 'Borrar', aula, :confirm => '¿Seguro que quiere eliminar esta aula?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'Nueva aula', new_aula_path %>

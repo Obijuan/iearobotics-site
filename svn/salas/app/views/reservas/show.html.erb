@@ -1,0 +1,59 @@
+<h1> Detalles </h1>
+<table style="text-align: left; width: 100%;" border="1" cellpadding="2"
+cellspacing="2">
+<tbody>
+<tr>
+<td style="vertical-align: top; text-align: center;"><b>Aula</b><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><b>Edificio</b><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><b>Fecha</b><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><b>Hora</b><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><b>Usuario</b><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><b>Profesor</b><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><b>Asignatura</b><br>
+</td>
+
+<% if @reserva.repeticion %>
+	<td style="vertical-align: top; text-align: center;"><b>Fecha Fin</b><br>
+	</td>
+<% end %>
+<td style="vertical-align: top; text-align: center;"><b>Definitivo</b><br>
+</td>
+</tr>
+<tr>
+<td style="vertical-align: top; text-align: center;"><%=h Aula.find_by_id(@reserva.aula_id).numero %><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><%=h Aula.find_by_id(@reserva.aula_id).edificio %><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><%=h @reserva.fecha.day %>/<%=h @reserva.fecha.month %>/<%=h @reserva.fecha.year %><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><%=h @reserva.fecha.hour %>:00<br>
+</td>
+<td style="vertical-align: top; text-align: center;"><% if @reserva.usuario_id == nil then %>
+ 		Anonimo
+ 	<% else %>
+	 <%=h Usuario.find_by_id(@reserva.usuario_id).nick %>
+	<% end %><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><%=h @reserva.profesor %><br>
+</td>
+<td style="vertical-align: top; text-align: center;"><%=h @reserva.asignatura %><br>
+</td>
+
+<% if @reserva.repeticion %>
+	<td style="vertical-align: top; text-align: center;"><%=h @reserva.fecha_fin.day %>/<%=h @reserva.fecha_fin.month %>/<%=h @reserva.fecha_fin.year %><br>
+<% end %>
+</td>
+<td style="vertical-align: top; text-align: center;"><%=h @reserva.definitivo %><br>
+</td>
+</tr>
+</tbody>
+</table>
+<br>
+<%= link_to 'Edit', edit_reserva_path(@reserva) %>
+

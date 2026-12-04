@@ -1,0 +1,22 @@
+<h1>Gestion de usuarios</h1>
+
+<table>
+  <tr>
+    <th>Usuario</th>
+    <th>Autorizado</th>
+  </tr>
+
+<% for usuario in @usuarios %>
+  <tr>
+    <td><%=h usuario.nick %></td>
+    <td><%=h usuario.autorizado %></td>
+    <td><%= link_to 'Mostrar', usuario %></td>
+    <td><%= link_to 'Editar', edit_usuario_path(usuario) %></td>
+    <td><%= link_to 'Borrar', usuario, :confirm => '¿Esta seguro de eliminar este usuario?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'Nuevo usuario', new_usuario_path %>

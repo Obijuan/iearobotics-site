@@ -1,0 +1,27 @@
+<h1>Nueva aula</h1>
+
+<% form_for(@aula) do |f| %>
+  <%= f.error_messages %>
+
+  <p>
+    <%= f.label :numero %><br />
+    <%= f.text_field :numero %>
+  </p>
+  <p>
+    <%= f.label :edificio %><br />
+    <%= f.text_field :edificio %>
+  </p>
+  <p>
+    <%= f.label :aforo %><br />
+    <%= f.text_field :aforo %>
+  </p>
+  <p>
+    <%= f.label :descripcion %><br />
+    <%= f.text_area :descripcion %>
+  </p>
+  <p>
+    <%= f.submit "Create" %>
+  </p>
+<% end %>
+
+<%= link_to 'Volver', aulas_path %>

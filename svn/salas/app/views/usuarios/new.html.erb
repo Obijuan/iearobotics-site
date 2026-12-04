@@ -1,0 +1,35 @@
+<h1>Nuevo usuario</h1>
+
+<% form_for(@usuario) do |f| %>
+  <%= f.error_messages %>
+
+  <p>
+    <%= f.label :nick, 'Usuario' %><br />
+    <%= f.text_field :nick %>
+  </p>
+  <p>
+    <%= f.label :password %><br />
+    <%= f.password_field :password, :size => 40 %>
+  </p>
+   <p>
+    <%= f.label :password_confirmation, 'Confirmar password' %><br />
+    <%= f.password_field :password_confirmation, :size => 40 %>
+  </p>
+  <p>
+    <%= f.label :nombre %><br />
+    <%= f.text_field :nombre %>
+  </p>
+  <p>
+    <%= f.label :apellidos %><br />
+    <%= f.text_field :apellidos %>
+  </p>
+  <p>
+    <%= f.label :tipo_usuario %><br />
+    <%= f.select(:tipo_usuario, Usuario::USERS_TYPES) %>
+  </p>
+  <p>
+    <%= f.submit "Create" %>
+  </p>
+<% end %>
+
+<%= link_to 'Volver', usuarios_path %>

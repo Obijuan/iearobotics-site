@@ -1,0 +1,23 @@
+<h1>Nueva reserva periodica</h1>
+
+<% form_for(@reserva, :url => { :numero_aula => @reserva.numero_aula, :edificio => @reserva.edificio, :inicio => @reserva.fecha, :action => "create_periodica" }) do |f| %>
+  <%= f.error_messages %>
+
+  <p>
+    <%= f.label :profesor %><br />
+    <%= f.text_field :profesor %>
+  </p>
+  <p>
+    <%= f.label :asignatura %><br />
+    <%= f.text_field :asignatura %>
+  </p>
+  <p>
+    <%= f.label :fecha_fin %><br />
+    <%= f.date_select :fecha_fin %>
+  </p>
+  <p>
+    <%= button_to "Crear Periodica" %>
+  </p>
+<% end %>
+
+<%= link_to 'Volver', reservas_path %>

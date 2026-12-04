@@ -1,0 +1,42 @@
+<h1>Editar reserva</h1>
+
+<% form_for(@reserva) do |f| %>
+  <%= f.error_messages %>
+
+   <p>
+    <%= f.label :numero_aula %><br />
+    <%= f.select(:numero_aula, @numero) %>
+  </p>  
+  <p>
+    <%= f.label :edificio %><br />
+   	<%= f.select(:edificio, @edificio) %>
+  </p>
+  <p>
+    <%= f.label :profesor %><br />
+    <%= f.text_field :profesor %>
+  </p>
+  <p>
+    <%= f.label :asignatura %><br />
+    <%= f.text_field :asignatura %>
+  </p>
+  <p>
+    <%= f.label :fecha %><br />
+    <%= f.datetime_select :fecha %>
+  </p>
+  <% if @reserva.repeticion %>
+  	<p>
+    	<%= f.label :fecha_fin %><br />
+    	<%= f.datetime_select :fecha_fin %>
+  	</p>
+  <% end %>
+  <p>
+    <%= f.label :definitivo %><br />
+    <%= f.check_box :definitivo %>
+  </p>
+  <p>
+    <%= f.submit "Actualizar" %>
+  </p>
+<% end %>
+
+<%= link_to 'Mostrar', @reserva %> |
+<%= link_to 'Volver', reservas_path %>

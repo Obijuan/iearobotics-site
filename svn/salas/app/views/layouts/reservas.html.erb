@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+       "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>Sistema de reserva de aulas</title>
+  <%= stylesheet_link_tag 'scaffold', 'reservas' , :media => "all" %>
+  <%= javascript_include_tag :defaults %>
+</head>
+<body id="reservas">
+  <div id="banner">
+    <%= image_tag("logo.png", :width => 215 ) %>
+<!--    <%= @page_title || "Reservas" %>-->
+  </div>
+  <div class="columna">
+    <div id="side">
+      <%= link_to 'Inicio', :controller => 'reservas' %><br>
+      <% if session[:usuario_id] %>
+      	<% if (Usuario.find_by_id(session[:usuario_id])[:tipo_usuario] == "administrador") %>
+        	<br>
+        	<%= link_to 'Administración de aulas', :controller => 'aulas' %><br>
+        	<%= link_to 'Administración de usuarios', :controller => 'usuarios' %><br>
+        	<br>
+        <% end %>
+        Usuario: <%= Usuario.find_by_id(session[:usuario_id])[:nick] %><br>
+        <%= link_to 'Cerrar sesion', :controller => 'admin', :action => 'logout' %><br>
+       <% else %>
+       	<br>
+       	Usuario: Anonimo<br>
+				<%= link_to 'Iniciar sesion', :controller => 'admin', :action => 'login' %> | <%= link_to 'Registrarse', :controller => 'usuarios', :action => 'new' %><br>
+      <% end %>
+    </div>
+    <div class="leyenda">
+    <h3> Leyenda </h3>
+		<p>
+			<%= image_tag("./iconos/crearreserva.png") %> --> Crear nueva reserva.<br>
+			<%= image_tag("./iconos/crearreservaperiodica.png") %> --> Crear nueva reserva<br>con repeticion semanal.<br>
+			<%= image_tag("./iconos/borrarreserva.png") %> --> Borrar reserva.<br>
+			<%= image_tag("./iconos/borrarreservaperiodica.png") %> --> Borrar esta reserva<br> y todas sus repeticiones.<br>
+			<%= image_tag("./iconos/editar.png") %> --> Editar reserva actual.<br>
+		</p>
+    </div>
+  </div>
+	<div class="main">
+	  <% if flash[:notice] -%>
+      <div id="notice"><%= flash[:notice] %></div>
+    <% end -%>
+    <%= yield :layout %>
+  </div>
+
+
+</body>
+</html>
