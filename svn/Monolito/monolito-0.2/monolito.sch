@@ -1,0 +1,212 @@
+EESchema Schematic File Version 2
+LIBS:power,./monolito,device,conn,linear,regul,74xx,cmos4000,adc-dac,memory,xilinx,special,analog_switches
+EELAYER 23  0
+EELAYER END
+$Descr A4 11700 8267
+Sheet 1 1
+Title "Monolito"
+Date "25 jun 2005"
+Rev ""
+Comp "www.iearobotics.com"
+Comment1 "Libreria de componentes para esquemas con Kicad"
+Comment2 "(c) Juan Gonzalez, 2005"
+Comment3 "Licencia GPL"
+Comment4 ""
+$EndDescr
+$Comp
+L TEL6_DOC DOC?
+U 1 1 42BD3431
+P 3200 1950
+F 0 "DOC?" H 3400 2600 60  0001 C C
+F 1 "TEL6_DOC" H 3460 1730 60  0000 C C
+	1    3200 1950
+	1    0    0    -1  
+$EndComp
+$Comp
+L CLEMA2 CT?
+U 1 1 42BD2C8C
+P 7850 2450
+F 0 "CT?" H 8030 2820 60  0001 L C
+F 1 "CLEMA2" H 7750 2350 60  0000 C C
+	1    7850 2450
+	1    0    0    -1  
+$EndComp
+$Comp
+L LED_DOC DOC?
+U 1 1 42BD2BC7
+P 6250 1400
+F 0 "DOC?" H 6270 1550 60  0001 C C
+F 1 "LED_DOC" H 6290 830 60  0000 C C
+	1    6250 1400
+	1    0    0    -1  
+$EndComp
+$Comp
+L CLEMA3 CT?
+U 1 1 42BD2895
+P 7050 2450
+F 0 "CT?" H 7230 2820 60  0001 L C
+F 1 "CLEMA3" H 6850 2350 60  0000 C C
+	1    7050 2450
+	1    0    0    -1  
+$EndComp
+$Comp
+L PULSADOR_DOC DOC?
+U 1 1 42BD2567
+P 5950 2300
+F 0 "DOC?" H 5960 2470 60  0001 C C
+F 1 "PULSADOR_DOC" H 5980 2120 60  0000 C C
+	1    5950 2300
+	1    0    0    -1  
+$EndComp
+$Comp
+L PULSADOR S?
+U 1 1 42BD2282
+P 5400 2300
+F 0 "S?" H 5160 2430 50  0001 C C
+F 1 "PULSADOR" H 5210 2140 50  0000 C C
+	1    5400 2300
+	1    0    0    -1  
+$EndComp
+Text Notes 2410 2290 0    30   ~
+telefonico RJ11
+Text Notes 2530 2210 0    30   ~
+Conector
+$Comp
+L TEL6 T?
+U 1 1 42BAF834
+P 2710 1950
+F 0 "T?" H 2410 2370 60  0001 C C
+F 1 "TEL6" H 2570 1850 60  0000 C C
+	1    2710 1950
+	1    0    0    -1  
+$EndComp
+$Comp
+L JUMPER_TRIPLE JP?
+U 1 1 42BAF271
+P 8370 1630
+F 0 "JP?" H 8470 1850 60  0001 C C
+F 1 "JUMPER_TRIPLE" H 8450 1560 60  0000 C C
+	1    8370 1630
+	1    0    0    -1  
+$EndComp
+$Comp
+L JUMPER JP?
+U 1 1 42BAF0C3
+P 7610 1630
+F 0 "JP?" H 7660 1850 60  0001 C C
+F 1 "JUMPER" H 7690 1560 60  0000 C C
+	1    7610 1630
+	1    0    0    -1  
+$EndComp
+$Comp
+L CONDENSADOR C?
+U 1 1 42BAEDCF
+P 7250 1750
+F 0 "C?" H 7330 1910 50  0001 L C
+F 1 "CONDENSADOR" H 7130 1600 50  0000 L C
+	1    7250 1750
+	0    -1   -1   0   
+$EndComp
+$Comp
+L CPOL C?
+U 1 1 42BAEBB2
+P 6800 1750
+F 0 "C?" H 6950 1890 50  0001 L C
+F 1 "CPOL" H 6860 1580 50  0000 L C
+	1    6800 1750
+	0    -1   -1   0   
+$EndComp
+Wire Notes Line
+	1350 3450 1350 3050
+Wire Notes Line
+	2350 3450 1350 3450
+Wire Notes Line
+	2350 3050 2350 3450
+Wire Notes Line
+	1350 3050 2350 3050
+Text Notes 1500 3350 0    60   ~
+INTEGRADOS
+Text Notes 1550 3200 0    60   ~
+CIRCUITOS
+$Comp
+L MAX232 U?
+U 1 1 42BAE524
+P 1750 4800
+F 0 "U?" H 1750 4900 70  0001 C C
+F 1 "MAX232" H 1750 3900 70  0000 C C
+	1    1750 4800
+	1    0    0    -1  
+$EndComp
+Wire Notes Line
+	7670 860  6170 860 
+Wire Notes Line
+	7670 1060 7670 860 
+Wire Notes Line
+	6170 1060 7670 1060
+Wire Notes Line
+	6170 860  6170 1060
+Text Notes 6270 1010 0    60   ~
+COMPONENTES DISCRETOS
+$Comp
+L DIODO_LED D?
+U 1 1 42BACC5B
+P 5900 1600
+F 0 "D?" H 5900 1700 50  0001 C C
+F 1 "DIODO_LED" H 5900 1700 50  0000 C C
+	1    5900 1600
+	0    -1   -1   0   
+$EndComp
+$Comp
+L RESISTENCIA2 R?
+U 1 1 42BACC4D
+P 5550 1600
+F 0 "R?" V 5450 1600 50  0001 C C
+F 1 "RESISTENCIA2" V 5450 1600 50  0000 C C
+	1    5550 1600
+	1    0    0    -1  
+$EndComp
+$Comp
+L RESISTENCIA1 R?
+U 1 1 42BACC3A
+P 5200 1600
+F 0 "R?" V 5100 1600 50  0001 C C
+F 1 "RESISTENCIA1" V 5100 1610 50  0000 C C
+	1    5200 1600
+	1    0    0    -1  
+$EndComp
+Text Notes 1450 2300 0    30   ~
+Pines del conector CT
+Text Notes 1450 2200 0    30   ~
+Documentacion
+Wire Notes Line
+	2200 900  1300 900 
+Wire Notes Line
+	2200 1100 2200 900 
+Wire Notes Line
+	1300 1100 2200 1100
+Wire Notes Line
+	1300 900  1300 1100
+Text Notes 800  2450 0    30   ~
+Conector tipo CT
+$Comp
+L CT_DOC CT_DOC?
+U 1 1 42BACB5E
+P 1750 1750
+F 0 "CT_DOC?" H 1850 1450 60  0001 C C
+F 1 "CT_DOC" H 1750 1500 60  0000 C C
+F 2 "Conector tipo CT" H 2250 1550 50  0001 R B
+	1    1750 1750
+	1    0    0    -1  
+$EndComp
+Text Notes 1400 1050 0    60   ~
+CONECTORES
+$Comp
+L CT CT?
+U 1 1 42BACB06
+P 1200 1850
+F 0 "CT?" V 1150 1850 60  0001 C C
+F 1 "CT" V 1210 1850 60  0000 C C
+	1    1200 1850
+	1    0    0    -1  
+$EndComp
+$EndSCHEMATC

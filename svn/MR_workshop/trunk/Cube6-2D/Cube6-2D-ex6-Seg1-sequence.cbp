@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="Cube6-2D-Example6-Seg1-sequence" />
+		<Option pch_mode="2" />
+		<Option compiler="sdcc" />
+		<Build>
+			<Target title="Release">
+				<Option output="bin/Release/Cube6-2D-Ex6-Seg1-sequence" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="" />
+				<Option object_output="obj/Release/" />
+				<Option type="5" />
+				<Option compiler="sdcc" />
+				<Compiler>
+					<Add directory="../lib-sin" />
+					<Add directory="../lib-servos" />
+					<Add directory="../lib-oscillator" />
+				</Compiler>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="--out-fmt-ihx" />
+			<Add option="-mpic14" />
+			<Add option="-p16f876a" />
+		</Compiler>
+		<Unit filename="Ex6-Seg1-sequence.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../lib-oscillator/oscillator.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../lib-oscillator/oscillator.h" />
+		<Unit filename="../lib-servos/servos.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../lib-servos/servos.h" />
+		<Unit filename="../lib-sin/sin.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../lib-sin/sin.h" />
+		<Extensions>
+			<code_completion />
+			<debugger />
+		</Extensions>
+	</Project>
+</CodeBlocks_project_file>

@@ -1,0 +1,374 @@
+EESchema Schematic File Version 2
+LIBS:./Monolito-1_0
+EELAYER 24  0
+EELAYER END
+$Descr A4 11700 8267
+Sheet 1 1
+Title "Monolito. Librería de componentes para Kicad"
+Date "23 dec 2009"
+Rev "1.0"
+Comp "iearobotics.com"
+Comment1 "Licencia GPL"
+Comment2 ""
+Comment3 ""
+Comment4 ""
+$EndDescr
+Wire Notes Line
+	1000 4050 1000 3800
+Wire Notes Line
+	1000 4050 2550 4050
+Wire Notes Line
+	2550 4050 2550 3800
+Wire Notes Line
+	2550 3800 1000 3800
+Wire Notes Line
+	8450 3900 7450 3900
+Wire Notes Line
+	8450 3900 8450 4150
+Wire Notes Line
+	8450 4150 7450 4150
+Wire Notes Line
+	7450 4150 7450 3900
+Wire Notes Line
+	4650 2900 4650 2650
+Wire Notes Line
+	4650 2900 5300 2900
+Wire Notes Line
+	5300 2900 5300 2650
+Wire Notes Line
+	5300 2650 4650 2650
+Wire Notes Line
+	9600 1050 8000 1050
+Wire Notes Line
+	9600 1050 9600 1300
+Wire Notes Line
+	9600 1300 8000 1300
+Wire Notes Line
+	8000 1300 8000 1050
+Wire Notes Line
+	5400 1050 4550 1050
+Wire Notes Line
+	5400 1050 5400 1250
+Wire Notes Line
+	5400 1250 4550 1250
+Wire Notes Line
+	4550 1250 4550 1050
+Wire Notes Line
+	5900 3900 4350 3900
+Wire Notes Line
+	5900 3900 5900 4150
+Wire Notes Line
+	5900 4150 4350 4150
+Wire Notes Line
+	4350 4150 4350 3900
+Wire Notes Line
+	2150 1050 1100 1050
+Wire Notes Line
+	2150 1050 2150 1300
+Wire Notes Line
+	2150 1300 1100 1300
+Wire Notes Line
+	1100 1300 1100 1050
+Text Notes 1100 3950 0    60   ~
+Documentacion Skypic
+Text Notes 1200 1200 0    60   ~
+Documentacion
+Text Notes 7550 4050 0    60   ~
+Alimentacion
+Text Notes 4450 4050 0    60   ~
+Componentes discretos
+Text Notes 4750 2800 0    60   ~
+Jumpers
+Text Notes 4650 1200 0    60   ~
+Conectores
+Text Notes 8150 1200 0    60   ~
+Circuitos integrados
+$Comp
+L VCC #PWR2
+U 1 1 4B322B81
+P 8100 4550
+F 0 "#PWR2" H 8100 4700 30  0001 C C
+F 1 "VCC" H 8100 4650 30  0000 C C
+	1    8100 4550
+	1    0    0    -1  
+$EndComp
+$Comp
+L TEL6_DOC DOC5
+U 1 1 4B32274A
+P 2650 2100
+F 0 "DOC5" H 2850 2750 60  0001 C C
+F 1 "TEL6_DOC" H 2750 2700 60  0000 C C
+	1    2650 2100
+	1    0    0    -1  
+$EndComp
+$Comp
+L TEL6 T1
+U 1 1 4B322741
+P 4900 2050
+F 0 "T1" H 4600 2470 60  0001 C C
+F 1 "TEL6" H 4750 2700 60  0000 C C
+	1    4900 2050
+	1    0    0    -1  
+$EndComp
+$Comp
+L SW_PUSH SW1
+U 1 1 4B322736
+P 4450 5500
+F 0 "SW1" H 4600 5610 50  0001 C C
+F 1 "SW_PUSH" H 4450 5650 50  0000 C C
+	1    4450 5500
+	1    0    0    -1  
+$EndComp
+$Comp
+L Resistencia1 R2
+U 1 1 4B32272A
+P 4450 5050
+F 0 "R2" V 4350 5050 50  0001 C C
+F 1 "Resistencia1" V 4350 5050 50  0000 C C
+	1    4450 5050
+	0    1    1    0   
+$EndComp
+$Comp
+L R R1
+U 1 1 4B322715
+P 5250 5050
+F 0 "R1" V 5150 5050 50  0001 C C
+F 1 "R" V 5150 5050 50  0000 C C
+	1    5250 5050
+	0    1    1    0   
+$EndComp
+$Comp
+L PWR_FLAG #FLG1
+U 1 1 4B320CD3
+P 7800 4700
+F 0 "#FLG1" H 7800 4970 30  0001 C C
+F 1 "PWR_FLAG" H 7800 4930 30  0000 C C
+	1    7800 4700
+	1    0    0    -1  
+$EndComp
+$Comp
+L PROG_DOC CT_DOC5
+U 1 1 4B320CA9
+P 1950 4650
+F 0 "CT_DOC5" H 2360 4450 60  0001 C C
+F 1 "PROG_DOC" H 2500 5000 60  0000 C C
+	1    1950 4650
+	1    0    0    -1  
+$EndComp
+$Comp
+L PORTC_DOC CT_DOC2
+U 1 1 4B320C8D
+P 1900 5100
+F 0 "CT_DOC2" H 2310 4900 60  0001 C C
+F 1 "PORTC_DOC" H 2450 5450 60  0000 C C
+	1    1900 5100
+	1    0    0    -1  
+$EndComp
+$Comp
+L PORTB_DOC CT_DOC1
+U 1 1 4B320C73
+P 750 5100
+F 0 "CT_DOC1" H 1160 4900 60  0001 C C
+F 1 "PORTB_DOC" H 1300 5450 60  0000 C C
+	1    750  5100
+	1    0    0    -1  
+$EndComp
+$Comp
+L PORTA_DOC CT_DOC3
+U 1 1 4B320C4B
+P 800 4650
+F 0 "CT_DOC3" H 1210 4450 60  0001 C C
+F 1 "PORTA_DOC" H 1300 5000 60  0000 C C
+	1    800  4650
+	1    0    0    -1  
+$EndComp
+$Comp
+L PIC16F876A U2
+U 1 1 4B320C2E
+P 9750 2850
+F 0 "U2" H 9100 4100 60  0001 C C
+F 1 "PIC16F876A" H 9400 4000 60  0000 C C
+	1    9750 2850
+	1    0    0    -1  
+$EndComp
+$Comp
+L NPN TRT1
+U 1 1 4B320C18
+P 5050 4600
+F 0 "TRT1" H 5050 4770 60  0001 C C
+F 1 "NPN" H 5100 4800 60  0000 C C
+	1    5050 4600
+	1    0    0    -1  
+$EndComp
+$Comp
+L MOLEX-5 CP1
+U 1 1 4B320C0A
+P 5550 1800
+F 0 "CP1" H 5475 1400 60  0001 C C
+F 1 "MOLEX-5" H 5450 2200 60  0000 C C
+	1    5550 1800
+	1    0    0    -1  
+$EndComp
+$Comp
+L MAX232 U1
+U 1 1 4B320BF7
+P 7550 2600
+F 0 "U1" H 7100 3600 70  0001 C C
+F 1 "MAX232" H 7290 3480 70  0000 C C
+	1    7550 2600
+	1    0    0    -1  
+$EndComp
+$Comp
+L LED_DOC DOC4
+U 1 1 4B320BCB
+P 1900 1700
+F 0 "DOC4" H 1920 1910 60  0001 C C
+F 1 "LED_DOC" H 1950 1900 60  0000 C C
+	1    1900 1700
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_5 JP4
+U 1 1 4B320BA8
+P 5550 3300
+F 0 "JP4" H 5760 3530 60  0001 C C
+F 1 "JP_5" H 5750 3550 60  0000 C C
+	1    5550 3300
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_4 JP3
+U 1 1 4B320B8F
+P 5050 3300
+F 0 "JP3" H 5210 3520 60  0001 C C
+F 1 "JP_4" H 5200 3550 60  0000 C C
+	1    5050 3300
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_3 JP1
+U 1 1 4B320B67
+P 4600 3300
+F 0 "JP1" H 4700 3520 60  0001 C C
+F 1 "JP_3" H 4700 3550 60  0000 C C
+	1    4600 3300
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_2 JP2
+U 1 1 4B320B49
+P 4200 3300
+F 0 "JP2" H 4260 3520 60  0001 C C
+F 1 "JP_2" H 4250 3550 60  0000 C C
+	1    4200 3300
+	1    0    0    -1  
+$EndComp
+$Comp
+L JACK_DOC DOC3
+U 1 1 4B320B2E
+P 1750 2800
+F 0 "DOC3" H 1900 3170 60  0001 C C
+F 1 "JACK_DOC" H 1950 3150 60  0000 C C
+	1    1750 2800
+	1    0    0    -1  
+$EndComp
+$Comp
+L JACK J?1
+U 1 1 4B320B15
+P 4050 2400
+F 0 "J?1" H 4290 2680 60  0001 C C
+F 1 "JACK" H 4300 2700 60  0000 C C
+	1    4050 2400
+	1    0    0    -1  
+$EndComp
+$Comp
+L ICP_DOC DOC1
+U 1 1 4B320A0D
+P 800 3100
+F 0 "DOC1" H 1000 3500 60  0001 C C
+F 1 "ICP_DOC" H 1000 3500 60  0000 C C
+	1    800  3100
+	1    0    0    -1  
+$EndComp
+$Comp
+L I2C_DOC DOC2
+U 1 1 4B3209D3
+P 850 2450
+F 0 "DOC2" H 1000 2850 60  0001 C C
+F 1 "I2C_DOC" H 1000 2850 60  0000 C C
+	1    850  2450
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR1
+U 1 1 4B3209B6
+P 8300 4650
+F 0 "#PWR1" H 8300 4680 30  0001 C C
+F 1 "GND" H 8300 4700 30  0000 C C
+	1    8300 4650
+	1    0    0    -1  
+$EndComp
+$Comp
+L DIODO_LED D1
+U 1 1 4B32059A
+P 6000 5050
+F 0 "D1" H 6000 5150 50  0001 C C
+F 1 "DIODO_LED" H 6000 5150 50  0000 C C
+	1    6000 5050
+	1    0    0    -1  
+$EndComp
+$Comp
+L CT_DOC CT_DOC4
+U 1 1 4B32058D
+P 950 1750
+F 0 "CT_DOC4" H 1050 1450 60  0001 C C
+F 1 "CT_DOC" H 1050 2000 60  0000 C C
+	1    950  1750
+	1    0    0    -1  
+$EndComp
+$Comp
+L CT CT1
+U 1 1 4B32057F
+P 6200 1900
+F 0 "CT1" V 6150 1900 60  0001 C C
+F 1 "CT" H 6200 2450 60  0000 C C
+	1    6200 1900
+	1    0    0    -1  
+$EndComp
+$Comp
+L CRYSTAL X1
+U 1 1 4B320572
+P 4450 4550
+F 0 "X1" H 4450 4700 60  0001 C C
+F 1 "CRYSTAL" H 4500 4700 60  0000 C C
+	1    4450 4550
+	1    0    0    -1  
+$EndComp
+$Comp
+L CPOL C1
+U 1 1 4B32055A
+P 6150 4550
+F 0 "C1" H 6300 4690 50  0001 L C
+F 1 "CPOL" H 6200 4700 50  0000 L C
+	1    6150 4550
+	1    0    0    -1  
+$EndComp
+$Comp
+L CLEMA2P CL1
+U 1 1 4B32054B
+P 4200 1650
+F 0 "CL1" H 4150 1900 60  0001 C C
+F 1 "CLEMA2P" H 4200 1900 60  0000 C C
+	1    4200 1650
+	1    0    0    -1  
+$EndComp
+$Comp
+L C C2
+U 1 1 4B320444
+P 5650 4550
+F 0 "C2" H 5700 4650 50  0001 L C
+F 1 "C" V 5500 4450 50  0000 L C
+	1    5650 4550
+	0    1    1    0   
+$EndComp
+$EndSCHEMATC
