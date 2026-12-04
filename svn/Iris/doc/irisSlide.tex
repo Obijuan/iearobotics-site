@@ -1,0 +1,148 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copyright (C) 2007 Rafael Treviño Menéndez
+% Autor: Rafael Treviño Menéndez (SkAsI)
+%	 <skasi.7@gmail.com>
+% Esta obra está bajo una licencia
+% Reconocimiento-NoComercial-CompartirIgual
+% de Creative Commons.
+% Para ver una copia de esta licencia, visite
+% http://creativecommons.org/licenses/by-nc-sa/2.1/es/
+% o envie una carta a Creative Commons,
+% 559 Nathan Abbott Way, Stanford, California 94305, USA.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{beamer}
+\mode<presentation> {
+	% \usetheme{Darmstadt}
+	% \usetheme{Boadilla}
+	% \usetheme{PaloAlto}
+	\usetheme{Warsaw}
+	% \usetheme{Marburg}
+}
+\usepackage{graphicx}
+\usepackage[activeacute,spanish]{babel}
+\usepackage[latin1]{inputenc}
+\title{\it{Herramienta Iris}}
+\author{Rafael Treviño Menéndez}
+
+\begin{document}
+	\begin{frame}
+		\titlepage
+	\end{frame}
+
+	\section{Objetivos}
+
+	\begin{frame}
+		\frametitle{¿Qué es el Iris?}
+		\begin{block}{}
+			\begin{itemize}
+				\item Es la puerta de los Stargate.
+				\item Gracias al Iris podréis teletransportaros al mundo de la robótica fácil.
+				\item Su versatilidad os permite utilizarlo tanto en mundos Windows como Linux.
+				\item ¡Una vez al otro lado, todo es posible!
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{¿Para qué sirve Iris?}
+		\begin{block}{}
+			\begin{itemize}
+				\item Programación sencilla de SkyPic.
+				\item Interfaz amigable.
+				\item Multiplataforma.
+				\item Ideal para talleres de robótica.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+
+	\begin{frame}
+		\frametitle{¿Qué se puede hacer?}
+		\begin{block}{}
+			\begin{itemize}
+				\item Instalación de servidores u otros programas para SkyPic.
+				\item Iris encontrará la localización del servidor en internet (necesario internet activado claro ;)
+				\item Instala el servidor rápido y fácil.
+				\item Después, ya estás listo para utilizar el SkyPic desde otros programas mediante el puerto serie.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+
+	\section{Instalación}
+
+	\begin{frame}
+		\frametitle{Requisitos}
+		
+		\begin{block}{}
+			\begin{itemize}
+				\item QT4 instalado. Interfaz de usuario multiplataforma.
+				\item Python. El lenguaje más rápido del mundo ;).
+				\item PyQT. Intermediario entre Python y QT.
+				\item Tu imaginación es el límite.
+			\end{itemize}
+		\end{block}
+	\end{frame}
+
+	\begin{frame}
+		\frametitle{¿Cómo se instala?}
+		\begin{block}{}
+			\begin{itemize}
+				\item Muy sencillo, no hay instalación.
+				\item Sólo hay que instalar los requisitos ¡Muy importante!.
+				\item Descomprimir el fichero comprimido para obtener los ficheros .py
+				\item Debería haber un fichero ``iris.py'' y otro ``libIris.py''.
+				\item Sólo falta ejecutar el llamado ``iris.py''. ¡A jugar!
+			\end{itemize}
+		\end{block}
+	\end{frame}
+
+	\section{Interfaz}
+	
+	\begin{frame}
+		\frametitle{¡Quiero verlo!}
+		\begin{columns}
+			\begin{column}{110pt}
+					\includegraphics[width=110pt]{interfaz.png}
+			\end{column}
+			\begin{column}{175pt}
+				\begin{block}{Características}
+					\begin{enumerate}
+						\item Zona de datos:
+						\begin{itemize}
+							\item File: Fichero a cargar o servidor (servos8 p.e.)
+							\item Puerto: COM1, COM2, ... en Win o /dev/ttys0 /dev/ttys1, ... en Linux.
+						\end{itemize}
+						\item Zona de información:
+						\begin{itemize}
+							\item Iris os mostrará su estado en esta caja.
+						\end{itemize}
+						\item Zona de acción:
+						\begin{itemize}
+							\item Una vez insertados los datos, ``Write!''.
+						\end{itemize}
+					\end{enumerate}
+				\end{block}
+			\end{column}
+		\end{columns}
+	\end{frame}
+
+	\section{Conclusiones}
+	
+	\begin{frame}
+		\frametitle{Comentario final}
+		\begin{block}{}
+			\begin{itemize}
+				\item Para los más curiosos, los fichero .py son ejecutables y ficheros fuente a la vez!
+				\item Esto quiere decir que podéis mirar como funciona ¡simplemente abriéndolo!
+				\item Ahora ya sólo queda atreverse a cruzar la puerta del Iris.
+				\item ¡Feliz viaje hacia la robótica!
+			\end{itemize}
+		\end{block}
+	\end{frame}
+		
+	
+	\begin{frame}
+		\titlepage
+	\end{frame}
+		
+\end{document}
