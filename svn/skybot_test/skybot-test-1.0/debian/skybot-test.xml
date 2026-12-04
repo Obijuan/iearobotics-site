@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.2//EN" "http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd" [
+<!--
+
+Process this file with an XSLT processor: `xsltproc \
+-''-nonet /usr/share/sgml/docbook/stylesheet/xsl/nwalsh/\
+manpages/docbook.xsl manpage.dbk'.  A manual page
+<package>.<section> will be generated.  You may view the
+manual page with: nroff -man <package>.<section> | less'.  A
+typical entry in a Makefile or Makefile.am is:
+
+DB2MAN=/usr/share/sgml/docbook/stylesheet/xsl/nwalsh/\
+manpages/docbook.xsl
+XP=xsltproc -''-nonet
+
+manpage.1: manpage.dbk
+        $(XP) $(DB2MAN) $<
+    
+The xsltproc binary is found in the xsltproc package.  The
+XSL files are in docbook-xsl.  Please remember that if you
+create the nroff version in one of the debian/rules file
+targets (such as build), you will need to include xsltproc
+and docbook-xsl in your Build-Depends control field.
+
+--><!-- Fill in your name for FIRSTNAME and SURNAME. --><!ENTITY dhfirstname "<firstname>Juan</firstname>">
+<!ENTITY dhsurname "<surname>Gonzalez</surname>">
+<!-- Please adjust the date whenever revising the manpage. --><!ENTITY dhdate "<date>Septiembre 26, 2008</date>">
+<!-- SECTION should be 1-8, maybe w/ subsection other parameters are
+       allowed: see man(7), man(1). --><!ENTITY dhsection "<manvolnum>1</manvolnum>">
+<!ENTITY dhemail "<email>juan@iearobotics.com</email>">
+<!ENTITY dhusername "Juan Gonzalez">
+<!ENTITY dhucpackage "<refentrytitle>SKYBOT-TEST</refentrytitle>">
+<!ENTITY dhpackage "skybot-test">
+<!ENTITY debian "<productname>Debian</productname>">
+<!ENTITY gnu "<acronym>GNU</acronym>">
+<!ENTITY gpl "&gnu; <acronym>GPL</acronym>">
+]>
+<refentry>
+  <refmeta>
+    &dhucpackage;
+
+    &dhsection;
+  </refmeta>
+  <refnamediv>
+    <refname>&dhpackage;</refname>
+    <refpurpose>Control del robot Skybot desde el PC
+  </refpurpose>
+  </refnamediv>
+  <refsect1>
+    <title>DESCRIPTION</title>
+    <para>
+      Programa para controlar el Skybot desde el PC, mediante una interfaz grafica. Se muestra el
+     estado de todos sus sensores: de infrarrojos, bumpers y de luz. El robot se puede mover
+     y se tiene acceso al led de la skypic y al rele de la Sky293.
+    </para>
+    <para>
+     Mas informacion:
+      http://www.iearobotics.com/wiki/index.php?title=Skybot-test
+    </para>
+    <para>
+      Ademas de la interfaz grafica, se pueden usar las siguientes TECLAS:
+    </para>
+
+    <variablelist>
+      <varlistentry>
+	<term>
+            <command>teclas O,P,Q,A,espacio</command>
+	  </term>
+        <listitem>
+          <para> Mover el robot hacia la izquierda, derecha, arriba, abajo y parar respectivamente.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+	<term>
+            <command>Teclas: 1-4</command>
+	  </term>
+        <listitem>
+          <para> Cambiar de estado el bit correspondiente del puerto B. 
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+	<term>
+            <command>Tecla: r</command>
+	  </term>
+        <listitem>
+          <para> Cambiar de estado el rele de la Sky293
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+	<term>
+            <command>Tecla: l</command>
+	  </term>
+        <listitem>
+          <para> Cambiar de estado el LED de la Skypic
+          </para>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+    
+    <para>
+      Adicionalmente el skybot se puede controlar con un mando Bluetooth. Se pueden usar los 
+      mismos empleados para controlar las presentaciones. Lo que hacen es simular la pulsacion de
+      ciertas teclas. Las mismas teclas de las presentaciones: avpag, repag, ESC, F5 y b que
+      genera el mando a distancia son reconocidas por el skybot-test e interpretadas para mover
+      el robot.
+    </para>
+
+  <refsect1>
+    <title>AUTOR</title>
+    <para> Juan Gonzalez  <email>juan@iearobotics.com</email> </para>
+    
+  </refsect1>    
+    
+   
+  </refsect1>
+  
+  <refsect1>
+    <title>LICENCIA</title>
+    <para>This manual page was written for
+      the &debian; system (but may be used by others).  Permission is
+      granted to copy, distribute and/or modify this document under
+      the terms of the &gnu; General Public License, Version 2 any 
+	  later version published by the Free Software Foundation.
+    </para>
+    <para>
+	  On Debian systems, the complete text of the GNU General Public
+	  License can be found in /usr/share/common-licenses/GPL.
+	</para>
+  </refsect1>
+</refentry>

@@ -1,0 +1,1199 @@
+EESchema Schematic File Version 2
+LIBS:./Skycube,./skycube.cache
+EELAYER 24  0
+EELAYER END
+$Descr A4 11700 8267
+Sheet 1 1
+Title "Tarjeta Skycube"
+Date "4 sep 2009"
+Rev "1.0"
+Comp "www.iearobotics.com"
+Comment1 "Andres Prieto-Moreno"
+Comment2 "Ricardo Gomez "
+Comment3 "Juan Gonzalez-Gomez"
+Comment4 "Skycube. Open Harware. Creative commons Attribution-ShareAlike"
+$EndDescr
+Wire Notes Line
+	10850 5700 9950 5700
+Wire Notes Line
+	10850 5700 10850 4100
+Wire Notes Line
+	10850 4100 9950 4100
+Wire Wire Line
+	8000 5750 7450 5750
+Wire Wire Line
+	7450 5750 7450 5550
+Wire Wire Line
+	7350 5550 7350 5750
+Wire Wire Line
+	5100 2550 4750 2550
+Wire Wire Line
+	5950 6750 6450 6750
+Wire Wire Line
+	5950 6250 6450 6250
+Connection ~ 6050 6050
+Connection ~ 6050 6300
+Connection ~ 6050 6550
+Connection ~ 5650 6750
+Connection ~ 5650 6500
+Connection ~ 5650 6250
+Wire Wire Line
+	6050 5750 6050 6800
+Wire Wire Line
+	4400 6750 4900 6750
+Wire Wire Line
+	4400 6250 4900 6250
+Connection ~ 4500 6050
+Connection ~ 4500 6300
+Connection ~ 4500 6550
+Connection ~ 4100 6750
+Connection ~ 4100 6500
+Connection ~ 4100 6250
+Wire Wire Line
+	4500 5750 4500 6800
+Wire Wire Line
+	4500 6050 4300 6050
+Wire Notes Line
+	3050 7050 700  7050
+Wire Notes Line
+	3050 7050 3050 5100
+Wire Notes Line
+	3050 5100 700  5100
+Connection ~ 10250 1350
+Wire Wire Line
+	10250 1350 10250 1650
+Wire Wire Line
+	10250 1650 10600 1650
+Wire Notes Line
+	3250 2900 3250 700 
+Wire Notes Line
+	3250 2900 4300 2900
+Wire Notes Line
+	4300 2900 4300 700 
+Wire Notes Line
+	4300 700  3250 700 
+Connection ~ 1900 1700
+Wire Wire Line
+	1900 1700 2350 1700
+Wire Wire Line
+	2350 1700 2350 1500
+Connection ~ 1700 1600
+Wire Wire Line
+	1700 1600 2150 1600
+Wire Wire Line
+	2150 1600 2150 1500
+Connection ~ 850  1550
+Wire Wire Line
+	1600 1500 1600 1550
+Wire Wire Line
+	1350 2200 1800 2200
+Wire Wire Line
+	800  4750 1800 4750
+Wire Notes Line
+	9950 4100 9950 5700
+Wire Wire Line
+	10250 4900 10250 5050
+Wire Wire Line
+	10050 1350 10600 1350
+Wire Wire Line
+	10300 2200 10300 1400
+Wire Wire Line
+	7100 2000 7450 2000
+Wire Wire Line
+	7100 1800 7450 1800
+Wire Wire Line
+	7100 1600 7450 1600
+Wire Wire Line
+	5100 2850 4750 2850
+Wire Wire Line
+	5100 1700 4750 1700
+Wire Wire Line
+	5100 1900 4750 1900
+Wire Wire Line
+	5100 2100 4750 2100
+Wire Wire Line
+	5100 2300 4750 2300
+Wire Notes Line
+	700  2950 700  3700
+Wire Notes Line
+	700  2950 3050 2950
+Wire Notes Line
+	3050 2950 3050 3700
+Wire Notes Line
+	3050 3700 700  3700
+Wire Wire Line
+	1750 3500 1800 3500
+Wire Wire Line
+	2300 3500 2450 3500
+Wire Wire Line
+	2450 3500 2450 3600
+Connection ~ 1550 4750
+Wire Wire Line
+	1550 4200 1550 4250
+Wire Wire Line
+	2200 4650 2400 4650
+Wire Wire Line
+	2400 4650 2400 4850
+Wire Notes Line
+	700  4000 700  4950
+Wire Notes Line
+	700  4000 3050 4000
+Wire Notes Line
+	3050 4000 3050 4950
+Wire Notes Line
+	3050 4950 700  4950
+Wire Wire Line
+	6250 850  6250 750 
+Wire Wire Line
+	6050 3550 6050 3450
+Wire Wire Line
+	5950 3400 5950 3450
+Wire Wire Line
+	7750 1650 7650 1650
+Connection ~ 7650 1350
+Wire Wire Line
+	7650 1650 7650 1350
+Wire Wire Line
+	7100 750  7100 800 
+Wire Wire Line
+	8350 3150 8350 3200
+Connection ~ 8350 2550
+Connection ~ 7750 2550
+Wire Wire Line
+	8350 2750 8350 2300
+Wire Wire Line
+	8350 2300 7100 2300
+Wire Wire Line
+	7100 2400 7750 2400
+Wire Wire Line
+	7750 2400 7750 2750
+Wire Wire Line
+	7750 3150 7750 3200
+Wire Wire Line
+	7100 1300 7100 1350
+Wire Wire Line
+	7100 1350 8500 1350
+Wire Wire Line
+	8300 1850 8300 1650
+Wire Wire Line
+	8300 1650 8150 1650
+Wire Wire Line
+	5950 3450 6150 3450
+Wire Wire Line
+	6150 3450 6150 3400
+Connection ~ 6050 3450
+Wire Wire Line
+	5100 2200 4750 2200
+Wire Wire Line
+	5100 2000 4750 2000
+Wire Wire Line
+	5100 1800 4750 1800
+Wire Wire Line
+	5100 1600 4750 1600
+Wire Wire Line
+	3800 2800 3800 1800
+Wire Wire Line
+	4000 1800 4000 2750
+Wire Wire Line
+	3900 1800 3900 2750
+Wire Wire Line
+	3600 2750 3600 1800
+Wire Wire Line
+	3700 1800 3700 1900
+Wire Wire Line
+	3700 1900 3500 1900
+Wire Wire Line
+	3500 1900 3500 1500
+Wire Wire Line
+	4500 6800 4300 6800
+Wire Wire Line
+	4300 6800 4300 6750
+Wire Wire Line
+	4500 6550 4300 6550
+Wire Wire Line
+	4300 6550 4300 6500
+Wire Wire Line
+	4500 6300 4300 6300
+Wire Wire Line
+	4300 6300 4300 6250
+Wire Wire Line
+	6050 6800 5850 6800
+Wire Wire Line
+	5850 6800 5850 6750
+Wire Wire Line
+	4100 6250 4200 6250
+Wire Wire Line
+	4100 6500 4200 6500
+Wire Wire Line
+	4100 6750 4200 6750
+Wire Wire Line
+	4300 6050 4300 6000
+Wire Wire Line
+	5750 6750 5650 6750
+Wire Wire Line
+	5650 6500 5750 6500
+Wire Wire Line
+	5650 6250 5750 6250
+Wire Wire Line
+	5750 6000 5650 6000
+Wire Wire Line
+	4200 6000 4100 6000
+Wire Wire Line
+	5850 6000 5850 6050
+Wire Wire Line
+	5850 6050 6050 6050
+Wire Wire Line
+	5850 6250 5850 6300
+Wire Wire Line
+	5850 6300 6050 6300
+Wire Wire Line
+	5850 6500 5850 6550
+Wire Wire Line
+	5850 6550 6050 6550
+Wire Wire Line
+	1800 2650 1800 1500
+Connection ~ 850  1850
+Wire Wire Line
+	850  1300 850  2200
+Connection ~ 1700 1850
+Wire Wire Line
+	1700 1500 1700 2650
+Connection ~ 1800 2200
+Wire Wire Line
+	7100 2850 7450 2850
+Wire Wire Line
+	7100 1700 7450 1700
+Wire Wire Line
+	7100 1900 7450 1900
+Wire Wire Line
+	7100 2100 7450 2100
+Wire Wire Line
+	9050 1750 9050 1650
+Wire Wire Line
+	9050 2100 9050 2200
+Wire Wire Line
+	9050 1250 9000 1250
+Wire Wire Line
+	9000 1250 9000 1100
+Wire Wire Line
+	10300 1400 10700 1400
+Wire Wire Line
+	10700 1400 10700 1350
+Wire Wire Line
+	2350 6350 2800 6350
+Wire Wire Line
+	2350 6050 2900 6050
+Wire Wire Line
+	2350 5950 2900 5950
+Wire Wire Line
+	2350 5650 2800 5650
+Wire Wire Line
+	2350 5550 2800 5550
+Wire Wire Line
+	2350 5750 2800 5750
+Wire Wire Line
+	2900 5950 2900 5550
+Wire Wire Line
+	2900 6050 2900 6400
+Wire Wire Line
+	2350 6250 2800 6250
+Wire Wire Line
+	2350 6450 2800 6450
+Wire Notes Line
+	10850 3100 10850 4000
+Connection ~ 10400 3800
+Wire Wire Line
+	10700 3850 10700 3800
+Wire Wire Line
+	10700 3800 10000 3800
+Connection ~ 10400 3400
+Wire Wire Line
+	10700 3300 10700 3400
+Wire Wire Line
+	10700 3400 10000 3400
+Wire Wire Line
+	10000 3800 10000 3750
+Wire Notes Line
+	10850 3100 9100 3100
+Wire Notes Line
+	9100 3100 9100 4000
+Wire Notes Line
+	9100 4000 10850 4000
+Wire Wire Line
+	10250 4300 10250 4400
+Wire Wire Line
+	10250 5450 10250 5600
+Wire Wire Line
+	1350 3500 800  3500
+Wire Wire Line
+	1700 1850 1350 1850
+Wire Wire Line
+	1900 1850 1900 1500
+Wire Wire Line
+	2050 1500 2050 1550
+Wire Wire Line
+	2050 1550 850  1550
+Connection ~ 1600 1550
+Wire Wire Line
+	2250 1500 2250 1650
+Wire Wire Line
+	2250 1650 1800 1650
+Connection ~ 1800 1650
+Wire Notes Line
+	700  700  700  2750
+Wire Notes Line
+	700  700  3000 700 
+Wire Notes Line
+	3000 700  3000 2750
+Wire Notes Line
+	3000 2750 700  2750
+Wire Wire Line
+	10700 1650 10700 1750
+Wire Wire Line
+	10700 1750 10300 1750
+Connection ~ 10300 1750
+Wire Notes Line
+	11000 650  8800 650 
+Wire Notes Line
+	11000 650  11000 2900
+Wire Notes Line
+	11000 2900 8800 2900
+Wire Notes Line
+	8800 2900 8800 650 
+Wire Notes Line
+	700  5100 700  7050
+Wire Wire Line
+	4100 6000 4100 6900
+Wire Wire Line
+	4400 6000 4900 6000
+Wire Wire Line
+	4400 6500 4900 6500
+Wire Wire Line
+	5650 6000 5650 6900
+Wire Wire Line
+	5950 6000 6450 6000
+Wire Wire Line
+	5950 6500 6450 6500
+Wire Notes Line
+	3500 7100 3500 5050
+Wire Notes Line
+	3500 7100 6600 7100
+Wire Notes Line
+	6600 7100 6600 5050
+Wire Notes Line
+	6600 5050 3500 5050
+Wire Wire Line
+	5100 2650 4750 2650
+Wire Wire Line
+	7550 5550 7550 5650
+Wire Wire Line
+	7550 5650 8000 5650
+Wire Notes Line
+	7050 5900 7050 5050
+Wire Notes Line
+	7050 5900 8600 5900
+Wire Notes Line
+	8600 5900 8600 5050
+Wire Notes Line
+	8600 5050 7050 5050
+Text Notes 10700 5400 1    60   ~
+(Rojo)
+Text Notes 1050 3250 0    60   ~
+(Verde)
+Text Notes 7150 5200 0    60   ~
+Conexion Serie (TTL)
+Text Label 7750 5750 0    60   ~
+TX
+Text Label 7750 5650 0    60   ~
+RX
+$Comp
+L GND #PWR01
+U 1 1 4ABFB30B
+P 7350 5750
+F 0 "#PWR01" H 7350 5780 30  0001 C C
+F 1 "GND" H 7350 5680 30  0001 C C
+	1    7350 5750
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_3 M6
+U 1 1 4ABFB2E2
+P 7350 5550
+F 0 "M6" H 7450 5770 60  0000 C C
+F 1 "JP_3" H 7430 5480 60  0001 C C
+	1    7350 5550
+	1    0    0    -1  
+$EndComp
+Text Label 4850 2650 0    60   ~
+TX
+Text Label 4850 2550 0    60   ~
+RX
+Text Notes 5700 7000 0    60   ~
+Cara superior
+Text Notes 4250 7000 0    60   ~
+Cara inferior
+Text Notes 10450 1850 0    60   ~
+Acodado
+Text Notes 10500 1100 0    60   ~
+Recto
+Text Notes 1900 4850 0    50   ~
+TEST
+Text Notes 7850 1850 0    50   ~
+Reset
+Text Label 6150 6750 0    50   ~
+RB7
+Text Label 6150 6500 0    50   ~
+RB5
+Text Label 6150 6250 0    50   ~
+RB3
+Text Label 6150 6000 0    50   ~
+RB1
+$Comp
+L VCC #PWR02
+U 1 1 4AA28576
+P 6050 5750
+F 0 "#PWR02" H 6050 5900 30  0001 C C
+F 1 "VCC" H 6050 5850 30  0000 C C
+	1    6050 5750
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR03
+U 1 1 4AA28563
+P 5650 6900
+F 0 "#PWR03" H 5650 6930 30  0001 C C
+F 1 "GND" H 5650 6830 30  0001 C C
+	1    5650 6900
+	1    0    0    -1  
+$EndComp
+Text Label 4600 6750 0    50   ~
+RB6
+Text Label 4600 6500 0    50   ~
+RB4
+Text Label 4600 6250 0    50   ~
+RB2
+Text Label 4600 6000 0    50   ~
+RB0
+Text Notes 4350 5500 0    50   ~
+4 conectores en la inferior
+Text Notes 4350 5400 0    50   ~
+4 Conectores en la cara superior
+Text Notes 1350 5300 0    50   ~
+PUERTO DE EXPANSION
+Text Notes 9000 2800 0    50   ~
+El switch conecta vcc con Vin
+Text Notes 9000 2700 0    50   ~
+Vin: Tension de entrada
+Text Notes 9000 2550 0    50   ~
+Uno en cada cara
+Text Notes 9000 2450 0    50   ~
+Dos conectores
+$Comp
+L JP_2 M2
+U 1 1 4AA27FD8
+P 10600 1650
+F 0 "M2" H 10800 1800 60  0000 C C
+F 1 "Molex-2P-acodado" H 10640 1580 60  0001 C C
+	1    10600 1650
+	1    0    0    -1  
+$EndComp
+Text Notes 3400 850  0    50   ~
+Grabacionc PIC
+Text Notes 1900 2150 0    50   ~
+Uno en cada cara
+Text Notes 1900 2050 0    50   ~
+Dos conectores
+$Comp
+L JP_4 M5
+U 1 1 4AA25819
+P 2050 1500
+F 0 "M5" H 2500 1700 60  0000 C C
+F 1 "Tira 4P rectos" H 2700 1600 60  0001 C C
+	1    2050 1500
+	1    0    0    -1  
+$EndComp
+NoConn ~ 8150 1750
+NoConn ~ 7750 1750
+NoConn ~ 10050 1150
+Text Notes 10600 5400 1    60   ~
+Led de power-on
+$Comp
+L GND #PWR04
+U 1 1 4AA0CD79
+P 10250 5600
+F 0 "#PWR04" H 10250 5630 30  0001 C C
+F 1 "GND" H 10250 5530 30  0001 C C
+	1    10250 5600
+	1    0    0    -1  
+$EndComp
+$Comp
+L DIODO_LED D2
+U 1 1 4AA0CD6B
+P 10250 5250
+F 0 "D2" H 10250 5350 50  0000 C C
+F 1 "DIODO_LED" H 10250 5150 50  0001 C C
+	1    10250 5250
+	0    1    1    0   
+$EndComp
+$Comp
+L Resistencia1 R4
+U 1 1 4AA0CD5F
+P 10250 4650
+F 0 "R4" V 10150 4650 50  0000 C C
+F 1 "680" V 10350 4650 50  0000 C C
+	1    10250 4650
+	1    0    0    -1  
+$EndComp
+$Comp
+L VCC #PWR05
+U 1 1 4AA0CD48
+P 10250 4300
+F 0 "#PWR05" H 10250 4450 30  0001 C C
+F 1 "VCC" H 10250 4400 30  0000 C C
+	1    10250 4300
+	1    0    0    -1  
+$EndComp
+Text Notes 1800 6900 0    50   ~
+conectores acodados
+Text Notes 1800 6800 0    50   ~
+pines de los
+Text Notes 1800 6700 0    50   ~
+Numeracion de los
+$Comp
+L CT_DOC CT_DOC2
+U 1 1 4AA0CC69
+P 1200 6850
+F 0 "CT_DOC2" H 1300 6550 60  0001 C C
+F 1 "CT_DOC" H 1300 6450 60  0001 C C
+	1    1200 6850
+	1    0    0    -1  
+$EndComp
+Text Notes 9200 3450 0    80   ~
+RUIDO
+Text Notes 9200 3300 0    80   ~
+FILTRADO DEL
+Text Notes 10300 3950 0    60   ~
+PIC
+$Comp
+L GND #PWR06
+U 1 1 4AA0CC49
+P 10700 3850
+F 0 "#PWR06" H 10700 3880 30  0001 C C
+F 1 "GND" H 10700 3780 30  0001 C C
+	1    10700 3850
+	1    0    0    -1  
+$EndComp
+$Comp
+L VCC #PWR07
+U 1 1 4AA0CC48
+P 10700 3300
+F 0 "#PWR07" H 10700 3450 30  0001 C C
+F 1 "VCC" H 10700 3400 30  0000 C C
+	1    10700 3300
+	1    0    0    -1  
+$EndComp
+$Comp
+L C C4
+U 1 1 4AA0CC47
+P 10400 3600
+F 0 "C4" H 10450 3700 50  0000 L C
+F 1 "100nF" H 10450 3500 50  0000 L C
+F 2 "CON-MUL" H 10450 3400 60  0001 C C
+	1    10400 3600
+	1    0    0    -1  
+$EndComp
+$Comp
+L CPOL C3
+U 1 1 4AA0CC46
+P 10000 3750
+F 0 "C3" V 10250 3950 50  0000 L C
+F 1 "1uF/16v" V 10100 4100 50  0000 L C
+F 2 "CON-ELE" V 10050 3850 60  0001 C C
+	1    10000 3750
+	0    -1   -1   0   
+$EndComp
+Text Label 2450 6450 0    60   ~
+RA0
+Text Label 2450 6350 0    60   ~
+RA2
+Text Label 2450 6250 0    60   ~
+RA4
+Text Label 2450 5750 0    60   ~
+RA5
+NoConn ~ 2350 6150
+$Comp
+L GND #PWR08
+U 1 1 4AA0CB30
+P 2900 6400
+F 0 "#PWR08" H 2900 6430 30  0001 C C
+F 1 "GND" H 2900 6330 30  0001 C C
+	1    2900 6400
+	1    0    0    -1  
+$EndComp
+$Comp
+L VCC #PWR09
+U 1 1 4AA0CB2F
+P 2900 5550
+F 0 "#PWR09" H 2900 5700 30  0001 C C
+F 1 "VCC" H 2900 5650 30  0000 C C
+	1    2900 5550
+	1    0    0    -1  
+$EndComp
+Text Label 2450 5650 0    60   ~
+RA3
+Text Label 2450 5550 0    60   ~
+RA1
+NoConn ~ 2350 5850
+$Comp
+L PORTA_DOC CT_DOC1
+U 1 1 4AA0CB2E
+P 750 6100
+F 0 "CT_DOC1" H 1160 5900 60  0001 C C
+F 1 "PORTA_DOC" H 1140 5800 60  0001 C C
+	1    750  6100
+	1    0    0    -1  
+$EndComp
+$Comp
+L CT CT1
+U 1 1 4AA0CB2D
+P 2000 6000
+F 0 "CT1" V 2000 6000 60  0000 C C
+F 1 "Puerto A" H 2800 6400 60  0000 C C
+F 2 "CON2X5A" H 2800 6300 60  0001 C C
+	1    2000 6000
+	-1   0    0    -1  
+$EndComp
+Text Label 10150 1300 0    60   ~
+Vin
+$Comp
+L SWITCH_INV SW1
+U 1 1 4AA0C9A3
+P 9550 1250
+F 0 "SW1" H 9350 1400 50  0000 C C
+F 1 "ON-OFF" H 9400 1150 50  0000 C C
+	1    9550 1250
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_2 M1
+U 1 1 4AA0C417
+P 10600 1350
+F 0 "M1" H 10800 1500 60  0000 C C
+F 1 "Moles-2P" H 10640 1280 60  0001 C C
+	1    10600 1350
+	1    0    0    -1  
+$EndComp
+$Comp
+L PWR_FLAG #FLG010
+U 1 1 4AA0C31C
+P 9050 2100
+F 0 "#FLG010" H 9050 2370 30  0001 C C
+F 1 "PWR_FLAG" H 9050 2330 30  0000 C C
+	1    9050 2100
+	0    1    1    0   
+$EndComp
+$Comp
+L GND #PWR011
+U 1 1 4AA0C31B
+P 9050 2200
+F 0 "#PWR011" H 9050 2230 30  0001 C C
+F 1 "GND" H 9050 2130 30  0001 C C
+	1    9050 2200
+	1    0    0    -1  
+$EndComp
+$Comp
+L PWR_FLAG #FLG012
+U 1 1 4AA0C31A
+P 9050 1750
+F 0 "#FLG012" H 9050 2020 30  0001 C C
+F 1 "PWR_FLAG" H 9050 1980 30  0000 C C
+	1    9050 1750
+	0    1    1    0   
+$EndComp
+$Comp
+L VCC #PWR013
+U 1 1 4AA0C319
+P 9050 1650
+F 0 "#PWR013" H 9050 1800 30  0001 C C
+F 1 "VCC" H 9050 1750 30  0000 C C
+	1    9050 1650
+	1    0    0    -1  
+$EndComp
+Text Notes 9600 950  0    80   ~
+4.5v-6v
+Text Notes 9400 800  0    80   ~
+ALIMENTACION
+$Comp
+L VCC #PWR014
+U 1 1 4AA0C317
+P 9000 1100
+F 0 "#PWR014" H 9000 1250 30  0001 C C
+F 1 "VCC" H 9000 1200 30  0000 C C
+	1    9000 1100
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR015
+U 1 1 4AA0C316
+P 10300 2200
+F 0 "#PWR015" H 10300 2230 30  0001 C C
+F 1 "GND" H 10300 2130 30  0001 C C
+	1    10300 2200
+	1    0    0    -1  
+$EndComp
+Text Label 850  4750 0    60   ~
+RA0
+Text Label 7200 2100 0    60   ~
+RA5
+Text Label 7200 2000 0    60   ~
+RA4
+Text Label 7200 1900 0    60   ~
+RA3
+Text Label 7200 1800 0    60   ~
+RA2
+Text Label 7200 1700 0    60   ~
+RA1
+Text Label 7200 1600 0    60   ~
+RA0
+NoConn ~ 7100 2750
+NoConn ~ 7100 2650
+NoConn ~ 7100 2550
+NoConn ~ 5100 2750
+Text Label 7200 2850 0    60   ~
+SCL
+Text Label 4850 2850 0    60   ~
+SDA
+$Comp
+L I2C_DOC DOC4
+U 1 1 4AA0BDE8
+P 1800 1150
+F 0 "DOC4" H 1950 1550 60  0001 C C
+F 1 "I2C_DOC" H 1950 1050 60  0001 C C
+	1    1800 1150
+	1    0    0    -1  
+$EndComp
+Text Notes 1250 1000 0    80   ~
+I2C
+Text Label 1800 2550 1    70   ~
+SCL
+Text Label 1700 2550 1    70   ~
+SDA
+$Comp
+L RESISTENCIA1 R6
+U 1 1 4AA0BDE6
+P 1100 2200
+F 0 "R6" V 1000 2200 50  0000 C C
+F 1 "4K7" V 1200 2200 50  0000 C C
+F 2 "RES14W" V 1200 2100 60  0001 C C
+	1    1100 2200
+	0    1    1    0   
+$EndComp
+$Comp
+L Resistencia1 R5
+U 1 1 4AA0BDE5
+P 1100 1850
+F 0 "R5" V 1000 1850 50  0000 C C
+F 1 "4K7" V 1200 1850 50  0000 C C
+F 2 "RES14W" V 1200 1750 60  0001 C C
+	1    1100 1850
+	0    1    1    0   
+$EndComp
+$Comp
+L GND #PWR016
+U 1 1 4AA0BDE3
+P 1900 1850
+F 0 "#PWR016" H 1900 1880 30  0001 C C
+F 1 "GND" H 1900 1780 30  0001 C C
+	1    1900 1850
+	1    0    0    -1  
+$EndComp
+$Comp
+L VCC #PWR017
+U 1 1 4AA0BDE2
+P 850 1300
+F 0 "#PWR017" H 850 1450 30  0001 C C
+F 1 "VCC" H 850 1400 30  0000 C C
+	1    850  1300
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_4 M4
+U 1 1 4AA0BDE1
+P 1600 1500
+F 0 "M4" H 1450 1700 60  0000 C C
+F 1 "Tira 4P rectos" H 1250 1600 60  0001 C C
+F 2 "CON1X4" H 2050 1500 60  0001 C C
+	1    1600 1500
+	1    0    0    -1  
+$EndComp
+Text Notes 5800 5250 2    80   ~
+CONEXION SERVOS
+$Comp
+L VCC #PWR018
+U 1 1 4AA0AA98
+P 4500 5750
+F 0 "#PWR018" H 4500 5900 30  0001 C C
+F 1 "VCC" H 4500 5850 30  0000 C C
+	1    4500 5750
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR019
+U 1 1 4AA0AA94
+P 4100 6900
+F 0 "#PWR019" H 4100 6930 30  0001 C C
+F 1 "GND" H 4100 6830 30  0001 C C
+	1    4100 6900
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_3 Servo8
+U 1 1 4AA0AA93
+P 5750 6750
+F 0 "Servo8" H 5400 6850 60  0000 C C
+F 1 "Con-3P" H 5400 6850 60  0001 C C
+F 2 "CON1X3" H 5400 6750 60  0001 C C
+	1    5750 6750
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_3 Servo7
+U 1 1 4AA0AA92
+P 4200 6750
+F 0 "Servo7" H 3850 6850 60  0000 C C
+F 1 "Con-3P" H 3850 6850 60  0001 C C
+F 2 "CON1X3" H 3850 6750 60  0001 C C
+	1    4200 6750
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_3 Servo6
+U 1 1 4AA0AA91
+P 5750 6500
+F 0 "Servo6" H 5400 6600 60  0000 C C
+F 1 "Con-3P" H 5400 6600 60  0001 C C
+F 2 "CON1X3" H 5400 6500 60  0001 C C
+	1    5750 6500
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_3 Servo5
+U 1 1 4AA0AA90
+P 4200 6500
+F 0 "Servo5" H 3850 6600 60  0000 C C
+F 1 "Con-3P" H 3850 6600 60  0001 C C
+F 2 "CON1X3" H 3850 6500 60  0001 C C
+	1    4200 6500
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_3 Servo4
+U 1 1 4AA0AA8F
+P 5750 6250
+F 0 "Servo4" H 5400 6350 60  0000 C C
+F 1 "Con-3P" H 5400 6350 60  0001 C C
+F 2 "CON1X3" H 5400 6250 60  0001 C C
+	1    5750 6250
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_3 Servo3
+U 1 1 4AA0AA8E
+P 4200 6250
+F 0 "Servo3" H 3850 6350 60  0000 C C
+F 1 "Con-3P" H 3850 6350 60  0001 C C
+F 2 "CON1X3" H 3850 6250 60  0001 C C
+	1    4200 6250
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_3 Servo2
+U 1 1 4AA0AA8D
+P 5750 6000
+F 0 "Servo2" H 5400 6100 60  0000 C C
+F 1 "Con-3P" H 5400 6100 60  0001 C C
+F 2 "CON1X3" H 5400 6000 60  0001 C C
+	1    5750 6000
+	1    0    0    -1  
+$EndComp
+$Comp
+L JP_3 Servo1
+U 1 1 4AA0AA8C
+P 4200 6000
+F 0 "Servo1" H 3850 6100 60  0000 C C
+F 1 "Con-3P" H 3850 6200 60  0001 C C
+F 2 "CON1X3" H 3850 6100 60  0001 C C
+	1    4200 6000
+	1    0    0    -1  
+$EndComp
+$Comp
+L ICP_DOC DOC1
+U 1 1 4AA0A878
+P 3600 1300
+F 0 "DOC1" H 3800 1700 60  0001 C C
+F 1 "ICP_DOC" H 3800 1200 60  0001 C C
+	1    3600 1300
+	1    0    0    -1  
+$EndComp
+$Comp
+L VCC #PWR020
+U 1 1 4AA0A877
+P 3500 1500
+F 0 "#PWR020" H 3500 1650 30  0001 C C
+F 1 "VCC" H 3500 1600 30  0000 C C
+	1    3500 1500
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR021
+U 1 1 4AA0A876
+P 3800 2800
+F 0 "#PWR021" H 3800 2830 30  0001 C C
+F 1 "GND" H 3800 2730 30  0001 C C
+	1    3800 2800
+	1    0    0    -1  
+$EndComp
+Text Notes 4000 2300 1    60   ~
+(CLK)
+Text Label 4000 2550 1    60   ~
+RB6
+Text Notes 3900 2300 1    60   ~
+(DAT)
+Text Label 3900 2550 1    60   ~
+RB7
+Text Label 3600 2550 1    60   ~
+RESET
+$Comp
+L JP_5 M3
+U 1 1 4AA0A875
+P 3600 1800
+F 0 "M3" H 4150 1900 60  0000 C C
+F 1 "Molex-5P" H 3850 2050 60  0000 C C
+F 2 "CON1X5" H 3820 1630 60  0001 C C
+	1    3600 1800
+	1    0    0    -1  
+$EndComp
+Text Label 4850 1600 0    60   ~
+RB7
+Text Label 4850 1700 0    60   ~
+RB6
+Text Label 4850 1800 0    60   ~
+RB5
+Text Label 4850 1900 0    60   ~
+RB4
+Text Label 4850 2000 0    60   ~
+RB3
+Text Label 4850 2100 0    60   ~
+RB2
+Text Label 4850 2200 0    60   ~
+RB1
+Text Label 4850 2300 0    60   ~
+RB0
+Text Notes 1050 3150 0    80   ~
+LED DE PRUEBAS
+$Comp
+L GND #PWR022
+U 1 1 4AA01996
+P 2450 3600
+F 0 "#PWR022" H 2450 3630 30  0001 C C
+F 1 "GND" H 2450 3530 30  0001 C C
+	1    2450 3600
+	1    0    0    -1  
+$EndComp
+$Comp
+L LED_DOC DOC2
+U 1 1 4AA01995
+P 2750 3150
+F 0 "DOC2" H 2770 3300 60  0001 C C
+F 1 "LED_DOC" H 2790 2580 60  0001 C C
+	1    2750 3150
+	1    0    0    -1  
+$EndComp
+$Comp
+L RESISTENCIA1 R3
+U 1 1 4AA01994
+P 2050 3500
+F 0 "R3" V 1950 3500 50  0000 C C
+F 1 "330" V 2150 3500 50  0000 C C
+F 2 "RES14W" V 2150 3400 60  0001 C C
+	1    2050 3500
+	0    1    1    0   
+$EndComp
+$Comp
+L DIODO_LED D1
+U 1 1 4AA01993
+P 1550 3500
+F 0 "D1" H 1550 3600 50  0000 C C
+F 1 "Test" H 1550 3400 50  0000 C C
+F 2 "LED3mm" H 1550 3300 60  0001 C C
+	1    1550 3500
+	1    0    0    -1  
+$EndComp
+Text Label 850  3500 0    70   ~
+RB1
+Text Notes 750  3950 0    60   ~
+Nota: No puede estar en RB0!
+Text Notes 2000 4400 0    80   ~
+PRUEBAS
+Text Notes 1850 4250 0    80   ~
+PULSADOR DE
+$Comp
+L PULSADOR_DOC DOC3
+U 1 1 4AA01830
+P 2750 4700
+F 0 "DOC3" H 2760 4870 60  0001 C C
+F 1 "PULSADOR_DOC" H 2780 4520 60  0001 C C
+	1    2750 4700
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR023
+U 1 1 4AA0182F
+P 2400 4850
+F 0 "#PWR023" H 2400 4880 30  0001 C C
+F 1 "GND" H 2400 4780 30  0001 C C
+	1    2400 4850
+	1    0    0    -1  
+$EndComp
+NoConn ~ 2200 4750
+NoConn ~ 1800 4650
+$Comp
+L PULSADOR S1
+U 1 1 4AA0182E
+P 2200 4650
+F 0 "S1" H 2000 4800 50  0000 C C
+F 1 "Pulsador" H 2010 4490 50  0001 C C
+F 2 "Pulsador" H 2010 4390 60  0001 C C
+	1    2200 4650
+	1    0    0    -1  
+$EndComp
+$Comp
+L VCC #PWR024
+U 1 1 4AA0182D
+P 1550 4200
+F 0 "#PWR024" H 1550 4350 30  0001 C C
+F 1 "VCC" H 1550 4300 30  0000 C C
+	1    1550 4200
+	1    0    0    -1  
+$EndComp
+$Comp
+L RESISTENCIA1 R2
+U 1 1 4AA0182C
+P 1550 4500
+F 0 "R2" V 1450 4500 50  0000 C C
+F 1 "4K7" V 1650 4500 50  0000 C C
+F 2 "RES14W" V 1650 4400 60  0001 C C
+	1    1550 4500
+	1    0    0    -1  
+$EndComp
+$Comp
+L VCC #PWR025
+U 1 1 4AA0135B
+P 6250 750
+F 0 "#PWR025" H 6250 900 30  0001 C C
+F 1 "VCC" H 6250 850 30  0000 C C
+	1    6250 750 
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR026
+U 1 1 4AA0133D
+P 6050 3550
+F 0 "#PWR026" H 6050 3580 30  0001 C C
+F 1 "GND" H 6050 3480 30  0001 C C
+	1    6050 3550
+	1    0    0    -1  
+$EndComp
+Text Label 7200 1350 0    60   ~
+RESET
+$Comp
+L PULSADOR S2
+U 1 1 4AA0118E
+P 8150 1650
+F 0 "S2" H 7910 1780 50  0000 C C
+F 1 "Pulsador" H 7960 1490 50  0001 C C
+	1    8150 1650
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR027
+U 1 1 4AA010E2
+P 8300 1850
+F 0 "#PWR027" H 8300 1880 30  0001 C C
+F 1 "GND" H 8300 1780 30  0001 C C
+	1    8300 1850
+	1    0    0    -1  
+$EndComp
+$Comp
+L VCC #PWR028
+U 1 1 4AA00B1E
+P 7100 750
+F 0 "#PWR028" H 7100 900 30  0001 C C
+F 1 "VCC" H 7100 850 30  0000 C C
+	1    7100 750 
+	1    0    0    -1  
+$EndComp
+$Comp
+L Resistencia1 R1
+U 1 1 4AA00B09
+P 7100 1050
+F 0 "R1" V 7000 1050 50  0000 C C
+F 1 "10K" V 7200 1050 50  0000 C C
+	1    7100 1050
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR029
+U 1 1 4AA00A00
+P 8350 3200
+F 0 "#PWR029" H 8350 3230 30  0001 C C
+F 1 "GND" H 8350 3130 30  0001 C C
+	1    8350 3200
+	1    0    0    -1  
+$EndComp
+$Comp
+L GND #PWR030
+U 1 1 4AA009E8
+P 7750 3200
+F 0 "#PWR030" H 7750 3230 30  0001 C C
+F 1 "GND" H 7750 3130 30  0001 C C
+	1    7750 3200
+	1    0    0    -1  
+$EndComp
+$Comp
+L C C2
+U 1 1 4A9FED6D
+P 8350 2950
+F 0 "C2" H 8400 3050 50  0000 L C
+F 1 "22pF" H 8400 2850 50  0000 L C
+	1    8350 2950
+	1    0    0    -1  
+$EndComp
+$Comp
+L C C1
+U 1 1 4A9FED66
+P 7750 2950
+F 0 "C1" H 7800 3050 50  0000 L C
+F 1 "22pF" H 7800 2850 50  0000 L C
+	1    7750 2950
+	1    0    0    -1  
+$EndComp
+$Comp
+L CRYSTAL X1
+U 1 1 4A9FECD0
+P 8050 2550
+F 0 "X1" H 8050 2700 60  0000 C C
+F 1 "20Mhz" H 8050 2400 60  0000 C C
+	1    8050 2550
+	1    0    0    -1  
+$EndComp
+$Comp
+L PIC16F876A U1
+U 1 1 4A9FBFA1
+P 6050 2250
+F 0 "U1" H 5450 3500 60  0000 C C
+F 1 "PIC16F876A" H 5750 3400 60  0000 C C
+	1    6050 2250
+	1    0    0    -1  
+$EndComp
+$EndSCHEMATC
